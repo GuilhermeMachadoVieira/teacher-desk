@@ -1,0 +1,6 @@
+.env*
+.local-*
+.git
+node_modules
+tests
+conectar-supabase.sh

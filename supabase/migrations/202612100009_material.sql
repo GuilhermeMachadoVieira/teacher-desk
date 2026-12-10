@@ -1,0 +1,1 @@
+CREATE TABLE teacherdesk.material(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),subject_id uuid NOT NULL REFERENCES teacherdesk.subject,lesson_id uuid REFERENCES teacherdesk.lesson,title text NOT NULL,reference text NOT NULL,url text NOT NULL,filename text,attachment bytea);

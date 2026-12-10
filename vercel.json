@@ -1,0 +1,5 @@
+{
+  "framework": null,
+  "functions": {"api/portal.mjs":{"includeFiles":"{supabase/migrations/*.sql,supabase/prod-ca-2021.crt,portal-client.js,portal.css}"}},
+  "rewrites": [{"source":"/(.*)","destination":"/api/portal"}]
+}
