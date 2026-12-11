@@ -19,7 +19,7 @@ import {
   FaTimes,
 } from "react-icons/fa";
 
-import { listarTodasBibliografias, listarTodasDisciplinas } from "@/app/actions";
+import { listarTodasBibliografias } from "@/app/actions";
 
 interface BibliografiaPublicaItem {
   id: number;
@@ -65,8 +65,6 @@ const BibliografiaPublica: React.FC = () => {
   async function carregarDados() {
     setCarregando(true);
     try {
-      const disciplinasData = await listarTodasDisciplinas();
-      setDisciplinas(disciplinasData);
       await carregarBibliografiaPublica();
     } catch (error) {
       console.error("Erro ao carregar dados:", error);
@@ -79,7 +77,7 @@ const BibliografiaPublica: React.FC = () => {
     try {
       const data = await listarTodasBibliografias();
 
-      const bibliografiasFormatadas = (data ?? []).map((item: any) => ({
+      const bibliografiasFormatadas: BibliografiaPublicaItem[] = (data ?? []).map((item: any) => ({
         id: item.id,
         titulo: item.titulo,
         link: item.link,
@@ -93,6 +91,9 @@ const BibliografiaPublica: React.FC = () => {
       }));
 
       setBibliografia(bibliografiasFormatadas);
+      setDisciplinas(Array.from(new Map<string, DisciplinaPublica>(
+        bibliografiasFormatadas.map((b: BibliografiaPublicaItem) => [b.disciplina_id, {id: b.disciplina_id, nome: b.disciplina_nome}])
+      ).values()));
 
       const nomesUnicos = Array.from(
         new Set(bibliografiasFormatadas.map((b) => b.nome_professor))

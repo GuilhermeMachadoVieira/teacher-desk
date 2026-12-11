@@ -72,100 +72,14 @@ export const criarEnquete = async (formData: FormData) => {
 export const buscarEnquete = async (id: string) => {
   const supabase = createClient();
 
-  // Busca enquete ativa
-  const { data: enquete, error: enqueteError } = await supabase
-    .from("enquetes")
-    .select("id, pergunta, ativa")
-    .eq("id", id)
-    .eq("ativa", true)
-    .single();
-
-  if (enqueteError) {
-    console.error("Erro ao buscar enquete:", enqueteError.message);
-    return { error: enqueteError.message };
-  }
-  
-  if (!enquete) {
-    return { error: "Enquete não encontrada ou inativa" };
-  }
-
-  // Busca opções da enquete com contagem de votos
-  const { data: opcoes, error: opcoesError } = await supabase
-    .from("opcoes_enquete")
-    .select("id, texto")
-    .eq("enquete_id", id);
-
-  if (opcoesError) {
-    console.error("Erro ao buscar opções:", opcoesError.message);
-    return { error: opcoesError.message };
-  }
-
-  // Contar votos para cada opção
-  const opcoesComVotos = await Promise.all(
-    opcoes.map(async (opcao) => {
-      const { count } = await supabase
-        .from("respostas_enquete")
-        .select("*", { count: "exact", head: true })
-        .eq("opcao_id", opcao.id);
-
-      return {
-        id: opcao.id,
-        texto: opcao.texto,
-        votos: count || 0,
-      };
-    })
-  );
-
-  return { 
-    success: true,
-    pergunta: enquete.pergunta, 
-    opcoes: opcoesComVotos 
-  };
+  const { data, error } = await supabase.rpc("td_enquete", { p_id: id });
+  if (error || !data) return { error: error?.message ?? "Enquete não encontrada ou inativa" };
+  return { success: true, pergunta: data.pergunta, opcoes: data.opcoes };
 };
 
 export const registrarVoto = async (enqueteId: string, opcaoId: string) => {
-  const supabase = createClient();
-
-  const { data: enquete, error: enqueteError } = await supabase
-    .from("enquetes")
-    .select("ativa")
-    .eq("id", enqueteId)
-    .single();
-
-  if (enqueteError) {
-    console.error("Erro ao verificar enquete:", enqueteError.message);
-    return { error: enqueteError.message };
-  }
-  
-  if (!enquete || !enquete.ativa) {
-    return { error: "Enquete não está ativa" };
-  }
-
-  const { data: opcao, error: opcaoError } = await supabase
-    .from("opcoes_enquete")
-    .select("id")
-    .eq("id", opcaoId)
-    .eq("enquete_id", enqueteId)
-    .single();
-
-  if (opcaoError) {
-    console.error("Erro ao verificar opção:", opcaoError.message);
-    return { error: opcaoError.message };
-  }
-  
-  if (!opcao) {
-    return { error: "Opção inválida para esta enquete" };
-  }
-
-  const { error: votoError } = await supabase
-    .from("respostas_enquete")
-    .insert({ enquete_id: enqueteId, opcao_id: opcaoId });
-
-  if (votoError) {
-    console.error("Erro ao registrar voto:", votoError.message);
-    return { error: votoError.message };
-  }
-
+  const { error } = await createClient().rpc("td_votar", { p_id: enqueteId, p_opcao: opcaoId });
+  if (error) return { error: error.message };
   return { success: true };
 };
 

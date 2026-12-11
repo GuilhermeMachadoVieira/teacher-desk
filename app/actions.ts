@@ -787,27 +787,9 @@ export const deletarBibliografia = async (id: string) => {
 export async function listarTodasBibliografias(filtroDisciplinaId?: string) {
   const supabase = createClient();
 
-  let query = supabase
-    .from("Bibliografia")
-    .select(`
-      id,
-      titulo,
-      link,
-      created_at,
-      disciplina_id,
-      nome_professor,
-      Disciplina (
-        id,
-        nome
-      )
-    `)
-    .order("created_at", { ascending: false });
-
-  if (filtroDisciplinaId && filtroDisciplinaId !== "all") {
-    query = query.eq("disciplina_id", filtroDisciplinaId);
-  }
-
-  const { data, error } = await query;
+  const { data, error } = await supabase.rpc("td_bibliografia", {
+    p_disciplina: filtroDisciplinaId && filtroDisciplinaId !== "all" ? filtroDisciplinaId : null
+  });
 
   if (error) {
     console.error("Erro ao buscar bibliografias:", error.message);
