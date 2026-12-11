@@ -1,14 +1,11 @@
 // "use client";
 
-import Header from "../components/Header";
-
-import { createClient } from "@/utils/supabase/server";
+import Header from "../_components/Header";
+import { createClient } from "@/lib/utils/supabase/server";
 import { redirect } from 'next/navigation';
-
-import Grid from "../components/Grid";
+import Grid from "../_components/Grid";
 
 export default async function Home() {
-
   const supabase = createClient();
 
   const {
@@ -19,6 +16,19 @@ export default async function Home() {
     return redirect("/sign-in");
   }
 
+  // ✅ Puxar avatar do banco
+  const { data: avatarData, error: avatarError } = await supabase
+    .from("AvatarUsers")
+    .select("avatar")
+    .eq("user_id", user.id)
+    .single();
+
+  if (avatarError && avatarError.code !== "PGRST116") {
+    console.error("Erro ao buscar avatar:", avatarError.message);
+  }
+
+  const avatarSelecionado = avatarData?.avatar ?? "default";
+
   const currentDate = new Date().toLocaleDateString("pt-BR", {
     day: "numeric",
     month: "long",
@@ -27,18 +37,20 @@ export default async function Home() {
   const userName = user.user_metadata.name;
 
   return (
-    <div  className="max-h-screen">
+    <div className="">
+      <div className="p-3">
       <Header
         date={currentDate}
         title={`Bem-vindo, ${userName}!`}
         buttonText="Tutorial TeacherDesk →"
-        buttonLink="/home/tutorial"
-        desktopImageLeft="/assets/avatar_ruiva.png"
-        desktopImageRight="/assets/mesa_professora_ruiva.png"
-        mobileImage="/assets/avatar_ruiva.png"
+        buttonLink="/home/tutoriais"
+        desktopImageLeft={`/assets/Avatar/${avatarSelecionado}.png`}
+        mobileImage={`/assets/Avatar/${avatarSelecionado}.png`}
       />
-      <Grid/>
+      </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+          <Grid />
+      </div>
     </div>
   );
-
 }

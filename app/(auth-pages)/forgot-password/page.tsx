@@ -1,38 +1,150 @@
+'use client';
+
 import { forgotPasswordAction } from "@/app/actions";
 import { FormMessage, Message } from "@/components/form-message";
 import { SubmitButton } from "@/components/submit-button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Link from "next/link";
-import { SmtpMessage } from "../smtp-message";
+import Image from "next/image";
+import { ArrowLeft } from "lucide-react";
+import { useRouter } from 'next/navigation';
 
-export default function ForgotPassword({
-  searchParams,
-}: {
-  searchParams: Message;
-}) {
+export default function ForgotPassword({ searchParams }: { searchParams: Message }) {
+  const router = useRouter();
+
+  const handleBackToHome = () => {
+    router.push('/');
+  };
+
   return (
-    <div>
-      <form className="flex-1 flex flex-col w-full gap-2 text-foreground [&>input]:mb-6 min-w-64 max-w-64 mx-auto">
-        <div>
-          <h1 className="text-2xl font-medium">Reset Password</h1>
-          <p className="text-sm text-secondary-foreground">
-            Already have an account?{" "}
-            <Link className="text-primary underline" href="/sign-in">
-              Sign in
-            </Link>
-          </p>
+    <div className="w-screen h-screen flex flex-col lg:flex-row relative">
+      
+    <button
+        onClick={handleBackToHome}
+        className="absolute top-6 left-6 z-50 group flex items-center justify-center w-12 h-12 bg-white/90 backdrop-blur-sm border border-white/30 text-blue-700 hover:text-white hover:bg-blue-600 transition-all duration-300 rounded-full shadow-lg hover:shadow-xl hover:scale-110"
+        title="Voltar para página inicial"
+      >
+        <ArrowLeft className="h-5 w-5 group-hover:-translate-x-0.5 transition-transform duration-300" />
+      </button>
+
+
+      {/* Imagem - 60% */}
+      <div className="hidden lg:block w-3/5 h-full relative">
+        <Image
+          src="/background-fatec.jpg"
+          alt="Fatec Sorocaba"
+          fill
+          className="object-cover"
+          priority
+        />
+      </div>
+
+      {/* Formulário - 40% */}
+      <div 
+        className="w-full lg:w-2/5 h-full flex items-center justify-center px-6"
+        style={{ 
+          position: 'relative',
+          display: 'flex',
+          flexDirection: 'row',
+          justifyContent: 'center', 
+          alignItems: 'center',    
+          height: '100vh',
+          background: 'linear-gradient(to right, #e6f0ff, #cce0ff)',
+          fontFamily: 'Segoe UI, sans-serif',
+          color: '#1e1e2f',
+          padding: '0 5%',
+          overflow: 'hidden',
+          zIndex: 10 
+        }}
+      >
+        {/* estilo de fundo do form */}
+        <div style={{
+          position: 'absolute',
+          top: '-100px',
+          left: '-100px',
+          width: '400px',
+          height: '400px',
+          backgroundColor: '#ff8c00',
+          filter: 'blur(100px)',
+          opacity: 0.3,
+          zIndex: 0,
+          borderRadius: '50%'
+        }} />
+        
+        {[...Array(5)].map((_, i) => (
+          <div key={i} style={{
+            position: 'absolute',
+            bottom: `${Math.random() * 80}%`,
+            left: `${Math.random() * 100}%`,
+            width: `${20 + Math.random() * 40}px`,
+            height: `${20 + Math.random() * 40}px`,
+            backgroundColor: 'rgba(255, 255, 255, 0.2)',
+            borderRadius: '50%',
+            animation: `float ${10 + Math.random() * 5}s ease-in-out infinite`,
+            zIndex: 0
+          }} />
+        ))}
+
+        <div className="w-full max-w-md space-y-6 relative z-20"> 
+          <div className="flex justify-center">
+            <Image
+              src="/teacherdesk-logo.png"
+              alt="Teacher Desk Logo"
+              width={250}
+              height={50}
+              priority
+            />
+          </div>
+
+          {/* Título */}
+          <div className="text-center">
+            <h1 className="text-2xl font-bold text-blue-800">Recuperar Senha</h1>
+            <p className="text-gray-600 text-sm mt-1">
+              Informe seu e-mail para redefinir sua senha.
+            </p>
+          </div>
+
+          <form className="space-y-5" action={forgotPasswordAction}>
+            <div>
+              <Label htmlFor="email" className="text-sm text-gray-700">E-mail</Label>
+              <Input 
+                className=" bg-white"
+                id="email"
+                name="email"
+                type="email"
+                placeholder="nome@exemplo.com"
+                required
+              />
+            </div>
+
+            <SubmitButton className="w-full bg-blue-700 hover:bg-blue-800 text-white" pendingText="Redefinindo...">
+              Redefinir Senha
+            </SubmitButton>
+
+            <p className="text-center text-sm text-gray-600">
+              Já possui conta?{" "}
+              <Link href="/sign-in" className="text-blue-600 hover:underline">
+                Faça login
+              </Link>
+            </p>
+
+            <FormMessage message={searchParams} />
+          </form>
         </div>
-        <div className="flex flex-col gap-2 [&>input]:mb-3 mt-8">
-          <Label htmlFor="email">Email</Label>
-          <Input name="email" placeholder="you@example.com" required />
-          <SubmitButton formAction={forgotPasswordAction}>
-            Reset Password
-          </SubmitButton>
-          <FormMessage message={searchParams} />
-        </div>
-      </form>
-      <SmtpMessage />
+      </div>
+
+      {/* Adicione este CSS para a animação float */}
+      <style jsx>{`
+        @keyframes float {
+          0%, 100% {
+            transform: translateY(0px);
+          }
+          50% {
+            transform: translateY(-20px);
+          }
+        }
+      `}</style>
     </div>
   );
 }
