@@ -73,9 +73,6 @@ export default function Modelos() {
   const [paginaAtual, setPaginaAtual] = useState(1);
   const itensPorPagina = 9;
 
-  const BASE_URL =
-    "https://klrdcdnkvdtjoiuwgcaw.supabase.co/storage/v1/object/public/arquivos-modelos/";
-
   useEffect(() => {
     fetchModelos();
   }, []);
@@ -145,7 +142,9 @@ export default function Modelos() {
         .replace(/[^\w.-]/g, "_");
 
       // Criar um nome único para o arquivo no bucket
-      const arquivoPath = `${Date.now()}-${sanitizedFileName}`;
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) throw new Error("Faça login para enviar o modelo.");
+      const arquivoPath = `${user.id}/${crypto.randomUUID()}-${sanitizedFileName}`;
 
       // Upload do arquivo para o bucket
       const { error: storageError } = await supabase
@@ -390,7 +389,7 @@ export default function Modelos() {
 
                 // Construir a URL completa do arquivo no bucket
                 const fileUrl = modelo.arquivoPath
-                  ? `${BASE_URL}${modelo.arquivoPath}`
+                  ? `/api/modelos/${modelo.id}`
                   : "#";
 
                 return (

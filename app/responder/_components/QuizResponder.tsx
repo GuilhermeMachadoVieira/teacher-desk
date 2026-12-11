@@ -66,7 +66,7 @@ export default function QuizResponder() {
 
         // Se tiver sessionId, buscar informações da sessão
         if (sessionId) {
-          const sessionData = await QuizService.fetchQuizSession(sessionId);
+          const sessionData = await QuizService.fetchQuizSession(sessionId, id!);
           if (sessionData) {
             setSessionInfo({
               id: sessionData.id,
@@ -160,7 +160,7 @@ export default function QuizResponder() {
     setLoading(true);
     try {
       // Agora enviarRespostas retorna um objeto com acertos e score
-      const resultado = await QuizService.enviarRespostas(quiz, participanteId);
+      const resultado = await QuizService.enviarRespostas(participanteId);
       
       setAcertos(resultado.acertos);
       setScore(resultado.score);
@@ -188,37 +188,27 @@ export default function QuizResponder() {
     const tempoResposta = Date.now() - startTimeRef.current;
     const perguntaAtual = quiz.perguntas[currentQuestionIndex];
 
-    const opcaoSelecionada = perguntaAtual.opcoes.find(o => o.id === opcaoId);
-    const isCorreta = opcaoSelecionada?.correta || false;
-
-    // Atualizar streak de acertos
-    if (isCorreta) {
-      setStreakAcertos(prev => prev + 1);
-      if (streakAcertos + 1 >= 3) { // 3 acertos consecutivos
-        setShowStreakBonus(true);
-        triggerConfetti();
-        
-        // Esconder o bônus após 2 segundos
-        if (streakTimerRef.current) {
-          clearTimeout(streakTimerRef.current);
-        }
-        streakTimerRef.current = setTimeout(() => {
-          setShowStreakBonus(false);
-        }, 2000);
-      }
-    } else {
-      setStreakAcertos(0);
-    }
-
     try {
-      await QuizService.salvarResposta(
-        participanteId,
-        perguntaAtual.id,
-        opcaoId,
-        isCorreta,
-        new Date(startTimeRef.current).toISOString(),
-        new Date().toISOString()
-      );
+      const resposta = await QuizService.salvarResposta(participanteId, perguntaAtual.id, opcaoId);
+      const isCorreta = resposta.correta;
+      // Atualizar streak de acertos
+      if (isCorreta) {
+        setStreakAcertos(prev => prev + 1);
+        if (streakAcertos + 1 >= 3) { // 3 acertos consecutivos
+          setShowStreakBonus(true);
+          triggerConfetti();
+        
+          // Esconder o bônus após 2 segundos
+          if (streakTimerRef.current) {
+            clearTimeout(streakTimerRef.current);
+          }
+          streakTimerRef.current = setTimeout(() => {
+            setShowStreakBonus(false);
+          }, 2000);
+        }
+      } else {
+        setStreakAcertos(0);
+      }
 
       setQuiz(prevQuiz => {
         if (!prevQuiz) return prevQuiz;
@@ -226,6 +216,7 @@ export default function QuizResponder() {
         const novasPerguntas = [...prevQuiz.perguntas];
         novasPerguntas[currentQuestionIndex] = {
           ...novasPerguntas[currentQuestionIndex],
+          opcoes: perguntaAtual.opcoes.map(opcao => ({ ...opcao, correta: resposta.corretas?.includes(opcao.id) ?? false })),
           respostaSelecionada: opcaoId,
           tempoRespostaMs: tempoResposta
         };

@@ -1,0 +1,4 @@
+INSERT INTO storage.buckets (id,name,public,allowed_mime_types) VALUES ('arquivos-modelos','arquivos-modelos',false,ARRAY['application/pdf','application/msword','application/vnd.ms-powerpoint','application/vnd.ms-excel','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/vnd.openxmlformats-officedocument.presentationml.presentation','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet']);
+CREATE POLICY td_modelos_inserir ON storage.objects FOR INSERT TO authenticated WITH CHECK(bucket_id='arquivos-modelos' AND (storage.foldername(name))[1]=(select auth.uid())::text);
+CREATE POLICY td_modelos_ler ON storage.objects FOR SELECT TO authenticated USING(bucket_id='arquivos-modelos' AND owner_id=(select auth.uid())::text);
+CREATE POLICY td_modelos_remover ON storage.objects FOR DELETE TO authenticated USING(bucket_id='arquivos-modelos' AND owner_id=(select auth.uid())::text);

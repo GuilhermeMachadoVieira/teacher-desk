@@ -1,12 +1,11 @@
-import { createClient } from "@supabase/supabase-js";
+import { createClient } from "@/lib/utils/supabase/server";
 import { NextRequest, NextResponse } from "next/server";
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-);
-
 export async function GET(request: NextRequest) {
+  const supabase = createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return NextResponse.json({ error: "Faça login para continuar." }, { status: 401 });
+
   try {
     const { searchParams } = new URL(request.url);
     const quizId = searchParams.get("quizId");
