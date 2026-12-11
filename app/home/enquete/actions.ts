@@ -25,7 +25,7 @@ export const criarEnquete = async (formData: FormData) => {
     return { error: "Formato das opções inválido" };
   }
 
-  const supabase = createClient();
+  const supabase = await createClient();
 
   // Obter usuário autenticado
   const { data: { user }, error: userError } = await supabase.auth.getUser();
@@ -70,7 +70,7 @@ export const criarEnquete = async (formData: FormData) => {
 
 // Buscar enquete por ID (corrigido para retornar pergunta)
 export const buscarEnquete = async (id: string) => {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const { data, error } = await supabase.rpc("td_enquete", { p_id: id });
   if (error || !data) return { error: error?.message ?? "Enquete não encontrada ou inativa" };
@@ -78,13 +78,13 @@ export const buscarEnquete = async (id: string) => {
 };
 
 export const registrarVoto = async (enqueteId: string, opcaoId: string) => {
-  const { error } = await createClient().rpc("td_votar", { p_id: enqueteId, p_opcao: opcaoId });
+  const { error } = await (await createClient()).rpc("td_votar", { p_id: enqueteId, p_opcao: opcaoId });
   if (error) return { error: error.message };
   return { success: true };
 };
 
 export const buscarResultados = async (enqueteId: string) => {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const { data: enquete, error: enqueteError } = await supabase
     .from("enquetes")
@@ -130,7 +130,7 @@ export const buscarResultados = async (enqueteId: string) => {
 };
 
 export const listarEnquetesUsuario = async () => {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const { data: { user }, error: userError } = await supabase.auth.getUser();
   if (!user || userError) {
@@ -153,7 +153,7 @@ export const listarEnquetesUsuario = async () => {
 };
 
 export const desativarEnquete = async (enqueteId: string) => {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const { data: { user }, error: userError } = await supabase.auth.getUser();
   if (!user || userError) {
@@ -176,7 +176,7 @@ export const desativarEnquete = async (enqueteId: string) => {
 };
 
 export const deletarEnquete = async (enqueteId: string) => {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const { data: { user }, error: authError } = await supabase.auth.getUser();
   if (!user || authError) {
@@ -211,7 +211,7 @@ export const deletarEnquete = async (enqueteId: string) => {
 };
 
 export const exportarDadosEnquete = async (enqueteId: string) => {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const { data: { user }, error: userError } = await supabase.auth.getUser();
   if (!user || userError) {

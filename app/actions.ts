@@ -11,8 +11,8 @@ export const signUpAction = async (formData: FormData) => {
   const email = formData.get("email")?.toString();
   const password = formData.get("password")?.toString();
   const name = formData.get("name")?.toString();
-  const supabase = createClient();
-  const origin = headers().get("origin");
+  const supabase = await createClient();
+  const origin = (await headers()).get("origin");
 
   if (!email || !password || !name) {
     return redirect(`/sign-up?message=${encodeURIComponent(MENSAGENS.cadastro.camposObrigatorios)}`);
@@ -41,7 +41,7 @@ export const signUpAction = async (formData: FormData) => {
 export const signInAction = async (formData: FormData) => {
   const email = formData.get("email")?.toString();
   const password = formData.get("password")?.toString();
-  const supabase = createClient();
+  const supabase = await createClient();
 
   if (!email || !password) {
     return encodedRedirect("error", "/sign-in", MENSAGENS.login.erro);
@@ -63,8 +63,8 @@ export const signInAction = async (formData: FormData) => {
 // Função para redefinir senha
 export const forgotPasswordAction = async (formData: FormData) => {
   const email = formData.get("email")?.toString();
-  const supabase = createClient();
-  const origin = headers().get("origin");
+  const supabase = await createClient();
+  const origin = (await headers()).get("origin");
   const callbackUrl = formData.get("callbackUrl")?.toString();
 
   if (!email) {
@@ -89,7 +89,7 @@ export const forgotPasswordAction = async (formData: FormData) => {
 
 // Função para resetar senha
 export const resetPasswordAction = async (formData: FormData) => {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const password = formData.get("password")?.toString();
   const confirmPassword = formData.get("confirmPassword")?.toString();
@@ -116,7 +116,7 @@ export const resetPasswordAction = async (formData: FormData) => {
 
 // Função para deslogar o usuário
 export const signOutAction = async () => {
-  const supabase = createClient();
+  const supabase = await createClient();
   await supabase.auth.signOut();
   return redirect("/sign-in");
 };
@@ -127,7 +127,7 @@ export const signOutAction = async () => {
 export const criarPlanoAula = async (formData: FormData) => {
   const titulo = formData.get("titulo")?.toString();
   const disciplina_id = formData.get("disciplina_id")?.toString();  
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const { data: { user }, error: userError } = await supabase.auth.getUser();
   if (!user || userError) {
@@ -158,7 +158,7 @@ export const criarPlanoAula = async (formData: FormData) => {
 
 // Listar todos Planos de Aula
 export async function listarPlanosAula() {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   // Obtém usuário atual
   const { data: { user }, error: userError } = await supabase.auth.getUser();
@@ -182,7 +182,7 @@ export async function listarPlanosAula() {
 
 // Buscar Plano de Aula por ID
 export const buscarPlanoAula = async (id: string) => {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const { data, error } = await supabase
     .from('PlanoAula')
@@ -221,7 +221,7 @@ export const editarPlanoAula = async (formData: FormData) => {
     return { error: "Todos os campos são obrigatórios" };
   }
 
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const { data, error } = await supabase
     .from("PlanoAula")
@@ -240,7 +240,7 @@ export const editarPlanoAula = async (formData: FormData) => {
 
 // Deletar Plano de Aula
 export const deletarPlanoAula = async (planoId: string) => {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const { error } = await supabase
     .from("PlanoAula")
@@ -262,7 +262,7 @@ export async function inserirRegistroAula(
   planoAulaId: string,
   dados: { data: string; conteudo: string, observacoes: string }
 ) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('RegistroAula')
     .insert([
@@ -288,7 +288,7 @@ export async function editarRegistroAula(
   id: string,
   dados: { data: string; conteudo: string; observacoes: string }
 ) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('RegistroAula')
     .update({
@@ -309,7 +309,7 @@ export async function editarRegistroAula(
 
 
 export async function deletarRegistroAula(id: string) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { error } = await supabase.from('RegistroAula').delete().eq('id', id)
 
   if (error) {
@@ -319,7 +319,7 @@ export async function deletarRegistroAula(id: string) {
 }
 
 export async function listarRegistrosPorPlanoId(planoId: string) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from('RegistroAula')
     .select('*')
@@ -336,7 +336,7 @@ export async function listarRegistrosPorPlanoId(planoId: string) {
 
 // Função para listar disciplinas do usuário
 export const listarDisciplinas = async () => {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
     error: userError,
@@ -369,7 +369,7 @@ export const criarDisciplina = async (formData: FormData) => {
     return { error: "Nome da disciplina é obrigatório" };
   }
 
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const {
     data: { user },
@@ -401,7 +401,7 @@ export const criarDisciplina = async (formData: FormData) => {
 
 //Função para deletar Disciplina
 export const deletarDisciplina = async (disciplinaId: string) => {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   // Verifica se o usuário está autenticado
   const {
@@ -453,7 +453,7 @@ export const criarEnquete = async (formData: FormData) => {
     return { error: "Formato das opções inválido" };
   }
 
-  const supabase = createClient();
+  const supabase = await createClient();
 
   // Criar enquete
   const { data: enqueteData, error: enqueteError } = await supabase
@@ -480,7 +480,7 @@ export const criarEnquete = async (formData: FormData) => {
 };
 
 export const buscarEnquete = async (id: string) => {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   // Busca enquete ativa
   const { data: enquete, error: enqueteError } = await supabase
@@ -504,7 +504,7 @@ export const buscarEnquete = async (id: string) => {
 };
 
 export const registrarVoto = async (enqueteId: string, opcaoId: string) => {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   // Confirma se enquete está ativa
   const { data: enquete, error: enqueteError } = await supabase
@@ -538,7 +538,7 @@ export const registrarVoto = async (enqueteId: string, opcaoId: string) => {
 };
 
 export const buscarResultados = async (enqueteId: string) => {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   // Busca opções e conta votos usando join e agregação
   const { data, error } = await supabase
@@ -572,7 +572,7 @@ export const criarTutorial = async (formData: FormData) => {
         return { error: "Todos os campos são obrigatórios" };
     }
 
-    const supabase = createClient();
+    const supabase = await createClient();
 
     const { data, error } = await supabase
         .from("tutoriais")
@@ -588,7 +588,7 @@ export const criarTutorial = async (formData: FormData) => {
 };
 
 export const listarTutoriais = async () => {
-    const supabase = createClient();
+    const supabase = await createClient();
 
     const { data, error } = await supabase
         .from("tutoriais")
@@ -613,7 +613,7 @@ export const editarTutorial = async (formData: FormData) => {
         return { error: "Todos os campos são obrigatórios" };
     }
 
-    const supabase = createClient();
+    const supabase = await createClient();
 
     const { error } = await supabase
         .from("tutoriais")
@@ -629,7 +629,7 @@ export const editarTutorial = async (formData: FormData) => {
 };
 
 export const deletarTutorial = async (tutorialId: string) => {
-    const supabase = createClient();
+    const supabase = await createClient();
 
     const { error } = await supabase
         .from("tutoriais")
@@ -655,7 +655,7 @@ export const criarBibliografia = async (formData: FormData) => {
     return { error: "Todos os campos são obrigatórios" };
   }
 
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
     error: authError
@@ -684,7 +684,7 @@ export const criarBibliografia = async (formData: FormData) => {
 
 // Listar Bibliografias
 export const listarBibliografias = async (filtroDisciplinaId?: string) => {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
     error: authError
@@ -727,7 +727,7 @@ export const editarBibliografia = async (formData: FormData) => {
     return { error: "Todos os campos são obrigatórios" };
   }
 
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
     error: authError
@@ -758,7 +758,7 @@ export const editarBibliografia = async (formData: FormData) => {
 
 // Deletar Bibliografia
 export const deletarBibliografia = async (id: string) => {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
     error: authError
@@ -785,7 +785,7 @@ export const deletarBibliografia = async (id: string) => {
 // === FUNÇÕES PARA BIBLIOGRAFIA PÚBLICA ===
 
 export async function listarTodasBibliografias(filtroDisciplinaId?: string) {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const { data, error } = await supabase.rpc("td_bibliografia", {
     p_disciplina: filtroDisciplinaId && filtroDisciplinaId !== "all" ? filtroDisciplinaId : null
@@ -801,7 +801,7 @@ export async function listarTodasBibliografias(filtroDisciplinaId?: string) {
 
 
 export const buscarBibliografia = async (id: string) => {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const { data, error } = await supabase
     .from('Bibliografia')
@@ -829,7 +829,7 @@ export const buscarBibliografia = async (id: string) => {
 };
 
 export const listarTodasDisciplinas = async () => {
-  const supabase = createClient();
+  const supabase = await createClient();
   
   const { data, error } = await supabase
     .from("Disciplina")
@@ -845,7 +845,7 @@ export const listarTodasDisciplinas = async () => {
 };
 
 export async function carregarMetas() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return [];
 
@@ -864,7 +864,7 @@ export async function carregarMetas() {
 }
 
 export async function adicionarMeta(indicador: string, quantidade: number) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return null;
 
@@ -883,7 +883,7 @@ export async function adicionarMeta(indicador: string, quantidade: number) {
 }
 
 export async function removerMeta(id: string) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { error } = await supabase.from("metas").delete().eq("id", id);
   if (error) {
     console.error("Erro ao remover meta:", error.message);
@@ -891,7 +891,7 @@ export async function removerMeta(id: string) {
 }
 
 export async function carregarTarefas() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return [];
 
@@ -910,7 +910,7 @@ export async function carregarTarefas() {
 }
 
 export async function adicionarTarefa(titulo: string) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return null;
 
@@ -929,7 +929,7 @@ export async function adicionarTarefa(titulo: string) {
 }
 
 export async function atualizarStatusTarefa(id: string, concluida: boolean) {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const { data, error } = await supabase
     .from("tarefas")
@@ -947,7 +947,7 @@ export async function atualizarStatusTarefa(id: string, concluida: boolean) {
 }
 
 export async function removerTarefa(id: string) {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const { error } = await supabase
     .from("tarefas")

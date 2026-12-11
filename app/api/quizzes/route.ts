@@ -6,7 +6,7 @@ export async function GET(req: Request) {
   const disciplinaId = searchParams.get("disciplinaId");
 
   try {
-    const supabase = createClient();
+    const supabase = await createClient();
     
     // Verificar se o usuário está autenticado
     const { data: { user }, error: authError } = await supabase.auth.getUser();
@@ -44,7 +44,7 @@ export async function DELETE(req: Request) {
   }
 
   try {
-    const supabase = createClient();
+    const supabase = await createClient();
     
     // Verificar se o usuário está autenticado
     const { data: { user }, error: authError } = await supabase.auth.getUser();

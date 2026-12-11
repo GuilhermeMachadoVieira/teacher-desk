@@ -3,7 +3,7 @@ import { createServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
 
 // Protege todas as rotas que começam com "/home"
-const PROTECTED_PREFIXES = ["/home"];
+const PROTECTED_PREFIXES = ["/home", "/header", "/protected"];
 
 // Rotas que devem ser excluídas da proteção mesmo estando em /protected
 const EXCLUDED_PROTECTED_ROUTES = ["/protected/reset-password"];
@@ -57,9 +57,7 @@ export const updateSession = async (request: NextRequest) => {
     return response;
   } catch (error) {
     console.error("Erro no middleware:", error);
-    return NextResponse.next({
-      request: { headers: request.headers },
-    });
+    return NextResponse.redirect(new URL("/sign-in", request.url));
   }
 };
 

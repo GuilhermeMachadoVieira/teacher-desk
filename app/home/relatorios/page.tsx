@@ -7,7 +7,7 @@ import GraficoDesempenhoDisciplina from "./_components/GraficoDesempenhoDiscipli
 import { FaChartBar, FaGraduationCap, FaTrophy } from "react-icons/fa";
 
 export default async function RelatoriosPage() {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   // Obter usuário logado
   const { data: userData, error: userError } = await supabase.auth.getUser();

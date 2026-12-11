@@ -6,7 +6,7 @@ import { redirect } from 'next/navigation';
 import Grid from "../_components/Grid";
 
 export default async function Home() {
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const {
     data: { user },

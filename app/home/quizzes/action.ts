@@ -10,7 +10,7 @@ interface Question {
 }
 
 export async function listarDisciplinas() {
-  const supabase = createClient();
+  const supabase = await createClient();
   
   const { data: { user }, error: authError } = await supabase.auth.getUser();
   if (authError || !user) {
@@ -27,7 +27,7 @@ export async function saveQuiz(title: string, questions: Question[], disciplinaI
     throw new Error("Preencha o título e todas as perguntas com pelo menos duas opções.");
   }
 
-  const supabase = createClient();
+  const supabase = await createClient();
   
   // Capturar o usuário autenticado
   const { data: { user }, error: authError } = await supabase.auth.getUser();
@@ -72,7 +72,7 @@ export async function saveQuiz(title: string, questions: Question[], disciplinaI
 }
 
 export async function listarQuizzes() {
-  const supabase = createClient();
+  const supabase = await createClient();
   
   // Verificar se o usuário está autenticado
   const { data: { user }, error: authError } = await supabase.auth.getUser();
@@ -92,7 +92,7 @@ export async function listarQuizzes() {
 
 export async function buscarQuizParaEdicao(quizId: string) {
   try {
-    const supabase = createClient();
+    const supabase = await createClient();
     
     // Verificar se o usuário está autenticado
     const { data: { user }, error: authError } = await supabase.auth.getUser();
@@ -158,7 +158,7 @@ export async function atualizarQuiz(quizId: string, title: string, questions: Qu
   }
 
   try {
-    const supabase = createClient();
+    const supabase = await createClient();
     
     // Verificar se o usuário está autenticado
     const { data: { user }, error: authError } = await supabase.auth.getUser();
@@ -231,7 +231,7 @@ export async function atualizarQuiz(quizId: string, title: string, questions: Qu
 
 export async function criarSessaoQuiz(quizId: string, nomeSessao: string) {
   try {
-    const supabase = createClient();
+    const supabase = await createClient();
     
     // Verificar se o usuário está autenticado
     const { data: { user }, error: authError } = await supabase.auth.getUser();
@@ -276,7 +276,7 @@ export async function criarSessaoQuiz(quizId: string, nomeSessao: string) {
 
 export async function listarSessoesQuiz(quizId: string) {
   try {
-    const supabase = createClient();
+    const supabase = await createClient();
     
     // Verificar se o usuário está autenticado
     const { data: { user }, error: authError } = await supabase.auth.getUser();
@@ -329,7 +329,7 @@ export async function listarSessoesQuiz(quizId: string) {
 
 export async function obterLinkQuizSession(sessaoId: string) {
   try {
-    const supabase = createClient();
+    const supabase = await createClient();
     
     // Verificar se o usuário está autenticado
     const { data: { user }, error: authError } = await supabase.auth.getUser();
@@ -367,7 +367,7 @@ export async function obterLinkQuizSession(sessaoId: string) {
 
 export async function excluirSessaoQuiz(sessaoId: string) {
   try {
-    const supabase = createClient();
+    const supabase = await createClient();
     
     // Verificar se o usuário está autenticado
     const { data: { user }, error: authError } = await supabase.auth.getUser();
@@ -418,7 +418,7 @@ export async function excluirSessaoQuiz(sessaoId: string) {
 // Função para obter resultados de um quiz (movida para action.ts)
 export async function obterResultadosQuiz(quizId: string, sessionId?: string) {
   try {
-    const supabase = createClient();
+    const supabase = await createClient();
 
     // Consulta base para obter participantes
     let participantesQuery = supabase
@@ -576,7 +576,7 @@ export async function obterResultadosQuiz(quizId: string, sessionId?: string) {
 // Função para atualizar o score de um participante
 export async function atualizarScoreParticipante(participanteId: string, score: number) {
   try {
-    const supabase = createClient();
+    const supabase = await createClient();
 
     const { error } = await supabase
       .from("Participante")
