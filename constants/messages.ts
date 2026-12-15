@@ -3,7 +3,8 @@
 export const MENSAGENS = {
     cadastro: {
       camposObrigatorios: "Nome, e-mail e senha são obrigatórios.",
-      sucesso: "Obrigado por se cadastrar! Verifique seu e-mail para ativar sua conta.",
+      erro: "Não foi possível concluir o pedido de cadastro. Confira os dados e tente novamente.",
+      sucesso: "Pedido de cadastro recebido. Se for necessário confirmar seu e-mail, siga as instruções que receber.",
     },
     login: {
       erro: "E-mail ou senha inválidos.",

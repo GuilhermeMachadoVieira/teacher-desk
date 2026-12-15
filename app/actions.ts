@@ -15,7 +15,7 @@ export const signUpAction = async (formData: FormData) => {
   const origin = (await headers()).get("origin");
 
   if (!email || !password || !name) {
-    return redirect(`/sign-up?message=${encodeURIComponent(MENSAGENS.cadastro.camposObrigatorios)}`);
+    return encodedRedirect("error", "/sign-up", MENSAGENS.cadastro.camposObrigatorios);
   }
 
   const { error } = await supabase.auth.signUp({
@@ -31,10 +31,10 @@ export const signUpAction = async (formData: FormData) => {
 
   if (error) {
     console.error(error.code, error.message);
-    return redirect(`/sign-up?message=${encodeURIComponent(error.message)}`);
+    return encodedRedirect("error", "/sign-up", MENSAGENS.cadastro.erro);
   }
 
-  return redirect(`/sign-up?message=${encodeURIComponent(MENSAGENS.cadastro.sucesso)}`);
+  return encodedRedirect("success", "/sign-in", MENSAGENS.cadastro.sucesso);
 };
 
 // Função para fazer login
