@@ -27,12 +27,12 @@ export const EditorDescricao = ({ content, setContent }: Props) => {
   const activeClass = (isActive: boolean) =>
     isActive
       ? "bg-blue-500 text-white"
-      : "bg-gray-100 text-gray-700 hover:bg-gray-200";
+      : "bg-muted text-muted-foreground hover:bg-gray-200";
 
   return (
-    <div className="relative max-w-full bg-white dark:bg-[#1c1c1e] border border-gray-200 dark:border-gray-700 rounded-xl shadow-sm transition">
+    <div className="relative max-w-full bg-white dark:bg-[#1c1c1e] border border-border rounded-xl shadow-sm transition">
       {/* Toolbar fixa acima do editor */}
-      <div className="flex gap-2 px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 rounded-t-xl">
+      <div className="flex gap-2 px-4 py-2 border-b border-border bg-muted rounded-t-xl">
         <Button
           size="sm"
           type="button"

@@ -124,14 +124,14 @@ export default async function RelatoriosPage() {
         {/* Cabeçalho */}
         <div className="td-module-header">
           <div className="td-module-heading flex items-center gap-3">
-            <div className="p-3 rounded-xl bg-gradient-to-r from-purple-500 to-pink-600">
+            <div className="p-3 rounded-xl bg-[#244db5]">
               <FaChartBar className="text-white text-xl" />
             </div>
             <div>
               <h1 className="td-module-title">
                 Relatórios
               </h1>
-              <p className="text-gray-600 dark:text-gray-300 text-lg mt-1">
+              <p className="text-muted-foreground text-lg mt-1">
                 Veja dados, desempenho e estatísticas personalizadas.
               </p>
             </div>
@@ -153,9 +153,9 @@ export default async function RelatoriosPage() {
             />
 
             {/* Diário de Aula */}
-            <Card className="cursor-pointer hover:shadow-2xl transition-all duration-300 transform hover:scale-105 border-2 border-gray-200 dark:border-gray-600 hover:border-purple-300 dark:hover:border-purple-500 bg-white dark:bg-gray-800 rounded-2xl">
+            <Card className="cursor-pointer hover:shadow-2xl transition-all duration-300 transform hover:scale-105 border-2 border-border hover:border-purple-300 dark:hover:border-purple-500 bg-card rounded-lg">
               <CardContent className="p-0">
-                <div className="bg-gradient-to-r from-purple-500 to-purple-600 p-4 rounded-t-2xl">
+                <div className="bg-[#244db5] p-4 rounded-t-2xl">
                   <div className="flex items-center space-x-3">
                     <FaGraduationCap className="text-white text-2xl" />
                     <h3 className="text-xl font-bold text-white">
@@ -167,7 +167,7 @@ export default async function RelatoriosPage() {
                   <div className="text-6xl font-bold text-purple-600 dark:text-purple-400 mb-4">
                     {totalPlanosUsuario ?? 0}
                   </div>
-                  <p className="text-gray-600 dark:text-gray-300 text-lg">
+                  <p className="text-muted-foreground text-lg">
                     Diários criados
                   </p>
                 </div>
@@ -175,9 +175,9 @@ export default async function RelatoriosPage() {
             </Card>
 
             {/* Taxa de Acerto */}
-            <Card className="cursor-pointer hover:shadow-2xl transition-all duration-300 transform hover:scale-105 border-2 border-gray-200 dark:border-gray-600 hover:border-yellow-300 dark:hover:border-yellow-500 bg-white dark:bg-gray-800 rounded-2xl">
+            <Card className="cursor-pointer hover:shadow-2xl transition-all duration-300 transform hover:scale-105 border-2 border-border hover:border-yellow-300 dark:hover:border-yellow-500 bg-card rounded-lg">
               <CardContent className="p-0">
-                <div className="bg-gradient-to-r from-yellow-500 to-yellow-600 p-4 rounded-t-2xl">
+                <div className="bg-amber-700 p-4 rounded-t-2xl">
                   <div className="flex items-center space-x-3">
                     <FaTrophy className="text-white text-2xl" />
                     <h3 className="text-xl font-bold text-white">Taxa de Acerto</h3>
@@ -187,7 +187,7 @@ export default async function RelatoriosPage() {
                   <div className="text-6xl font-bold text-yellow-600 dark:text-yellow-400 mb-4">
                     {taxaAcertosGeral.toFixed(1)}%
                   </div>
-                  <p className="text-gray-600 dark:text-gray-300 text-lg">
+                  <p className="text-muted-foreground text-lg">
                     Nos quizzes realizados
                   </p>
                 </div>

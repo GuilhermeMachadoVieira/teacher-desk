@@ -19,7 +19,7 @@ const getPrioridadeIcon = (prioridade: string) => {
     case 'baixa':
       return <FaCheckCircle className="text-green-500" />;
     default:
-      return <FaCalendarAlt className="text-gray-500" />;
+      return <FaCalendarAlt className="text-muted-foreground" />;
   }
 };
 
@@ -45,18 +45,18 @@ export default function GraficoEventos({ dados }: Props) {
   const totalEventos = valores.reduce((acc, val) => acc + val, 0);
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+    <div className="bg-card rounded-lg shadow-sm border border-border overflow-hidden">
       {/* Header */}
-      <div className="bg-gradient-to-r from-purple-50 to-pink-100 dark:from-gray-700 dark:to-gray-600 px-6 py-4 border-b border-gray-200 dark:border-gray-600">
+      <div className="bg-muted px-6 py-4 border-b border-border">
         <div className="flex items-center space-x-3">
-          <div className="p-2 rounded-xl bg-gradient-to-r from-purple-500 to-pink-600">
+          <div className="p-2 rounded-xl bg-[#244db5]">
             <FaCalendarAlt className="text-white text-lg" />
           </div>
           <div>
-            <h3 className="text-xl font-bold text-gray-900 dark:text-white">
+            <h3 className="text-xl font-bold text-foreground">
               Eventos por Prioridade
             </h3>
-            <p className="text-gray-600 dark:text-gray-300 text-sm">
+            <p className="text-muted-foreground text-sm">
               Distribuição dos eventos cadastrados
             </p>
           </div>
@@ -64,12 +64,12 @@ export default function GraficoEventos({ dados }: Props) {
       </div>
 
       {/* Total de Eventos */}
-      <div className="px-6 py-4 bg-gray-50 dark:bg-gray-750 border-b border-gray-200 dark:border-gray-600">
+      <div className="px-6 py-4 bg-muted border-b border-border">
         <div className="text-center">
           <p className="text-3xl font-bold text-purple-600 dark:text-purple-400">
             {totalEventos}
           </p>
-          <p className="text-sm text-gray-600 dark:text-gray-400">Total de Eventos</p>
+          <p className="text-sm text-muted-foreground">Total de Eventos</p>
         </div>
       </div>
 
@@ -120,18 +120,18 @@ export default function GraficoEventos({ dados }: Props) {
           {dados.map((item, index) => {
             const percentage = ((item.quantidade / totalEventos) * 100).toFixed(1);
             return (
-              <div key={index} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+              <div key={index} className="flex items-center justify-between p-3 bg-muted rounded-lg">
                 <div className="flex items-center space-x-3">
                   {getPrioridadeIcon(item.prioridade)}
-                  <span className="font-medium text-gray-900 dark:text-white">
+                  <span className="font-medium text-foreground">
                     {item.prioridade}
                   </span>
                 </div>
                 <div className="text-right">
-                  <span className="text-lg font-bold text-gray-900 dark:text-white">
+                  <span className="text-lg font-bold text-foreground">
                     {item.quantidade}
                   </span>
-                  <span className="text-sm text-gray-500 dark:text-gray-400 ml-2">
+                  <span className="text-sm text-muted-foreground ml-2">
                     ({percentage}%)
                   </span>
                 </div>

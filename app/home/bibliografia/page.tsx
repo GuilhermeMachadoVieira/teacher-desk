@@ -240,7 +240,7 @@ const Bibliografia: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="td-module">
           <div className="p-8 text-center">
-            <p className="text-xl text-gray-500 dark:text-gray-400">Carregando...</p>
+            <p className="text-xl text-muted-foreground">Carregando...</p>
           </div>
         </div>
       </div>
@@ -249,19 +249,19 @@ const Bibliografia: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+      <div className="bg-card rounded-lg shadow-sm border border-border overflow-hidden">
         {/* Cabeçalho do Conteúdo */}
         <div className="td-module-header">
           <div className="flex items-center justify-between flex-wrap gap-4">
             <div className="td-module-heading flex items-center gap-3">
-              <div className="p-3 rounded-xl bg-gradient-to-r from-blue-500 to-purple-600">
+              <div className="p-3 rounded-xl bg-[#244db5]">
                 <FaSearch className="text-white text-xl" />
               </div>
               <div>
                 <h1 className="td-module-title">
                   Bibliografias
                 </h1>
-                <p className="text-gray-600 dark:text-gray-300 text-lg mt-1">
+                <p className="text-muted-foreground text-lg mt-1">
                   Adicione links de bibliografias e conteúdos para suas disciplinas
                 </p>
               </div>
@@ -270,7 +270,7 @@ const Bibliografia: React.FC = () => {
             <Button
               onClick={abrirModalNovo}
               disabled={carregando}
-              className="bg-[#244db5] hover:bg-[#193986] text-white px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 flex items-center space-x-2 disabled:opacity-50"
+              className="bg-[#244db5] hover:bg-[#193986] text-white px-6 py-3 rounded-xl shadow-lg hover:shadow-md transition-all duration-200 flex items-center space-x-2 disabled:opacity-50"
             >
               <FaPlus className="text-lg" />
               <span className="font-semibold">Adicionar Livro</span>
@@ -279,7 +279,7 @@ const Bibliografia: React.FC = () => {
         </div>
 
         {/* Filtros */}
-        <div className="p-8 border-b border-gray-200 dark:border-gray-600">
+        <div className="p-8 border-b border-border">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
             {/* Campo de Busca */}
             <div className="relative">
@@ -290,7 +290,7 @@ const Bibliografia: React.FC = () => {
                   setBusca(e.target.value);
                   setPaginaAtual(1);
                 }}
-                className="pl-12 pr-4 py-3 text-lg border-2 border-gray-300 dark:border-gray-600 rounded-xl focus:border-blue-500 dark:focus:border-blue-400 transition-colors"
+                className="pl-12 pr-4 py-3 text-lg border-2 border-border rounded-xl focus:border-primary dark:focus:border-blue-400 transition-colors"
               />
               <FaSearch className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 text-lg" />
             </div>
@@ -317,11 +317,11 @@ const Bibliografia: React.FC = () => {
           {livrosVisiveis.map((item) => (
             <div
               key={item.id}
-              className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl p-6 flex flex-col justify-between shadow hover:shadow-lg transition-shadow"
+              className="bg-card border border-border rounded-xl p-6 flex flex-col justify-between shadow hover:shadow-lg transition-shadow"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-semibold text-lg text-gray-900 dark:text-white truncate max-w-[70%]">
+                  <h3 className="font-semibold text-lg text-foreground truncate max-w-[70%]">
                     {item.titulo}
                   </h3>
                   <div className="flex space-x-3">
@@ -344,11 +344,11 @@ const Bibliografia: React.FC = () => {
                   </div>
                 </div>
 
-                <p className="text-gray-700 dark:text-gray-300 mb-1">
+                <p className="text-muted-foreground mb-1">
                   <strong>Disciplina: </strong>
                   {getNomeDisciplina(item.disciplina_id)}
                 </p>
-                <p className="text-gray-700 dark:text-gray-300 mb-2">
+                <p className="text-muted-foreground mb-2">
                   <strong>Adicionado por: </strong>
                   {item.nome_professor || "-"}
                 </p>
@@ -366,7 +366,7 @@ const Bibliografia: React.FC = () => {
           ))}
 
           {livrosVisiveis.length === 0 && (
-            <p className="text-center text-gray-500 dark:text-gray-400 col-span-full">
+            <p className="text-center text-muted-foreground col-span-full">
               Nenhum livro encontrado.
             </p>
           )}
@@ -381,7 +381,7 @@ const Bibliografia: React.FC = () => {
             >
               Anterior
             </Button>
-            <span className="px-3 py-1 rounded bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300">
+            <span className="px-3 py-1 rounded bg-muted text-muted-foreground">
               Página {paginaAtual} de {totalPaginas}
             </span>
             <Button

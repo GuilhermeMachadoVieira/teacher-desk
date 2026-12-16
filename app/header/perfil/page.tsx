@@ -80,7 +80,7 @@ export default function MeuPerfil() {
       <div className="min-h-[55vh] flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto mb-4"></div>
-          <p className="text-lg text-gray-600 dark:text-gray-300">Carregando perfil...</p>
+          <p className="text-lg text-muted-foreground">Carregando perfil...</p>
         </div>
       </div>
     );
@@ -94,14 +94,14 @@ export default function MeuPerfil() {
         <div className="td-module-header">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="td-module-heading flex items-center gap-3">
-              <div className="p-3 rounded-xl bg-gradient-to-r from-purple-500 to-pink-600">
+              <div className="p-3 rounded-xl bg-[#244db5]">
                 <FaUser className="text-white text-xl" />
               </div>
               <div>
                 <h1 className="td-module-title">
                   Informações Pessoais
                 </h1>
-                <p className="text-gray-600 dark:text-gray-300 text-lg mt-1">
+                <p className="text-muted-foreground text-lg mt-1">
                   Seus dados e configurações de conta
                 </p>
               </div>
@@ -109,7 +109,7 @@ export default function MeuPerfil() {
           </div>
 
           <div className="td-module-body">
-            <Card className="border-2 border-gray-200 dark:border-gray-600 bg-gradient-to-r from-white to-gray-50 dark:from-gray-800 dark:to-gray-700 shadow-lg">
+            <Card className="border-2 border-border bg-muted shadow-lg">
               <CardContent className="p-8">
                 <div className="flex flex-col lg:flex-row items-center gap-8">
                   <div className="flex flex-col items-center space-y-4">
@@ -119,12 +119,12 @@ export default function MeuPerfil() {
                         alt="Avatar"
                         className="w-32 h-32 rounded-full object-cover border-4 border-white dark:border-gray-600 shadow-lg"
                       />
-                      <div className="absolute -bottom-2 -right-2 bg-gradient-to-r from-purple-500 to-pink-600 p-2 rounded-full shadow-lg">
+                      <div className="absolute -bottom-2 -right-2 bg-[#244db5] p-2 rounded-full shadow-lg">
                         <FaEdit className="text-white text-sm" />
                       </div>
                     </div>
                     <Button
-                      className="bg-gradient-to-r from-purple-500 to-pink-600 text-white px-6 py-2 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105"
+                      className="bg-[#244db5] text-white px-6 py-2 rounded-xl shadow-lg hover:shadow-md transition-all duration-200 hover:scale-105"
                       onClick={() => setModalOpen(true)}
                     >
                       <FaCog className="mr-2" />
@@ -134,16 +134,16 @@ export default function MeuPerfil() {
 
                   <div className="flex-1 space-y-6 text-center lg:text-left">
                     <div className="space-y-4">
-                      <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md border border-gray-200 dark:border-gray-600">
-                        <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+                      <div className="bg-card p-6 rounded-xl shadow-md border border-border">
+                        <h3 className="text-2xl font-bold text-foreground mb-2">
                           {user.user_metadata?.name ?? "Nome não informado"}
                         </h3>
-                        <p className="text-lg text-gray-600 dark:text-gray-400">
+                        <p className="text-lg text-muted-foreground">
                           {user.email}
                         </p>
                       </div>
 
-                      <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 p-6 rounded-xl border border-blue-200 dark:border-blue-700">
+                      <div className="bg-muted p-6 rounded-xl border border-blue-200 dark:border-blue-700">
                         <p className="text-sm font-semibold text-blue-700 dark:text-blue-300 uppercase tracking-wide mb-1">
                           ID da Conta
                         </p>
@@ -166,17 +166,17 @@ export default function MeuPerfil() {
 
       {/* Modal de Seleção de Avatar */}
       <Dialog open={modalOpen} onOpenChange={setModalOpen}>
-        <DialogContent className="max-w-2xl bg-white dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-600 shadow-2xl">
-          <DialogHeader className="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-600 px-6 py-4 -mx-6 -mt-6 mb-6 border-b border-gray-200 dark:border-gray-600">
+        <DialogContent className="max-w-2xl bg-card border-2 border-border shadow-2xl">
+          <DialogHeader className="bg-muted px-6 py-4 -mx-6 -mt-6 mb-6 border-b border-border">
             <div className="flex items-center space-x-4">
-              <div className="p-3 rounded-xl bg-gradient-to-r from-purple-500 to-pink-600">
+              <div className="p-3 rounded-xl bg-[#244db5]">
                 <FaUser className="text-white text-xl" />
               </div>
               <div>
-                <DialogTitle className="text-2xl font-bold text-gray-900 dark:text-white">
+                <DialogTitle className="text-2xl font-bold text-foreground">
                   Escolha seu Avatar
                 </DialogTitle>
-                <DialogDescription className="text-lg text-gray-600 dark:text-gray-300 mt-1">
+                <DialogDescription className="text-lg text-muted-foreground mt-1">
                   Selecione um avatar que represente você
                 </DialogDescription>
               </div>
@@ -188,7 +188,7 @@ export default function MeuPerfil() {
               <button
                 key={avatar}
                 onClick={() => setAvatarSelecionado(avatar)}
-                className={`group relative rounded-2xl border-4 transition-all duration-200 focus:outline-none hover:scale-105 ${avatarSelecionado === avatar
+                className={`group relative rounded-lg border-4 transition-all duration-200 focus:outline-none hover:scale-105 ${avatarSelecionado === avatar
                   ? "border-purple-500 shadow-lg shadow-purple-500/25"
                   : "border-transparent hover:border-purple-300 hover:shadow-lg"
                   }`}
@@ -207,11 +207,11 @@ export default function MeuPerfil() {
             ))}
           </div>
 
-          <DialogFooter className="flex justify-end gap-3 px-6 py-4 -mx-6 -mb-6 bg-gray-50 dark:bg-gray-700 border-t border-gray-200 dark:border-gray-600">
+          <DialogFooter className="flex justify-end gap-3 px-6 py-4 -mx-6 -mb-6 bg-muted border-t border-border">
             <DialogClose asChild>
               <Button
                 variant="ghost"
-                className="px-6 py-2 text-lg font-semibold text-gray-600 hover:text-gray-800 hover:bg-gray-200 dark:text-gray-300 dark:hover:text-gray-100 dark:hover:bg-gray-600"
+                className="px-6 py-2 text-lg font-semibold text-muted-foreground hover:text-gray-800 hover:bg-gray-200 dark:text-gray-300 dark:hover:text-gray-100 dark:hover:bg-gray-600"
               >
                 Cancelar
               </Button>
@@ -221,7 +221,7 @@ export default function MeuPerfil() {
               <Button
                 onClick={salvarAvatar}
                 disabled={!avatarSelecionado}
-                className="bg-gradient-to-r from-purple-500 to-pink-600 text-white px-8 py-2 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+                className="bg-[#244db5] text-white px-8 py-2 rounded-xl shadow-lg hover:shadow-md transition-all duration-200 hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
               >
                 Confirmar
               </Button>

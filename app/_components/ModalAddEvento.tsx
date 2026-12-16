@@ -184,9 +184,9 @@ const ModalAddEvento: React.FC<ModalAddEventoProps> = ({
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-60 backdrop-blur-sm flex justify-center items-center z-50 p-4">
-      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-lg mx-4 overflow-hidden">
+      <div className="bg-card rounded-lg shadow-2xl w-full max-w-lg mx-4 overflow-hidden">
         {/* Header */}
-        <div className="bg-gradient-to-r from-blue-50 to-indigo-100 dark:from-gray-700 dark:to-gray-600 px-6 py-4 border-b border-gray-200 dark:border-gray-600">
+        <div className="bg-muted px-6 py-4 border-b border-border">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
               <div className={`p-2 rounded-xl ${evento ? "bg-orange-500" : "bg-green-500"}`}>
@@ -197,10 +197,10 @@ const ModalAddEvento: React.FC<ModalAddEventoProps> = ({
                 )}
               </div>
               <div>
-                <h2 className="text-xl font-bold text-gray-900 dark:text-white">
+                <h2 className="text-xl font-bold text-foreground">
                   {evento ? "Editar Evento" : "Novo Evento"}
                 </h2>
-                <p className="text-gray-600 dark:text-gray-300 text-sm">
+                <p className="text-muted-foreground text-sm">
                   {evento ? "Modifique as informações do evento" : 
                    selectedDate ? `Adicionar evento para ${formatSelectedDate(selectedDate)}` :
                    "Adicione um novo evento ao calendário"}
@@ -209,9 +209,9 @@ const ModalAddEvento: React.FC<ModalAddEventoProps> = ({
             </div>
             <button
               onClick={onClose}
-              className="p-2 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors"
+              className="p-2 hover:bg-accent rounded-lg transition-colors"
             >
-              <FaTimes className="text-gray-500 dark:text-gray-400" />
+              <FaTimes className="text-muted-foreground" />
             </button>
           </div>
         </div>
@@ -220,13 +220,13 @@ const ModalAddEvento: React.FC<ModalAddEventoProps> = ({
         <div className="p-6 space-y-6">
           {/* Nome do Evento */}
           <div>
-            <label htmlFor="nome" className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+            <label htmlFor="nome" className="block text-sm font-semibold text-muted-foreground mb-2">
               Nome do Evento
             </label>
             <input
               id="nome"
               type="text"
-              className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 transition-all"
+              className="w-full px-4 py-3 border border-border rounded-xl focus:ring-2 focus:ring-ring focus:border-transparent bg-card text-foreground placeholder:text-muted-foreground transition-all"
               placeholder="Digite o nome do evento"
               value={nome}
               onChange={(e) => setNome(e.target.value)}
@@ -235,13 +235,13 @@ const ModalAddEvento: React.FC<ModalAddEventoProps> = ({
 
           {/* Descrição */}
           <div>
-            <label htmlFor="descricao" className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+            <label htmlFor="descricao" className="block text-sm font-semibold text-muted-foreground mb-2">
               Descrição
             </label>
             <textarea
               id="descricao"
               rows={3}
-              className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 resize-none transition-all"
+              className="w-full px-4 py-3 border border-border rounded-xl focus:ring-2 focus:ring-ring focus:border-transparent bg-card text-foreground placeholder:text-muted-foreground resize-none transition-all"
               placeholder="Descreva os detalhes do evento"
               value={descricao}
               onChange={(e) => setDescricao(e.target.value)}
@@ -251,7 +251,7 @@ const ModalAddEvento: React.FC<ModalAddEventoProps> = ({
           {/* Data e Prioridade */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="data" className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+              <label htmlFor="data" className="block text-sm font-semibold text-muted-foreground mb-2">
                 Data
                 {selectedDate && !evento && (
                   <span className="text-blue-500 text-xs ml-2">
@@ -262,19 +262,19 @@ const ModalAddEvento: React.FC<ModalAddEventoProps> = ({
               <input
                 id="data"
                 type="date"
-                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white transition-all"
+                className="w-full px-4 py-3 border border-border rounded-xl focus:ring-2 focus:ring-ring focus:border-transparent bg-card text-foreground transition-all"
                 value={data}
                 onChange={(e) => setData(e.target.value)}
               />
             </div>
 
             <div>
-              <label htmlFor="prioridade" className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+              <label htmlFor="prioridade" className="block text-sm font-semibold text-muted-foreground mb-2">
                 Prioridade
               </label>
               <select
                 id="prioridade"
-                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white transition-all"
+                className="w-full px-4 py-3 border border-border rounded-xl focus:ring-2 focus:ring-ring focus:border-transparent bg-card text-foreground transition-all"
                 value={prioridade}
                 onChange={(e) => setPrioridade(e.target.value as "alta" | "media" | "baixa")}
               >
@@ -287,7 +287,7 @@ const ModalAddEvento: React.FC<ModalAddEventoProps> = ({
 
           {/* Preview da Prioridade */}
           <div className="flex items-center space-x-2">
-            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Preview:</span>
+            <span className="text-sm font-medium text-muted-foreground">Preview:</span>
             <span className={`px-3 py-1 rounded-full text-xs font-semibold ${getPrioridadeColor(prioridade)}`}>
               {prioridade.toUpperCase()}
             </span>
@@ -295,11 +295,11 @@ const ModalAddEvento: React.FC<ModalAddEventoProps> = ({
         </div>
 
         {/* Actions */}
-        <div className="bg-gray-50 dark:bg-gray-700 px-6 py-4 flex flex-col sm:flex-row gap-3 justify-between">
+        <div className="bg-muted px-6 py-4 flex flex-col sm:flex-row gap-3 justify-between">
           <div className="flex gap-3">
             <button
               onClick={onClose}
-              className="px-6 py-3 bg-gray-200 dark:bg-gray-600 text-gray-700 dark:text-gray-300 rounded-xl font-semibold hover:bg-gray-300 dark:hover:bg-gray-500 transition-all duration-200 flex items-center justify-center gap-2"
+              className="px-6 py-3 bg-muted text-muted-foreground rounded-xl font-semibold hover:bg-accent transition-all duration-200 flex items-center justify-center gap-2"
             >
               <FaTimes className="text-sm" />
               Cancelar
@@ -329,7 +329,7 @@ const ModalAddEvento: React.FC<ModalAddEventoProps> = ({
 
             <button
               onClick={handleGerenciarEvento}
-              className="px-6 py-3 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white rounded-xl font-semibold transition-all duration-200 flex items-center gap-2 shadow-lg hover:shadow-xl"
+              className="px-6 py-3 bg-[#244db5] text-white rounded-xl font-semibold transition-all duration-200 flex items-center gap-2 shadow-lg hover:shadow-md"
             >
               <FaSave className="text-sm" />
               {evento ? "Salvar" : "Adicionar"}
@@ -340,7 +340,7 @@ const ModalAddEvento: React.FC<ModalAddEventoProps> = ({
         {/* Confirmation Complete Modal */}
         {showConfirmComplete && (
           <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-60 p-4">
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-md mx-4 overflow-hidden">
+            <div className="bg-card rounded-lg shadow-2xl w-full max-w-md mx-4 overflow-hidden">
               <div className="bg-gradient-to-r from-green-50 to-green-100 dark:from-green-900 dark:to-green-800 px-6 py-4 border-b border-green-200 dark:border-green-700">
                 <div className="flex items-center space-x-3">
                   <div className="p-2 bg-green-500 rounded-xl">
@@ -358,20 +358,20 @@ const ModalAddEvento: React.FC<ModalAddEventoProps> = ({
               </div>
               
               <div className="p-6">
-                <p className="text-gray-700 dark:text-gray-300 text-center mb-6">
+                <p className="text-muted-foreground text-center mb-6">
                   Tem certeza que deseja marcar o evento <strong>{nome}</strong> como concluído e removê-lo da lista?
                 </p>
                 
                 <div className="flex gap-3 justify-center">
                   <button
                     onClick={() => setShowConfirmComplete(false)}
-                    className="px-6 py-3 bg-gray-200 dark:bg-gray-600 text-gray-700 dark:text-gray-300 rounded-xl font-semibold hover:bg-gray-300 dark:hover:bg-gray-500 transition-all duration-200"
+                    className="px-6 py-3 bg-muted text-muted-foreground rounded-xl font-semibold hover:bg-accent transition-all duration-200"
                   >
                     Cancelar
                   </button>
                   <button
                     onClick={handleConcluirEvento}
-                    className="px-6 py-3 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white rounded-xl font-semibold transition-all duration-200 shadow-lg hover:shadow-xl"
+                    className="px-6 py-3 bg-emerald-700 text-white rounded-xl font-semibold transition-all duration-200 shadow-lg hover:shadow-md"
                   >
                     Confirmar e Remover
                   </button>
@@ -384,7 +384,7 @@ const ModalAddEvento: React.FC<ModalAddEventoProps> = ({
         {/* Confirmation Delete Modal */}
         {showConfirmDelete && (
           <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-60 p-4">
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-md mx-4 overflow-hidden">
+            <div className="bg-card rounded-lg shadow-2xl w-full max-w-md mx-4 overflow-hidden">
               <div className="bg-gradient-to-r from-red-50 to-red-100 dark:from-red-900 dark:to-red-800 px-6 py-4 border-b border-red-200 dark:border-red-700">
                 <div className="flex items-center space-x-3">
                   <div className="p-2 bg-red-500 rounded-xl">
@@ -402,20 +402,20 @@ const ModalAddEvento: React.FC<ModalAddEventoProps> = ({
               </div>
               
               <div className="p-6">
-                <p className="text-gray-700 dark:text-gray-300 text-center mb-6">
+                <p className="text-muted-foreground text-center mb-6">
                   Tem certeza que deseja excluir o evento <strong>{nome}</strong>?
                 </p>
                 
                 <div className="flex gap-3 justify-center">
                   <button
                     onClick={() => setShowConfirmDelete(false)}
-                    className="px-6 py-3 bg-gray-200 dark:bg-gray-600 text-gray-700 dark:text-gray-300 rounded-xl font-semibold hover:bg-gray-300 dark:hover:bg-gray-500 transition-all duration-200"
+                    className="px-6 py-3 bg-muted text-muted-foreground rounded-xl font-semibold hover:bg-accent transition-all duration-200"
                   >
                     Cancelar
                   </button>
                   <button
                     onClick={handleDeletarEvento}
-                    className="px-6 py-3 bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white rounded-xl font-semibold transition-all duration-200 shadow-lg hover:shadow-xl"
+                    className="px-6 py-3 bg-red-700 text-white rounded-xl font-semibold transition-all duration-200 shadow-lg hover:shadow-md"
                   >
                     Confirmar Exclusão
                   </button>

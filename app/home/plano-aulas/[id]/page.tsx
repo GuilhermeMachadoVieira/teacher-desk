@@ -192,14 +192,14 @@ export default function RegistrosPlanoAula() {
         <div className="td-module-header">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="td-module-heading flex items-center gap-3">
-              <div className="p-3 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600">
+              <div className="p-3 rounded-xl bg-[#244db5]">
                 <FaClipboardList className="text-white text-xl" />
               </div>
               <div>
                 <h1 className="td-module-title">
                   Registros de Aulas
                 </h1>
-                <p className="text-gray-600 dark:text-gray-300 text-lg mt-1">
+                <p className="text-muted-foreground text-lg mt-1">
                   Gerencie os registros das suas aulas
                 </p>
               </div>
@@ -210,17 +210,17 @@ export default function RegistrosPlanoAula() {
                 <DialogTrigger asChild>
                   <Button 
                     onClick={abrirAdicionar}
-                    className="bg-[#244db5] hover:bg-[#193986] text-white px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 flex items-center gap-2 text-lg font-semibold"
+                    className="bg-[#244db5] hover:bg-[#193986] text-white px-6 py-3 rounded-xl shadow-lg hover:shadow-md transition-all duration-200 flex items-center gap-2 text-lg font-semibold"
                   >
                     <FaPlus />
                     Novo Registro
                   </Button>
                 </DialogTrigger>
 
-                <DialogContent className="sm:max-w-2xl rounded-xl border-2 border-gray-200 dark:border-gray-700 shadow-2xl bg-gradient-to-b from-white to-gray-50 dark:from-gray-800 dark:to-gray-900">
-                  <DialogHeader className="border-b border-gray-200 dark:border-gray-700 pb-4">
+                <DialogContent className="sm:max-w-2xl rounded-xl border-2 border-border shadow-2xl bg-muted">
+                  <DialogHeader className="border-b border-border pb-4">
                     <div className="flex items-center gap-3">
-                      <div className="p-2 rounded-lg bg-gradient-to-r from-blue-500 to-purple-600">
+                      <div className="p-2 rounded-lg bg-[#244db5]">
                         {modoEdicao === 'adicionar' ? <FaPlus className="text-white text-xl" /> : <FaEdit className="text-white text-xl" />}
                       </div>
                       <DialogTitle className="text-xl font-bold">
@@ -231,7 +231,7 @@ export default function RegistrosPlanoAula() {
 
                   <div className="space-y-6 py-4">
                     <div className="space-y-2">
-                      <Label htmlFor="data" className="text-gray-700 dark:text-gray-300 font-medium flex items-center gap-2">
+                      <Label htmlFor="data" className="text-muted-foreground font-medium flex items-center gap-2">
                         <FaCalendarAlt className="text-blue-500" />
                         Data da Aula
                       </Label>
@@ -240,12 +240,12 @@ export default function RegistrosPlanoAula() {
                         type="date"
                         value={formData.data}
                         onChange={(e) => setFormData({ ...formData, data: e.target.value })}
-                        className="rounded-lg border-gray-300 dark:border-gray-600 focus:border-blue-500 focus:ring-blue-500"
+                        className="rounded-lg border-border focus:border-primary focus:ring-ring"
                       />
                     </div>
 
                     <div className="space-y-2">
-                      <Label htmlFor="conteudo" className="text-gray-700 dark:text-gray-300 font-medium flex items-center gap-2">
+                      <Label htmlFor="conteudo" className="text-muted-foreground font-medium flex items-center gap-2">
                         <FaBookOpen className="text-green-500" />
                         Conteúdo da Aula
                       </Label>
@@ -253,14 +253,14 @@ export default function RegistrosPlanoAula() {
                         id="conteudo"
                         value={formData.conteudo}
                         onChange={(e) => setFormData({ ...formData, conteudo: e.target.value })}
-                        className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:border-blue-500 focus:ring-blue-500 dark:bg-gray-700 dark:text-white resize-none"
+                        className="w-full px-3 py-2 border border-border rounded-lg focus:border-primary focus:ring-ring dark:bg-gray-700 dark:text-white resize-none"
                         rows={4}
                         placeholder="Descreva o conteúdo abordado na aula..."
                       />
                     </div>
 
                     <div className="space-y-2">
-                      <Label htmlFor="observacoes" className="text-gray-700 dark:text-gray-300 font-medium flex items-center gap-2">
+                      <Label htmlFor="observacoes" className="text-muted-foreground font-medium flex items-center gap-2">
                         <FaStickyNote className="text-yellow-500" />
                         Observações
                       </Label>
@@ -268,7 +268,7 @@ export default function RegistrosPlanoAula() {
                         id="observacoes"
                         value={formData.observacoes}
                         onChange={(e) => setFormData({ ...formData, observacoes: e.target.value })}
-                        className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:border-blue-500 focus:ring-blue-500 dark:bg-gray-700 dark:text-white resize-none"
+                        className="w-full px-3 py-2 border border-border rounded-lg focus:border-primary focus:ring-ring dark:bg-gray-700 dark:text-white resize-none"
                         rows={3}
                         placeholder="Adicione observações, dificuldades encontradas, etc..."
                       />
@@ -281,7 +281,7 @@ export default function RegistrosPlanoAula() {
                     )}
                   </div>
 
-                  <DialogFooter className="border-t border-gray-200 dark:border-gray-700 pt-4">
+                  <DialogFooter className="border-t border-border pt-4">
                     <Button
                       variant="outline"
                       onClick={cancelarEdicao}
@@ -313,7 +313,7 @@ export default function RegistrosPlanoAula() {
               <Button
                 onClick={() => router.back()}
                 variant="outline"
-                className="px-6 py-3 rounded-xl border-2 hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-200 flex items-center gap-2 font-semibold"
+                className="px-6 py-3 rounded-xl border-2 hover:bg-accent transition-all duration-200 flex items-center gap-2 font-semibold"
               >
                 <FaArrowLeft />
                 Voltar
@@ -326,24 +326,24 @@ export default function RegistrosPlanoAula() {
           {loading ? (
             <div className="text-center py-16">
               <div className="animate-spin rounded-full h-12 w-12 border-4 border-blue-500 border-t-transparent mx-auto mb-4"></div>
-              <p className="text-gray-500 dark:text-gray-400">Carregando registros...</p>
+              <p className="text-muted-foreground">Carregando registros...</p>
             </div>
           ) : (
             <div className="space-y-6">
               {registros.map((registro) => (
                 <Card
                   key={registro.id}
-                  className="hover:shadow-2xl transition-all duration-300 transform hover:scale-[1.02] border-2 border-gray-200 dark:border-gray-600 hover:border-blue-300 dark:hover:border-blue-500 bg-white dark:bg-gray-800"
+                  className="hover:shadow-2xl transition-all duration-300 transform hover:scale-[1.02] border-2 border-border hover:border-blue-300 dark:hover:border-blue-500 bg-card"
                 >
                   <CardContent className="p-6">
                     <div className="flex items-start justify-between">
                       <div className="flex-1 space-y-4">
                         <div className="flex items-center gap-3">
-                          <div className="p-2 rounded-lg bg-gradient-to-r from-blue-500 to-blue-600">
+                          <div className="p-2 rounded-lg bg-[#244db5]">
                             <FaCalendarAlt className="text-white text-lg" />
                           </div>
                           <div>
-                            <h3 className="text-xl font-bold text-gray-900 dark:text-white">
+                            <h3 className="text-xl font-bold text-foreground">
                               {new Date(registro.data).toLocaleDateString('pt-BR', {
                                 weekday: 'long',
                                 year: 'numeric',
@@ -351,7 +351,7 @@ export default function RegistrosPlanoAula() {
                                 day: 'numeric'
                               })}
                             </h3>
-                            <p className="text-gray-500 dark:text-gray-400 text-sm">
+                            <p className="text-muted-foreground text-sm">
                               {new Date(registro.data).toLocaleDateString('pt-BR')}
                             </p>
                           </div>
@@ -361,8 +361,8 @@ export default function RegistrosPlanoAula() {
                           <div className="flex items-start gap-3">
                             <FaBookOpen className="text-green-500 text-lg mt-1 flex-shrink-0" />
                             <div>
-                              <p className="font-semibold text-gray-700 dark:text-gray-300 mb-1">Conteúdo:</p>
-                              <p className="text-gray-600 dark:text-gray-400 leading-relaxed">{registro.conteudo}</p>
+                              <p className="font-semibold text-muted-foreground mb-1">Conteúdo:</p>
+                              <p className="text-muted-foreground leading-relaxed">{registro.conteudo}</p>
                             </div>
                           </div>
 
@@ -370,8 +370,8 @@ export default function RegistrosPlanoAula() {
                             <div className="flex items-start gap-3">
                               <FaStickyNote className="text-yellow-500 text-lg mt-1 flex-shrink-0" />
                               <div>
-                                <p className="font-semibold text-gray-700 dark:text-gray-300 mb-1">Observações:</p>
-                                <p className="text-gray-600 dark:text-gray-400 leading-relaxed">{registro.observacoes}</p>
+                                <p className="font-semibold text-muted-foreground mb-1">Observações:</p>
+                                <p className="text-muted-foreground leading-relaxed">{registro.observacoes}</p>
                               </div>
                             </div>
                           )}
@@ -424,13 +424,13 @@ export default function RegistrosPlanoAula() {
 
           {!loading && registros.length === 0 && (
             <div className="text-center py-16">
-              <div className="flex items-center justify-center w-24 h-24 bg-gray-100 dark:bg-gray-700 rounded-full mx-auto mb-6">
+              <div className="flex items-center justify-center w-24 h-24 bg-muted rounded-full mx-auto mb-6">
                 <FaClipboardList className="text-4xl text-gray-400" />
               </div>
-              <h3 className="text-xl font-semibold text-gray-600 dark:text-gray-300 mb-2">
+              <h3 className="text-xl font-semibold text-muted-foreground mb-2">
                 Nenhum registro encontrado
               </h3>
-              <p className="text-gray-500 dark:text-gray-400">
+              <p className="text-muted-foreground">
                 Adicione registros clicando no botão Novo Registro.
               </p>
             </div>

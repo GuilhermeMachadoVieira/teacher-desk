@@ -134,7 +134,7 @@ const SpinningWheel: React.FC<SpinningWheelProps> = ({ items, onFinish }) => {
             {/* Container da Roleta */}
             <div className="relative">
                 {/* Sombra de fundo */}
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-purple-600/20 rounded-full blur-xl transform scale-110"></div>
+                <div className="absolute inset-0 bg-[#244db5] rounded-full blur-xl transform scale-110"></div>
                 
                 {/* Ponteiro elegante */}
                 <div className="absolute top-1/2 right-0 z-10 transform translate-x-1/2 -translate-y-1/2">
@@ -144,7 +144,7 @@ const SpinningWheel: React.FC<SpinningWheelProps> = ({ items, onFinish }) => {
                     </div>
                 </div>
 
-                <div className="relative bg-white dark:bg-gray-800 p-4 rounded-full shadow-2xl border-4 border-gray-200 dark:border-gray-600">
+                <div className="relative bg-card p-4 rounded-full shadow-2xl border-4 border-border">
                     <canvas
                         ref={canvasRef}
                         width={320}
@@ -158,7 +158,7 @@ const SpinningWheel: React.FC<SpinningWheelProps> = ({ items, onFinish }) => {
                 </div>
 
                 {/* Centro da roleta */}
-                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-gradient-to-br from-gray-700 to-gray-900 rounded-full shadow-lg border-4 border-white dark:border-gray-200 z-20 flex items-center justify-center">
+                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-[#445457] rounded-full shadow-lg border-4 border-white dark:border-gray-200 z-20 flex items-center justify-center">
                     {spinning ? (
                         <FaCog className="text-white text-lg animate-spin" />
                     ) : (
@@ -171,9 +171,9 @@ const SpinningWheel: React.FC<SpinningWheelProps> = ({ items, onFinish }) => {
             <button
                 onClick={spin}
                 disabled={spinning}
-                className={`group relative overflow-hidden px-8 py-4 rounded-2xl font-bold text-lg transition-all duration-300 transform ${spinning
-                    ? 'bg-gradient-to-r from-gray-400 to-gray-500 cursor-not-allowed scale-95'
-                    : 'bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 hover:scale-105 hover:shadow-xl active:scale-95'
+                className={`group relative overflow-hidden px-8 py-4 rounded-lg font-bold text-lg transition-all duration-300 transform ${spinning
+                    ? 'bg-[#445457] cursor-not-allowed scale-95'
+                    : 'bg-[#244db5] hover:scale-105 hover:shadow-md active:scale-95'
                     } text-white shadow-lg`}
             >
                 {/* Efeito de brilho no hover */}
@@ -194,8 +194,8 @@ const SpinningWheel: React.FC<SpinningWheelProps> = ({ items, onFinish }) => {
             </button>
 
             {/* Indicador de itens */}
-            <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-md border border-gray-200 dark:border-gray-600">
-                <p className="text-sm text-gray-600 dark:text-gray-300 font-medium">
+            <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-md border border-border">
+                <p className="text-sm text-muted-foreground font-medium">
                     {items.length} {items.length === 1 ? 'item' : 'itens'} na roleta
                 </p>
             </div>

@@ -22,7 +22,7 @@ export const QuizResult: React.FC<QuizResultProps> = ({ quiz, participante, acer
     : 0;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-6">
+    <div className="min-h-screen bg-muted p-6">
       <div className="max-w-2xl mx-auto">
         {/* Resultado principal */}
         <Card className="shadow-lg mb-6">
@@ -30,7 +30,7 @@ export const QuizResult: React.FC<QuizResultProps> = ({ quiz, participante, acer
             <CardTitle className="text-2xl font-bold text-green-600">
               Quiz Finalizado!
             </CardTitle>
-            <p className="text-gray-600">
+            <p className="text-muted-foreground">
               {participante.nome} | RA: {participante.ra}
             </p>
             {sessionInfo && (
@@ -44,7 +44,7 @@ export const QuizResult: React.FC<QuizResultProps> = ({ quiz, participante, acer
             <div className="text-4xl font-bold text-blue-600">
               {acertos} / {quiz.perguntas.length}
             </div>
-            <div className="text-xl text-gray-700">
+            <div className="text-xl text-muted-foreground">
               {porcentagem}% de acertos
             </div>
             
@@ -104,7 +104,7 @@ export const QuizResult: React.FC<QuizResultProps> = ({ quiz, participante, acer
                           ? "border-green-500 bg-green-50"
                           : isWrongSelected
                           ? "border-red-500 bg-red-50"
-                          : "border-gray-300"
+                          : "border-input"
                       }`}
                     >
                       <span className={`font-semibold ${
@@ -118,7 +118,7 @@ export const QuizResult: React.FC<QuizResultProps> = ({ quiz, participante, acer
                   );
                 })}
                 {pergunta.tempoRespostaMs && (
-                  <div className="text-sm text-gray-500 mt-2">
+                  <div className="text-sm text-muted-foreground mt-2">
                     Tempo de resposta: {(pergunta.tempoRespostaMs / 1000).toFixed(1)} segundos
                   </div>
                 )}
@@ -134,7 +134,7 @@ export const QuizResult: React.FC<QuizResultProps> = ({ quiz, participante, acer
               {porcentagem >= 70 ? "🎉 Parabéns!" : 
                porcentagem >= 50 ? "👏 Bom trabalho!" : "📚 Continue estudando!"}
             </h3>
-            <p className="text-gray-600 mb-4">
+            <p className="text-muted-foreground mb-4">
               {porcentagem >= 70 
                 ? "Você demonstrou excelente conhecimento sobre o tema abordado no questionário!"
                 : porcentagem >= 50 
@@ -142,7 +142,7 @@ export const QuizResult: React.FC<QuizResultProps> = ({ quiz, participante, acer
                 : "Não desanime! Use este resultado como uma oportunidade de aprendizado e continue estudando."
               }
             </p>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-muted-foreground">
               Quiz finalizado em {new Date().toLocaleDateString("pt-BR")} às {new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}
             </p>
           </CardContent>

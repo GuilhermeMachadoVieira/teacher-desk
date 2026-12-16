@@ -147,14 +147,14 @@ export default function PlanoAulasPage() {
         <div className="td-module-header">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="td-module-heading flex items-center gap-3">
-              <div className="p-3 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600">
+              <div className="p-3 rounded-xl bg-[#244db5]">
                 <FaBookOpen className="text-white text-xl" />
               </div>
               <div>
                 <h1 className="td-module-title">
                   Diários de Aula
                 </h1>
-                <p className="text-gray-600 dark:text-gray-300 text-lg mt-1">
+                <p className="text-muted-foreground text-lg mt-1">
                   Acompanhe o desenvolvimento de suas aulas.
                 </p>
               </div>
@@ -170,16 +170,16 @@ export default function PlanoAulasPage() {
                   setModalAberto(true)
                 }}
                 disabled={loading}
-                className="bg-[#244db5] hover:bg-[#193986] text-white px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 flex items-center gap-2 text-lg font-semibold"
+                className="bg-[#244db5] hover:bg-[#193986] text-white px-6 py-3 rounded-xl shadow-lg hover:shadow-md transition-all duration-200 flex items-center gap-2 text-lg font-semibold"
               >
                 <FaPlus />
                 Novo Diário
               </Button>
 
-              <DialogContent className="sm:max-w-md rounded-xl border-2 border-gray-200 dark:border-gray-700 shadow-2xl bg-gradient-to-b from-white to-gray-50 dark:from-gray-800 dark:to-gray-900">
-                <DialogHeader className="border-b border-gray-200 dark:border-gray-700 pb-4">
+              <DialogContent className="sm:max-w-md rounded-xl border-2 border-border shadow-2xl bg-muted">
+                <DialogHeader className="border-b border-border pb-4">
                   <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-lg bg-gradient-to-r from-blue-500 to-purple-600">
+                    <div className="p-2 rounded-lg bg-[#244db5]">
                       <FaBookOpen className="text-white text-xl" />
                     </div>
                     <DialogTitle className="text-xl font-bold">Adicionar Novo Diário</DialogTitle>
@@ -188,7 +188,7 @@ export default function PlanoAulasPage() {
 
                 <div className="space-y-6 py-4">
                   <div className="space-y-2">
-                    <Label htmlFor="titulo" className="text-gray-700 dark:text-gray-300 font-medium">
+                    <Label htmlFor="titulo" className="text-muted-foreground font-medium">
                       Título do Diário
                     </Label>
                     <Input
@@ -197,12 +197,12 @@ export default function PlanoAulasPage() {
                       value={novoTitulo}
                       onChange={(e) => setNovoTitulo(e.target.value)}
                       disabled={loading}
-                      className="rounded-lg border-gray-300 dark:border-gray-600 focus:border-blue-500 focus:ring-blue-500"
+                      className="rounded-lg border-border focus:border-primary focus:ring-ring"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="disciplina" className="text-gray-700 dark:text-gray-300 font-medium">
+                    <Label htmlFor="disciplina" className="text-muted-foreground font-medium">
                       Disciplina
                     </Label>
                     <Select
@@ -210,7 +210,7 @@ export default function PlanoAulasPage() {
                       onValueChange={(value) => setNovaDisciplinaId(value || null)}
                       disabled={loading}
                     >
-                      <SelectTrigger className="rounded-lg border-gray-300 dark:border-gray-600 focus:border-blue-500 focus:ring-blue-500">
+                      <SelectTrigger className="rounded-lg border-border focus:border-primary focus:ring-ring">
                         <SelectValue placeholder="Selecione uma disciplina" />
                       </SelectTrigger>
                       <SelectContent>
@@ -224,7 +224,7 @@ export default function PlanoAulasPage() {
                   </div>
                 </div>
 
-                <DialogFooter className="border-t border-gray-200 dark:border-gray-700 pt-4">
+                <DialogFooter className="border-t border-border pt-4">
                   <Button
                     variant="outline"
                     onClick={() => setModalAberto(false)}
@@ -266,7 +266,7 @@ export default function PlanoAulasPage() {
                   setSearchQuery(e.target.value)
                   setPaginaAtual(1)
                 }}
-                className="pl-10 rounded-xl border-gray-300 dark:border-gray-600 focus:border-blue-500 focus:ring-blue-500"
+                className="pl-10 rounded-xl border-border focus:border-primary focus:ring-ring"
                 disabled={loading}
               />
             </div>
@@ -280,7 +280,7 @@ export default function PlanoAulasPage() {
                 }}
                 disabled={loading}
               >
-                <SelectTrigger className="pl-10 rounded-xl border-gray-300 dark:border-gray-600 focus:border-blue-500 focus:ring-blue-500">
+                <SelectTrigger className="pl-10 rounded-xl border-border focus:border-primary focus:ring-ring">
                   <SelectValue placeholder="Filtrar por disciplina" />
                 </SelectTrigger>
                 <SelectContent>
@@ -300,18 +300,18 @@ export default function PlanoAulasPage() {
           {loading ? (
             <div className="text-center py-16">
               <div className="animate-spin rounded-full h-12 w-12 border-4 border-blue-500 border-t-transparent mx-auto mb-4"></div>
-              <p className="text-gray-500 dark:text-gray-400">Carregando diários...</p>
+              <p className="text-muted-foreground">Carregando diários...</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {planosPaginados.map((plano) => (
                 <Card
                   key={plano.id}
-                  className="hover:shadow-2xl transition-all duration-300 transform hover:scale-105 border-2 border-gray-200 dark:border-gray-600 hover:border-blue-300 dark:hover:border-blue-500 bg-white dark:bg-gray-800"
+                  className="hover:shadow-2xl transition-all duration-300 transform hover:scale-105 border-2 border-border hover:border-blue-300 dark:hover:border-blue-500 bg-card"
                 >
                   <CardContent className="flex flex-col items-center p-8 text-center space-y-6">
                     <div className="flex justify-between w-full">
-                      <div className="bg-gradient-to-r from-orange-400 to-orange-500 p-4 rounded-2xl shadow-lg">
+                      <div className="bg-amber-700 p-4 rounded-lg shadow-lg">
                         <FaBookOpen className="text-4xl text-white" />
                       </div>
 
@@ -339,7 +339,7 @@ export default function PlanoAulasPage() {
                     </div>
 
                     <div className="space-y-3">
-                      <h3 className="text-2xl font-bold text-gray-900 dark:text-white line-clamp-2">
+                      <h3 className="text-2xl font-bold text-foreground line-clamp-2">
                         {plano.titulo}
                       </h3>
                       <div className="flex items-center justify-center gap-2">
@@ -347,12 +347,12 @@ export default function PlanoAulasPage() {
                           {getDisciplinaNome(plano.disciplina_id)}
                         </span>
                       </div>
-                      <div className="text-xs text-gray-500 dark:text-gray-400">
+                      <div className="text-xs text-muted-foreground">
                       </div>
                     </div>
 
                     <Link href={`/home/plano-aulas/${plano.id}`} className="w-full">
-                      <Button className="w-full py-3 px-6 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-3">
+                      <Button className="w-full py-3 px-6 rounded-xl bg-[#244db5] text-white font-semibold text-lg shadow-lg hover:shadow-md transition-all duration-200 flex items-center justify-center gap-3">
                         <FaBookOpen className="text-lg" />
                         <span>Acessar Diário</span>
                       </Button>
@@ -365,13 +365,13 @@ export default function PlanoAulasPage() {
 
           {!loading && planosFiltrados.length === 0 && (
             <div className="text-center py-16">
-              <div className="flex items-center justify-center w-24 h-24 bg-gray-100 dark:bg-gray-700 rounded-full mx-auto mb-6">
+              <div className="flex items-center justify-center w-24 h-24 bg-muted rounded-full mx-auto mb-6">
                 <FaBookOpen className="text-4xl text-gray-400" />
               </div>
-              <h3 className="text-xl font-semibold text-gray-600 dark:text-gray-300 mb-2">
+              <h3 className="text-xl font-semibold text-muted-foreground mb-2">
                 Nenhum diário encontrado
               </h3>
-              <p className="text-gray-500 dark:text-gray-400">
+              <p className="text-muted-foreground">
                 {searchQuery || disciplinaFiltro 
                   ? "Tente ajustar os filtros de busca." 
                   : "Crie seu primeiro diário clicando no botão Novo Diário."}

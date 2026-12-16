@@ -60,22 +60,24 @@ export const ParticipantInfoForm: React.FC<ParticipantInfoFormProps> = ({ onSubm
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (loading) return;
     if (validarParticipante()) {
       onSubmit(participante);
     }
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
-      <div className="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-600 px-8 py-6 border-b border-gray-200 dark:border-gray-600">
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Informações do Participante</h2>
-        <p className="text-gray-600 dark:text-gray-300 mt-1">Preencha seus dados para participar do questionário</p>
+    <div className="bg-card rounded-lg shadow-sm border border-border overflow-hidden">
+      <div className="bg-muted px-4 py-4 sm:px-6 border-b border-border">
+        <h2 className="text-2xl font-bold text-foreground">Entrar na atividade</h2>
+        <p className="text-muted-foreground mt-1">Informe seu nome e RA para o professor identificar sua participação.</p>
       </div>
-      <div className="p-8">
+      <form onSubmit={handleSubmit} className="p-4 sm:p-6">
         <div className="space-y-6">
           <div>
-            <Label htmlFor="nome" className="flex items-center gap-3 mb-3 text-lg font-semibold text-gray-900 dark:text-white">
+            <Label htmlFor="nome" className="flex items-center gap-3 mb-3 text-lg font-semibold text-foreground">
               <div className="bg-blue-500 p-2 rounded-lg">
                 <User className="text-white" size={20} />
               </div>
@@ -83,24 +85,27 @@ export const ParticipantInfoForm: React.FC<ParticipantInfoFormProps> = ({ onSubm
             </Label>
             <Input
               id="nome"
+              autoComplete="name"
+              aria-invalid={Boolean(errors.nome)}
+              aria-describedby={errors.nome ? "nome-erro" : undefined}
               placeholder="Digite seu nome completo"
               value={participante.nome}
               onChange={(e) => handleNomeChange(e.target.value)}
               className={`text-lg py-4 px-4 rounded-xl border-2 transition-all duration-200 ${
                 errors.nome 
                   ? "border-red-500 focus:border-red-600" 
-                  : "border-gray-300 dark:border-gray-600 focus:border-blue-500"
+                  : "border-border focus:border-primary"
               }`}
               maxLength={30}
             />
             {errors.nome && (
-              <p className="text-red-500 text-sm mt-2 flex items-center gap-2">
+              <p id="nome-erro" role="alert" className="text-destructive text-sm mt-2 flex items-center gap-2">
                 <XCircle size={16} />
                 {errors.nome}
               </p>
             )}
             {participante.nome && (
-              <p className="text-gray-500 text-sm mt-2 flex items-center gap-2">
+              <p className="text-muted-foreground text-sm mt-2 flex items-center gap-2">
                 <CheckCircle className={participante.nome.length < 30 ? "text-green-500" : "text-amber-500"} size={16} />
                 {participante.nome.length}/30 maximo de caracteres
               </p>
@@ -108,7 +113,7 @@ export const ParticipantInfoForm: React.FC<ParticipantInfoFormProps> = ({ onSubm
           </div>
 
           <div>
-            <Label htmlFor="ra" className="flex items-center gap-3 mb-3 text-lg font-semibold text-gray-900 dark:text-white">
+            <Label htmlFor="ra" className="flex items-center gap-3 mb-3 text-lg font-semibold text-foreground">
               <div className="bg-green-500 p-2 rounded-lg">
                 <Hash className="text-white" size={20} />
               </div>
@@ -116,25 +121,27 @@ export const ParticipantInfoForm: React.FC<ParticipantInfoFormProps> = ({ onSubm
             </Label>
             <Input
               id="ra"
+              aria-invalid={Boolean(errors.ra)}
+              aria-describedby={errors.ra ? "ra-erro" : undefined}
               placeholder="Digite seu RA (13 dígitos)"
               value={participante.ra}
               onChange={(e) => handleRAChange(e.target.value)}
               className={`text-lg py-4 px-4 rounded-xl border-2 transition-all duration-200 ${
                 errors.ra 
                   ? "border-red-500 focus:border-red-600" 
-                  : "border-gray-300 dark:border-gray-600 focus:border-blue-500"
+                  : "border-border focus:border-primary"
               }`}
               maxLength={13}
               inputMode="numeric"
             />
             {errors.ra && (
-              <p className="text-red-500 text-sm mt-2 flex items-center gap-2">
+              <p id="ra-erro" role="alert" className="text-destructive text-sm mt-2 flex items-center gap-2">
                 <XCircle size={16} />
                 {errors.ra}
               </p>
             )}
             {participante.ra && !errors.ra && (
-              <p className="text-gray-500 text-sm mt-2 flex items-center gap-2">
+              <p className="text-muted-foreground text-sm mt-2 flex items-center gap-2">
                 <CheckCircle className="text-green-500" size={16} />
                 {participante.ra.length}/13 dígitos
               </p>
@@ -143,8 +150,8 @@ export const ParticipantInfoForm: React.FC<ParticipantInfoFormProps> = ({ onSubm
 
           <div className="pt-6">
             <Button 
-              onClick={handleSubmit} 
-              className="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white py-4 px-8 rounded-xl text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-3"
+              type="submit"
+              className="w-full bg-[#244db5] text-white py-4 px-8 rounded-xl text-lg font-semibold shadow-lg hover:shadow-md transition-all duration-200 flex items-center justify-center gap-3"
               disabled={loading}
             >
               {loading ? (
@@ -155,13 +162,13 @@ export const ParticipantInfoForm: React.FC<ParticipantInfoFormProps> = ({ onSubm
               ) : (
                 <>
                   <Play size={20} />
-                  Começar Questionário
+                  Começar quiz
                 </>
               )}
             </Button>
           </div>
         </div>
-      </div>
+      </form>
     </div>
   );
 };

@@ -13,7 +13,7 @@ export default function ResetPassword({ searchParams }: { searchParams: Message 
     <AccessFrame title="Criar nova senha" description="Escolha uma nova senha para voltar à sua mesa de trabalho.">
     <form className="space-y-5" action={resetPasswordAction}>
       <div>
-        <Label htmlFor="password" className="text-sm text-gray-700">Nova Senha</Label>
+        <Label htmlFor="password" className="text-sm text-muted-foreground">Nova Senha</Label>
         <Input
           className="bg-white"
           id="password"
@@ -26,7 +26,7 @@ export default function ResetPassword({ searchParams }: { searchParams: Message 
       </div>
 
       <div>
-        <Label htmlFor="confirmPassword" className="text-sm text-gray-700">Confirmar Nova Senha</Label>
+        <Label htmlFor="confirmPassword" className="text-sm text-muted-foreground">Confirmar Nova Senha</Label>
         <Input
           className="bg-white"
           id="confirmPassword"
@@ -42,7 +42,7 @@ export default function ResetPassword({ searchParams }: { searchParams: Message 
         Atualizar Senha
       </SubmitButton>
 
-      <p className="text-center text-sm text-gray-600">
+      <p className="text-center text-sm text-muted-foreground">
         Lembrou da senha?{" "}
         <Link href="/sign-in" className="text-blue-600 hover:underline">
           Faça login

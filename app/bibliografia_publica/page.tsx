@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React, { useState, useEffect } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -184,10 +185,10 @@ const BibliografiaPublica: React.FC = () => {
   if (carregando) {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700">
+        <div className="bg-card rounded-lg shadow-sm border border-border">
           <div className="p-12 text-center">
             <div className="animate-spin rounded-full h-16 w-16 border-4 border-blue-500 border-t-transparent mx-auto mb-6"></div>
-            <p className="text-xl text-gray-600 dark:text-gray-300">Carregando bibliografias...</p>
+            <p className="text-xl text-muted-foreground">Carregando bibliografias...</p>
           </div>
         </div>
       </div>
@@ -196,16 +197,17 @@ const BibliografiaPublica: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+      <div className="bg-card rounded-lg shadow-sm border border-border overflow-hidden">
         
         {/* Cabeçalho */}
-        <div className="bg-gradient-to-r from-emerald-500 to-blue-600 px-8 py-8">
+        <div className="bg-[#244db5] px-8 py-8">
           <div className="flex items-center justify-between flex-wrap gap-6">
             <div className="flex items-center space-x-4">
               <div className="p-3 rounded-xl bg-white/20 backdrop-blur-sm">
                 <FaGlobe className="text-white text-2xl" />
               </div>
               <div>
+                <Link href="/" className="mb-2 inline-block min-h-8 text-sm font-semibold text-white underline underline-offset-4">Voltar ao início</Link>
                 <h1 className="text-3xl font-bold text-white">
                   Bibliografia Pública
                 </h1>
@@ -232,10 +234,10 @@ const BibliografiaPublica: React.FC = () => {
         </div>
 
         {/* Filtros */}
-        <div className="p-8 bg-gray-50 dark:bg-gray-700 border-b border-gray-200 dark:border-gray-600">
+        <div className="p-8 bg-muted border-b border-border">
           <div className="flex items-center space-x-3 mb-6">
             <FaFilter className="text-blue-500 text-lg" />
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+            <h3 className="text-lg font-semibold text-foreground">
               Filtros de Pesquisa
             </h3>
             {temFiltrosAtivos && (
@@ -252,7 +254,7 @@ const BibliografiaPublica: React.FC = () => {
                 placeholder="Buscar por título..."
                 value={buscaTitulo}
                 onChange={(e) => setBuscaTitulo(e.target.value)}
-                className="h-12 pl-12 pr-4 text-base border-2 border-gray-300 dark:border-gray-600 rounded-xl focus:border-blue-500 dark:focus:border-blue-400 bg-white dark:bg-gray-800"
+                className="h-12 pl-12 pr-4 text-base border-2 border-border rounded-xl focus:border-primary dark:focus:border-blue-400 bg-card"
               />
               <FaSearch className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" />
             </div>
@@ -262,7 +264,7 @@ const BibliografiaPublica: React.FC = () => {
               <select
                 value={filtroProfessor}
                 onChange={handleFiltroProfessorChange}
-                className="w-full h-12 px-4 rounded-xl border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:border-blue-500 dark:focus:border-blue-400 text-base"
+                className="w-full h-12 px-4 rounded-xl border-2 border-border bg-card text-foreground focus:border-primary dark:focus:border-blue-400 text-base"
               >
                 <option value="">Todos os professores</option>
                 {professores.map((nome) => (
@@ -279,7 +281,7 @@ const BibliografiaPublica: React.FC = () => {
                 value={filtroDisciplinaId}
                 onChange={handleFiltroDisciplinaChange}
                 disabled={filtroProfessor === ""}
-                className={`w-full h-12 px-4 rounded-xl border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:border-blue-500 dark:focus:border-blue-400 text-base ${
+                className={`w-full h-12 px-4 rounded-xl border-2 border-border bg-card text-foreground focus:border-primary dark:focus:border-blue-400 text-base ${
                   filtroProfessor === "" ? "opacity-50 cursor-not-allowed" : ""
                 }`}
               >
@@ -316,13 +318,13 @@ const BibliografiaPublica: React.FC = () => {
         <div className="p-8">
           {livrosVisiveis.length === 0 ? (
             <div className="text-center py-12">
-              <div className="bg-gray-100 dark:bg-gray-700 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
+              <div className="bg-muted rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
                 <FaBook className="text-gray-400 text-2xl" />
               </div>
-              <h3 className="text-xl font-semibold text-gray-700 dark:text-gray-300 mb-2">
+              <h3 className="text-xl font-semibold text-muted-foreground mb-2">
                 Nenhum resultado encontrado
               </h3>
-              <p className="text-gray-500 dark:text-gray-400">
+              <p className="text-muted-foreground">
                 Tente ajustar os filtros de pesquisa
               </p>
             </div>
@@ -331,19 +333,19 @@ const BibliografiaPublica: React.FC = () => {
               {livrosVisiveis.map((item) => (
                 <div
                   key={item.id}
-                  className="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-6 transition-all duration-200 hover:shadow-xl hover:-translate-y-1"
+                  className="bg-card rounded-xl shadow-lg border border-border p-6 transition-all duration-200 hover:shadow-md hover:-translate-y-1"
                 >
                   <div className="flex flex-col h-full">
                     <div className="flex-grow mb-4">
-                      <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-3 line-clamp-2">
+                      <h3 className="text-lg font-semibold text-foreground mb-3 line-clamp-2">
                         {item.titulo}
                       </h3>
                       
                       <div className="space-y-2">
-                        <p className="text-sm text-gray-600 dark:text-gray-300">
+                        <p className="text-sm text-muted-foreground">
                           <span className="font-medium">Disciplina:</span> {item.disciplina_nome}
                         </p>
-                        <p className="text-sm text-gray-600 dark:text-gray-300">
+                        <p className="text-sm text-muted-foreground">
                           <span className="font-medium">Professor:</span> {item.nome_professor}
                         </p>
                       </div>
@@ -375,8 +377,8 @@ const BibliografiaPublica: React.FC = () => {
               ← Anterior
             </Button>
             
-            <div className="bg-gray-100 dark:bg-gray-700 px-4 py-2 rounded-xl">
-              <span className="text-base font-medium text-gray-700 dark:text-gray-300">
+            <div className="bg-muted px-4 py-2 rounded-xl">
+              <span className="text-base font-medium text-muted-foreground">
                 Página {paginaAtual} de {totalPaginas}
               </span>
             </div>

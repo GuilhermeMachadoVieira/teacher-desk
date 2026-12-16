@@ -61,14 +61,14 @@ export default function SorteadorPage() {
                 <div className="td-module-header">
                     <div className="flex flex-wrap items-center justify-between gap-4">
                         <div className="td-module-heading flex items-center gap-3">
-                            <div className="p-3 rounded-xl bg-gradient-to-r from-purple-500 to-pink-600">
+                            <div className="p-3 rounded-xl bg-[#244db5]">
                                 <FaRandom className="text-white text-xl" />
                             </div>
                             <div>
                                 <h1 className="td-module-title">
                                     Tipos de Sorteio
                                 </h1>
-                                <p className="text-gray-600 dark:text-gray-300 text-lg mt-1">
+                                <p className="text-muted-foreground text-lg mt-1">
                                     Escolha o tipo de sorteio que melhor atende suas necessidades
                                 </p>
                             </div>
@@ -85,38 +85,38 @@ export default function SorteadorPage() {
                                         <DialogTrigger asChild>
                                             <Card
                                                 onClick={() => setSelectedTipo(sorteio.tipo)}
-                                                className="cursor-pointer hover:shadow-2xl transition-all duration-300 transform hover:scale-105 border-2 border-gray-200 dark:border-gray-600 hover:border-blue-300 dark:hover:border-blue-500 bg-white dark:bg-gray-800"
+                                                className="cursor-pointer hover:shadow-2xl transition-all duration-300 transform hover:scale-105 border-2 border-border hover:border-blue-300 dark:hover:border-blue-500 bg-card"
                                             >
                                                 <CardContent className="flex flex-col items-center p-8 text-center space-y-6">
-                                                    <div className={`bg-gradient-to-r ${sorteio.gradient} p-4 rounded-2xl shadow-lg`}>
+                                                    <div className={`bg-gradient-to-r ${sorteio.gradient} p-4 rounded-lg shadow-lg`}>
                                                         <IconComponent className="text-4xl text-white" />
                                                     </div>
                                                     <div className="space-y-3">
-                                                        <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
+                                                        <h3 className="text-2xl font-bold text-foreground">
                                                             {sorteio.titulo}
                                                         </h3>
-                                                        <p className="text-gray-600 dark:text-gray-300 text-lg leading-relaxed">
+                                                        <p className="text-muted-foreground text-lg leading-relaxed">
                                                             {sorteio.descricao}
                                                         </p>
                                                     </div>
-                                                    <div className={`w-full py-3 px-6 rounded-xl bg-gradient-to-r ${sorteio.gradient} text-white font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-200`}>
+                                                    <div className={`w-full py-3 px-6 rounded-xl bg-gradient-to-r ${sorteio.gradient} text-white font-semibold text-lg shadow-lg hover:shadow-md transition-all duration-200`}>
                                                         Começar Sorteio
                                                     </div>
                                                 </CardContent>
                                             </Card>
                                         </DialogTrigger>
 
-                                        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto p-0 bg-white dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-600 shadow-2xl">
-                                            <DialogHeader className="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-600 px-8 py-6 border-b border-gray-200 dark:border-gray-600">
+                                        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto p-0 bg-card border-2 border-border shadow-2xl">
+                                            <DialogHeader className="bg-muted px-8 py-6 border-b border-border">
                                                 <div className="flex items-center space-x-4">
                                                     <div className={`p-3 rounded-xl bg-gradient-to-r ${sorteio.gradient}`}>
                                                         <IconComponent className="text-white text-xl" />
                                                     </div>
                                                     <div>
-                                                        <DialogTitle className="text-2xl font-bold text-gray-900 dark:text-white">
+                                                        <DialogTitle className="text-2xl font-bold text-foreground">
                                                             {getModalTitle()}
                                                         </DialogTitle>
-                                                        <DialogDescription className="text-lg text-gray-600 dark:text-gray-300 mt-1">
+                                                        <DialogDescription className="text-lg text-muted-foreground mt-1">
                                                             {getModalDescription()}
                                                         </DialogDescription>
                                                     </div>
@@ -132,11 +132,11 @@ export default function SorteadorPage() {
                                                 />
                                             </div>
 
-                                            <div className="flex justify-end gap-3 px-8 py-6 bg-gray-50 dark:bg-gray-700 border-t border-gray-200 dark:border-gray-600">
+                                            <div className="flex justify-end gap-3 px-8 py-6 bg-muted border-t border-border">
                                                 <Button
                                                     variant="ghost"
                                                     onClick={closeModal}
-                                                    className="px-6 py-2 text-lg font-semibold text-gray-600 hover:text-gray-800 hover:bg-gray-200 dark:text-gray-300 dark:hover:text-gray-100 dark:hover:bg-gray-600"
+                                                    className="px-6 py-2 text-lg font-semibold text-muted-foreground hover:text-gray-800 hover:bg-gray-200 dark:text-gray-300 dark:hover:text-gray-100 dark:hover:bg-gray-600"
                                                 >
                                                     Cancelar
                                                 </Button>

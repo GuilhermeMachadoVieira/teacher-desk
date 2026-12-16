@@ -87,17 +87,17 @@ const ListForm: React.FC<ListFormProps> = ({ initialData, onSubmit }) => {
         {/* Grid Principal */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Seção da Lista */}
-          <div className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-gray-700 dark:to-gray-600 rounded-xl p-6 border border-blue-200 dark:border-gray-600">
+          <div className="bg-muted rounded-xl p-6 border border-blue-200 dark:border-gray-600">
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center space-x-3">
                 <div className="bg-blue-500 p-2 rounded-lg">
                   <FaList className="text-white text-lg" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
+                  <h3 className="text-xl font-semibold text-foreground">
                     Lista de Itens
                   </h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-300">
+                  <p className="text-sm text-muted-foreground">
                     {validItems.length} item(s) válido(s)
                   </p>
                 </div>
@@ -106,7 +106,7 @@ const ListForm: React.FC<ListFormProps> = ({ initialData, onSubmit }) => {
               <button
                 type="button"
                 onClick={addListItem}
-                className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-4 py-2 rounded-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200 flex items-center gap-2"
+                className="bg-emerald-700 text-white px-4 py-2 rounded-lg font-semibold shadow-lg hover:shadow-md transition-all duration-200 flex items-center gap-2"
               >
                 <FaPlus className="text-sm" />
                 Adicionar
@@ -118,14 +118,14 @@ const ListForm: React.FC<ListFormProps> = ({ initialData, onSubmit }) => {
               {list.map((item, index) => (
                 <div
                   key={index}
-                  className="flex items-center gap-3 bg-white dark:bg-gray-800 rounded-lg p-3 shadow-sm border border-gray-200 dark:border-gray-600"
+                  className="flex items-center gap-3 bg-card rounded-lg p-3 shadow-sm border border-border"
                 >
                   <div className="flex-1">
                     <input
                       type="text"
                       value={item}
                       onChange={(e) => handleListChange(index, e.target.value)}
-                      className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                      className="w-full px-4 py-2 rounded-lg border border-border bg-muted text-foreground focus:ring-2 focus:ring-ring focus:border-primary transition-colors"
                       placeholder={`Item ${index + 1}`}
                     />
                   </div>
@@ -142,17 +142,17 @@ const ListForm: React.FC<ListFormProps> = ({ initialData, onSubmit }) => {
             </div>
 
             {/* Configurações */}
-            <div className="mt-6 p-4 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-600">
+            <div className="mt-6 p-4 bg-card rounded-lg border border-border">
               <div className="flex items-center space-x-3">
-                <FaCog className="text-gray-500 dark:text-gray-400" />
+                <FaCog className="text-muted-foreground" />
                 <label className="flex items-center space-x-3 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={removeAfterDraw}
                     onChange={(e) => setRemoveAfterDraw(e.target.checked)}
-                    className="w-5 h-5 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
+                    className="w-5 h-5 text-blue-600 bg-muted border-input rounded focus:ring-ring dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
                   />
-                  <span className="text-gray-700 dark:text-gray-300 font-medium">
+                  <span className="text-muted-foreground font-medium">
                     Remover item sorteado da lista
                   </span>
                 </label>
@@ -161,16 +161,16 @@ const ListForm: React.FC<ListFormProps> = ({ initialData, onSubmit }) => {
           </div>
 
           {/* Seção da Roleta */}
-          <div className="bg-gradient-to-br from-purple-50 to-pink-50 dark:from-gray-700 dark:to-gray-600 rounded-xl p-6 border border-purple-200 dark:border-gray-600">
+          <div className="bg-muted rounded-xl p-6 border border-purple-200 dark:border-gray-600">
             <div className="flex items-center space-x-3 mb-6">
               <div className="bg-purple-500 p-2 rounded-lg">
                 <FaDice className="text-white text-lg" />
               </div>
               <div>
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
+                <h3 className="text-xl font-semibold text-foreground">
                   Roda da Sorte
                 </h3>
-                <p className="text-sm text-gray-600 dark:text-gray-300">
+                <p className="text-sm text-muted-foreground">
                   {validItems.length >= 2 ? "Pronto para sortear!" : "Adicione pelo menos 2 itens"}
                 </p>
               </div>
@@ -190,10 +190,10 @@ const ListForm: React.FC<ListFormProps> = ({ initialData, onSubmit }) => {
                 />
               ) : (
                 <div className="text-center py-12">
-                  <div className="bg-gray-200 dark:bg-gray-700 w-64 h-64 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <FaDice className="text-6xl text-gray-400 dark:text-gray-500" />
+                  <div className="bg-muted w-64 h-64 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <FaDice className="text-6xl text-muted-foreground" />
                   </div>
-                  <p className="text-gray-500 dark:text-gray-400 font-medium">
+                  <p className="text-muted-foreground font-medium">
                     Adicione pelo menos 2 itens para começar
                   </p>
                 </div>
@@ -207,7 +207,7 @@ const ListForm: React.FC<ListFormProps> = ({ initialData, onSubmit }) => {
           <div
             tabIndex={-1}
             ref={resultRef}
-            className="bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 border-2 border-green-200 dark:border-green-700 rounded-2xl p-8 text-center"
+            className="bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 border-2 border-green-200 dark:border-green-700 rounded-lg p-8 text-center"
           >
             <div className="flex items-center justify-center space-x-3 mb-4">
               <div className="bg-green-500 p-3 rounded-full">
@@ -225,7 +225,7 @@ const ListForm: React.FC<ListFormProps> = ({ initialData, onSubmit }) => {
         )}
 
         {/* Botão Limpar */}
-        <div className="flex justify-end pt-6 border-t border-gray-200 dark:border-gray-600">
+        <div className="flex justify-end pt-6 border-t border-border">
           <button
             type="button"
             onClick={() => {
@@ -233,7 +233,7 @@ const ListForm: React.FC<ListFormProps> = ({ initialData, onSubmit }) => {
               setSelectedResult("");
               setRemoveAfterDraw(false);
             }}
-            className="bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white px-6 py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all duration-200 flex items-center gap-3"
+            className="bg-red-700 text-white px-6 py-3 rounded-xl font-semibold shadow-lg hover:shadow-md transition-all duration-200 flex items-center gap-3"
           >
             <FaTrash className="text-lg" />
             Limpar Tudo

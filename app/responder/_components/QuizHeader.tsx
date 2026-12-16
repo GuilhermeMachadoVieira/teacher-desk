@@ -27,21 +27,21 @@ export const QuizHeader: React.FC<QuizHeaderProps> = ({
   hideOnMobile = false
 }) => {
   return (
-    <div className={`bg-white dark:bg-gray-800 shadow-lg border-b border-gray-200 dark:border-gray-700 ${
+    <div className={`bg-card shadow-lg border-b border-border ${
       hideOnMobile ? 'hidden md:block' : ''
     }`}>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
         {participanteNome && participanteRA ? (
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div className="flex items-center space-x-3 sm:space-x-4">
-              <div className="bg-gradient-to-r from-blue-500 to-purple-600 p-2 sm:p-3 rounded-xl shadow-lg flex-shrink-0">
+              <div className="bg-[#244db5] p-2 sm:p-3 rounded-xl shadow-lg flex-shrink-0">
                 <BookOpen className="text-white text-xl sm:text-2xl" />
               </div>
               <div className="min-w-0 flex-1">
-                <h1 className="text-lg sm:text-xl lg:text-2xl font-bold text-gray-900 dark:text-white truncate">
+                <h1 className="text-lg sm:text-xl lg:text-2xl font-bold text-foreground truncate">
                   {quiz.titulo}
                 </h1>
-                <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300">
+                <p className="text-sm sm:text-base text-muted-foreground">
                   <span className="font-semibold">{participanteNome}</span>
                   {' | '}
                   <span className="hidden sm:inline">RA: </span>
@@ -57,19 +57,19 @@ export const QuizHeader: React.FC<QuizHeaderProps> = ({
             </div>
             {respondidas !== undefined && (
               <div className="text-center sm:text-right flex-shrink-0">
-                <p className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">
+                <p className="text-lg sm:text-xl font-bold text-foreground">
                   {respondidas}/{quiz.perguntas.length}
                 </p>
-                <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300">Respondidas</p>
+                <p className="text-xs sm:text-sm text-muted-foreground">Respondidas</p>
               </div>
             )}
           </div>
         ) : (
           <div className="text-center">
-            <div className="bg-gradient-to-r from-blue-500 to-purple-600 p-3 sm:p-4 rounded-2xl shadow-lg inline-block mb-4 sm:mb-6">
+            <div className="bg-[#244db5] p-3 sm:p-4 rounded-lg shadow-lg inline-block mb-4 sm:mb-6">
               <BookOpen className="text-white text-3xl sm:text-4xl" />
             </div>
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-2 px-4">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-2 px-4">
               {quiz.titulo}
             </h1>
             {sessionInfo && (
@@ -78,7 +78,7 @@ export const QuizHeader: React.FC<QuizHeaderProps> = ({
                 <span className="truncate max-w-[200px] sm:max-w-none">{sessionInfo.nome}</span>
               </div>
             )}
-            <p className="text-base sm:text-lg lg:text-xl text-gray-600 dark:text-gray-300 px-4">
+            <p className="text-base sm:text-lg lg:text-xl text-muted-foreground px-4">
               Preencha suas informações para começar o questionário
             </p>
           </div>
@@ -89,32 +89,32 @@ export const QuizHeader: React.FC<QuizHeaderProps> = ({
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
           {/* Grid responsiva: 3 colunas no mobile, mantém 3 no desktop */}
           <div className="grid grid-cols-3 gap-2 sm:gap-6 mb-6 sm:mb-8">
-            <div className="bg-white dark:bg-gray-800 rounded-lg sm:rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-3 sm:p-6 text-center">
+            <div className="bg-card rounded-lg sm:rounded-xl shadow-lg border border-border p-3 sm:p-6 text-center">
               <div className="bg-blue-100 dark:bg-blue-900 p-1.5 sm:p-3 rounded-full inline-block mb-2 sm:mb-3">
                 <Hash className="text-blue-600 dark:text-blue-400 text-base sm:text-2xl" />
               </div>
-              <h3 className="text-lg sm:text-2xl font-bold text-gray-900 dark:text-white">
+              <h3 className="text-lg sm:text-2xl font-bold text-foreground">
                 {quiz.perguntas.length}
               </h3>
-              <p className="text-xs sm:text-base text-gray-600 dark:text-gray-300">
+              <p className="text-xs sm:text-base text-muted-foreground">
                 Pergunta{quiz.perguntas.length !== 1 ? 's' : ''}
               </p>
             </div>
-            <div className="bg-white dark:bg-gray-800 rounded-lg sm:rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-3 sm:p-6 text-center">
+            <div className="bg-card rounded-lg sm:rounded-xl shadow-lg border border-border p-3 sm:p-6 text-center">
               <div className="bg-green-100 dark:bg-green-900 p-1.5 sm:p-3 rounded-full inline-block mb-2 sm:mb-3">
                 <Clock className="text-green-600 dark:text-green-400 text-base sm:text-2xl" />
               </div>
-              <h3 className="text-lg sm:text-2xl font-bold text-gray-900 dark:text-white">
+              <h3 className="text-lg sm:text-2xl font-bold text-foreground">
                 ~{Math.ceil(quiz.perguntas.length * 1.5)}
               </h3>
-              <p className="text-xs sm:text-base text-gray-600 dark:text-gray-300">Minutos</p>
+              <p className="text-xs sm:text-base text-muted-foreground">Minutos</p>
             </div>
-            <div className="bg-white dark:bg-gray-800 rounded-lg sm:rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-3 sm:p-6 text-center">
+            <div className="bg-card rounded-lg sm:rounded-xl shadow-lg border border-border p-3 sm:p-6 text-center">
               <div className="bg-purple-100 dark:bg-purple-900 p-1.5 sm:p-3 rounded-full inline-block mb-2 sm:mb-3">
                 <Users className="text-purple-600 dark:text-purple-400 text-base sm:text-2xl" />
               </div>
-              <h3 className="text-lg sm:text-2xl font-bold text-gray-900 dark:text-white">Online</h3>
-              <p className="text-xs sm:text-base text-gray-600 dark:text-gray-300">Modalidade</p>
+              <h3 className="text-lg sm:text-2xl font-bold text-foreground">Online</h3>
+              <p className="text-xs sm:text-base text-muted-foreground">Modalidade</p>
             </div>
           </div>
         </div>

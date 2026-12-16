@@ -161,18 +161,18 @@ const ArquivoForm: React.FC<ArquivoFormProps> = ({ onSubmit }) => {
       <form onSubmit={(e) => e.preventDefault()} className="space-y-8">
 
         {/* Seção de Upload */}
-        <div className="bg-gradient-to-br from-indigo-50 to-blue-50 dark:from-gray-700 dark:to-gray-600 rounded-xl p-6 border-2 border-dashed border-indigo-300 dark:border-gray-600">
+        <div className="bg-muted rounded-xl p-6 border-2 border-dashed border-indigo-300 dark:border-gray-600">
           <div className="text-center">
             <div className="flex items-center justify-center space-x-3 mb-4">
               <div className="bg-indigo-500 p-3 rounded-full">
                 <FaFileAlt className="text-white text-2xl" />
               </div>
-              <h3 className="text-2xl font-semibold text-gray-900 dark:text-white">
+              <h3 className="text-2xl font-semibold text-foreground">
                 Carregar Arquivo
               </h3>
             </div>
 
-            <p className="text-gray-600 dark:text-gray-300 mb-6">
+            <p className="text-muted-foreground mb-6">
               Suporte para arquivos: .txt, .csv, .xlsx, .docx
             </p>
 
@@ -182,8 +182,8 @@ const ArquivoForm: React.FC<ArquivoFormProps> = ({ onSubmit }) => {
               disabled={loading}
               className={`${loading
                   ? "bg-gray-400 cursor-not-allowed"
-                  : "bg-gradient-to-r from-indigo-500 to-indigo-600 hover:from-indigo-600 hover:to-indigo-700"
-                } text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-200 flex items-center gap-3 mx-auto`}
+                  : "bg-[#244db5]"
+                } text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-lg hover:shadow-md transition-all duration-200 flex items-center gap-3 mx-auto`}
             >
               {loading ? (
                 <>
@@ -220,10 +220,10 @@ const ArquivoForm: React.FC<ArquivoFormProps> = ({ onSubmit }) => {
                     <FaEdit className="text-white text-lg" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
+                    <h3 className="text-xl font-semibold text-foreground">
                       Itens Carregados
                     </h3>
-                    <p className="text-sm text-gray-600 dark:text-gray-300">
+                    <p className="text-sm text-muted-foreground">
                       {validItems.length} item(s) válido(s)
                     </p>
                   </div>
@@ -232,7 +232,7 @@ const ArquivoForm: React.FC<ArquivoFormProps> = ({ onSubmit }) => {
                 <button
                   type="button"
                   onClick={addArchiveItem}
-                  className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-4 py-2 rounded-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200 flex items-center gap-2"
+                  className="bg-emerald-700 text-white px-4 py-2 rounded-lg font-semibold shadow-lg hover:shadow-md transition-all duration-200 flex items-center gap-2"
                 >
                   <FaPlus className="text-sm" />
                   Adicionar
@@ -242,13 +242,13 @@ const ArquivoForm: React.FC<ArquivoFormProps> = ({ onSubmit }) => {
               {/* Lista de Inputs */}
               <div className="max-h-80 overflow-y-auto pr-2 space-y-3">
                 {arquivoItems.map((item, index) => (
-                  <div key={index} className="flex items-center gap-3 bg-white dark:bg-gray-800 rounded-lg p-3 shadow-sm border border-gray-200 dark:border-gray-600">
+                  <div key={index} className="flex items-center gap-3 bg-card rounded-lg p-3 shadow-sm border border-border">
                     <div className="flex-1">
                       <input
                         type="text"
                         value={item}
                         onChange={(e) => handleArchiveChange(index, e.target.value)}
-                        className="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-colors"
+                        className="w-full px-4 py-2 rounded-lg border border-border bg-muted text-foreground focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-colors"
                         placeholder={`Item ${index + 1}`}
                       />
                     </div>
@@ -265,17 +265,17 @@ const ArquivoForm: React.FC<ArquivoFormProps> = ({ onSubmit }) => {
               </div>
 
               {/* Configurações */}
-              <div className="mt-6 p-4 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-600">
+              <div className="mt-6 p-4 bg-card rounded-lg border border-border">
                 <div className="flex items-center space-x-3">
-                  <FaCog className="text-gray-500 dark:text-gray-400" />
+                  <FaCog className="text-muted-foreground" />
                   <label className="flex items-center space-x-3 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={removeAfterDraw}
                       onChange={(e) => setRemoveAfterDraw(e.target.checked)}
-                      className="w-5 h-5 text-green-600 bg-gray-100 border-gray-300 rounded focus:ring-green-500 dark:focus:ring-green-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
+                      className="w-5 h-5 text-green-600 bg-muted border-input rounded focus:ring-green-500 dark:focus:ring-green-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
                     />
-                    <span className="text-gray-700 dark:text-gray-300 font-medium">
+                    <span className="text-muted-foreground font-medium">
                       Remover item sorteado da lista
                     </span>
                   </label>
@@ -284,16 +284,16 @@ const ArquivoForm: React.FC<ArquivoFormProps> = ({ onSubmit }) => {
             </div>
 
             {/* Seção da Roleta */}
-            <div className="bg-gradient-to-br from-purple-50 to-pink-50 dark:from-gray-700 dark:to-gray-600 rounded-xl p-6 border border-purple-200 dark:border-gray-600">
+            <div className="bg-muted rounded-xl p-6 border border-purple-200 dark:border-gray-600">
               <div className="flex items-center space-x-3 mb-6">
                 <div className="bg-purple-500 p-2 rounded-lg">
                   <FaDice className="text-white text-lg" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
+                  <h3 className="text-xl font-semibold text-foreground">
                     Roda da Sorte
                   </h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-300">
+                  <p className="text-sm text-muted-foreground">
                     {validItems.length >= 2 ? "Pronto para sortear!" : "Adicione pelo menos 2 itens"}
                   </p>
                 </div>
@@ -307,10 +307,10 @@ const ArquivoForm: React.FC<ArquivoFormProps> = ({ onSubmit }) => {
                   />
                 ) : (
                   <div className="text-center py-12">
-                    <div className="bg-gray-200 dark:bg-gray-700 w-64 h-64 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <FaDice className="text-6xl text-gray-400 dark:text-gray-500" />
+                    <div className="bg-muted w-64 h-64 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <FaDice className="text-6xl text-muted-foreground" />
                     </div>
-                    <p className="text-gray-500 dark:text-gray-400 font-medium">
+                    <p className="text-muted-foreground font-medium">
                       {arquivoItems.length === 0
                         ? "Carregue um arquivo para começar"
                         : "Adicione pelo menos 2 itens válidos"}
@@ -327,17 +327,17 @@ const ArquivoForm: React.FC<ArquivoFormProps> = ({ onSubmit }) => {
           <div 
             ref={resultRef}
             tabIndex={-1}
-            className="bg-gradient-to-r from-yellow-50 to-orange-50 dark:from-yellow-900/20 dark:to-orange-900/20 border-4 border-yellow-300 dark:border-yellow-600 rounded-2xl p-8 text-center focus:outline-none focus:ring-8 focus:ring-yellow-400/50 focus:border-yellow-500 shadow-2xl transform transition-all duration-500 hover:scale-105"
+            className="bg-gradient-to-r from-yellow-50 to-orange-50 dark:from-yellow-900/20 dark:to-orange-900/20 border-4 border-yellow-300 dark:border-yellow-600 rounded-lg p-8 text-center focus:outline-none focus:ring-8 focus:ring-yellow-400/50 focus:border-yellow-500 shadow-2xl transform transition-all duration-500 hover:scale-105"
           >
             <div className="flex items-center justify-center space-x-3 mb-6">
-              <div className="bg-gradient-to-r from-yellow-500 to-orange-500 p-4 rounded-full animate-pulse">
+              <div className="bg-amber-700 p-4 rounded-full animate-pulse">
                 <FaDice className="text-white text-3xl" />
               </div>
               <h2 className="text-4xl font-bold text-yellow-800 dark:text-yellow-300 animate-bounce">
                 🏆 VENCEDOR! 🏆
               </h2>
             </div>
-            <div className="text-7xl font-bold bg-clip-text bg-gradient-to-r from-yellow-600 to-orange-600 dark:from-yellow-400 dark:to-orange-400 animate-pulse uppercase mb-6 break-words">
+            <div className="text-7xl font-bold bg-clip-text bg-amber-700 animate-pulse uppercase mb-6 break-words">
               🎉 {selectedResult} 🎉
             </div>
             <p className="text-2xl text-yellow-500 dark:text-yellow-400 font-semibold animate-bounce">
@@ -347,7 +347,7 @@ const ArquivoForm: React.FC<ArquivoFormProps> = ({ onSubmit }) => {
         )}
 
         {/* Botão Limpar */}
-        <div className="flex justify-end pt-6 border-t border-gray-200 dark:border-gray-600">
+        <div className="flex justify-end pt-6 border-t border-border">
           <button
             type="button"
             disabled={loading}
@@ -358,8 +358,8 @@ const ArquivoForm: React.FC<ArquivoFormProps> = ({ onSubmit }) => {
             }}
             className={`${loading
                 ? "bg-gray-400 cursor-not-allowed"
-                : "bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700"
-              } text-white px-6 py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all duration-200 flex items-center gap-3`}
+                : "bg-red-700"
+              } text-white px-6 py-3 rounded-xl font-semibold shadow-lg hover:shadow-md transition-all duration-200 flex items-center gap-3`}
           >
             <FaTrash className="text-lg" />
             Limpar Tudo

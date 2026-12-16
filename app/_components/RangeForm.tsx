@@ -75,33 +75,33 @@ const RangeForm: React.FC<RangeFormProps> = ({ onSubmit, initialData }) => {
   };
 
   return (
-    <div className="w-full bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+    <div className="w-full bg-card rounded-lg shadow-sm border border-border overflow-hidden">
 
 
       <div className="p-6 space-y-6">
         {/* Configuração de Intervalo */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-2">
-            <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300">
+            <label className="block text-sm font-semibold text-muted-foreground">
               Número Mínimo
             </label>
             <input
               type="number"
               value={range.min}
               onChange={(e) => setRange({ ...range, min: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200"
+              className="w-full px-4 py-3 rounded-xl border-2 border-border bg-muted text-foreground focus:border-primary focus:ring-2 focus:ring-blue-200 transition-all duration-200"
               placeholder="Ex: 1"
             />
           </div>
           <div className="space-y-2">
-            <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300">
+            <label className="block text-sm font-semibold text-muted-foreground">
               Número Máximo
             </label>
             <input
               type="number"
               value={range.max}
               onChange={(e) => setRange({ ...range, max: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200"
+              className="w-full px-4 py-3 rounded-xl border-2 border-border bg-muted text-foreground focus:border-primary focus:ring-2 focus:ring-blue-200 transition-all duration-200"
               placeholder="Ex: 100"
             />
           </div>
@@ -109,7 +109,7 @@ const RangeForm: React.FC<RangeFormProps> = ({ onSubmit, initialData }) => {
 
         {/* Quantidade de Sorteios */}
         <div className="space-y-2">
-          <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300">
+          <label className="block text-sm font-semibold text-muted-foreground">
             Quantidade de Números a Sortear
           </label>
           <input
@@ -117,20 +117,20 @@ const RangeForm: React.FC<RangeFormProps> = ({ onSubmit, initialData }) => {
             value={rangeCount}
             min={1}
             onChange={(e) => setRangeCount(parseInt(e.target.value))}
-            className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200"
+            className="w-full px-4 py-3 rounded-xl border-2 border-border bg-muted text-foreground focus:border-primary focus:ring-2 focus:ring-blue-200 transition-all duration-200"
           />
         </div>
 
         {/* Checkbox */}
-        <div className="flex items-center space-x-3 p-4 bg-gray-50 dark:bg-gray-700 rounded-xl">
+        <div className="flex items-center space-x-3 p-4 bg-muted rounded-xl">
           <input
             type="checkbox"
             checked={removeAfterDraw}
             onChange={(e) => setRemoveAfterDraw(e.target.checked)}
             id="removeAfterDraw"
-            className="w-5 h-5 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 focus:ring-2"
+            className="w-5 h-5 text-blue-600 bg-muted border-input rounded focus:ring-ring focus:ring-2"
           />
-          <label htmlFor="removeAfterDraw" className="text-sm font-medium text-gray-700 dark:text-gray-300">
+          <label htmlFor="removeAfterDraw" className="text-sm font-medium text-muted-foreground">
             Remover números sorteados da lista (evita repetições)
           </label>
         </div>
@@ -150,8 +150,8 @@ const RangeForm: React.FC<RangeFormProps> = ({ onSubmit, initialData }) => {
             onClick={handleRangeDraw}
             disabled={isRangeExhausted}
             className={`flex-1 flex items-center justify-center space-x-3 px-6 py-4 rounded-xl font-bold text-lg transition-all duration-200 ${isRangeExhausted
-                ? "bg-gray-300 dark:bg-gray-600 text-gray-500 cursor-not-allowed"
-                : "bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white shadow-lg hover:shadow-xl transform hover:scale-105"
+                ? "bg-gray-300 dark:bg-gray-600 text-muted-foreground cursor-not-allowed"
+                : "bg-[#244db5] text-white shadow-lg hover:shadow-md transform hover:scale-105"
               }`}
           >
             <FaDice className="text-xl" />
@@ -161,7 +161,7 @@ const RangeForm: React.FC<RangeFormProps> = ({ onSubmit, initialData }) => {
           <button
             type="button"
             onClick={handleReset}
-            className="flex items-center justify-center space-x-3 px-6 py-4 rounded-xl font-bold text-lg bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105"
+            className="flex items-center justify-center space-x-3 px-6 py-4 rounded-xl font-bold text-lg bg-red-700 text-white shadow-lg hover:shadow-md transition-all duration-200 transform hover:scale-105"
           >
             <FaTrash className="text-lg" />
             <span>Limpar Tudo</span>
@@ -170,15 +170,15 @@ const RangeForm: React.FC<RangeFormProps> = ({ onSubmit, initialData }) => {
 
         {/* Resultado */}
         {selectedResult && (
-          <div className="mt-6 p-6 bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900/20 dark:to-blue-900/20 rounded-2xl border border-green-200 dark:border-green-800">
-            <h2 className="text-2xl font-bold text-center text-gray-800 dark:text-white mb-4">
+          <div className="mt-6 p-6 bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900/20 dark:to-blue-900/20 rounded-lg border border-green-200 dark:border-green-800">
+            <h2 className="text-2xl font-bold text-center text-foreground mb-4">
               🎉 Número(s) Sorteado(s) 🎉
             </h2>
             <div className="flex flex-wrap justify-center gap-3">
               {selectedResult.split(", ").map((num, idx) => (
                 <span
                   key={idx}
-                  className="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-6 py-3 rounded-2xl text-2xl font-bold shadow-lg transform hover:scale-105 transition-all duration-200"
+                  className="bg-[#244db5] text-white px-6 py-3 rounded-lg text-2xl font-bold shadow-lg transform hover:scale-105 transition-all duration-200"
                 >
                   {num}
                 </span>

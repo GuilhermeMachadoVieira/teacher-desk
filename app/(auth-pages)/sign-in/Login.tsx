@@ -18,7 +18,7 @@ export default function Login({ searchParams }: { searchParams: Message }) {
     <AccessFrame title="Entrar no TeacherDesk" description="Acesse seu diário, seus materiais e as atividades da turma.">
     <form className="space-y-5" action={signInAction}>
       <div>
-        <Label htmlFor="email" className="text-sm text-gray-700">Email</Label>
+        <Label htmlFor="email" className="text-sm text-muted-foreground">Email</Label>
         <Input
           className=" bg-white"
           id="email"
@@ -32,7 +32,7 @@ export default function Login({ searchParams }: { searchParams: Message }) {
 
       <div>
         <div className="flex justify-between items-center">
-          <Label htmlFor="password" className="text-sm text-gray-700">Senha</Label>
+          <Label htmlFor="password" className="text-sm text-muted-foreground">Senha</Label>
           <Link href="/forgot-password" className="text-xs text-blue-600 hover:underline">
             Esqueceu a senha?
           </Link>
@@ -63,15 +63,15 @@ export default function Login({ searchParams }: { searchParams: Message }) {
       </div>
 
       <div className="flex items-center space-x-2">
-        <input type="checkbox" id="remember" className="border-gray-300 rounded" />
-        <Label htmlFor="remember" className="text-sm text-gray-700">Lembrar-me</Label>
+        <input type="checkbox" id="remember" className="border-input rounded" />
+        <Label htmlFor="remember" className="text-sm text-muted-foreground">Lembrar-me</Label>
       </div>
 
       <SubmitButton className="min-h-11 w-full bg-[#244db5] text-white hover:bg-[#193986]" pendingText="Entrando...">
         Entrar
       </SubmitButton>
 
-      <p className="text-center text-sm text-gray-600">
+      <p className="text-center text-sm text-muted-foreground">
         Ainda não tem uma conta?{" "}
         <Link href="/sign-up" className="text-blue-600 hover:underline">
           Criar Conta

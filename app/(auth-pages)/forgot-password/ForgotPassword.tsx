@@ -13,7 +13,7 @@ export default function ForgotPassword({ searchParams }: { searchParams: Message
     <AccessFrame title="Recuperar senha" description="Informe o e-mail cadastrado para receber o link de recuperação.">
     <form className="space-y-5" action={forgotPasswordAction}>
       <div>
-        <Label htmlFor="email" className="text-sm text-gray-700">E-mail</Label>
+        <Label htmlFor="email" className="text-sm text-muted-foreground">E-mail</Label>
         <Input
           className=" bg-white"
           id="email"
@@ -28,7 +28,7 @@ export default function ForgotPassword({ searchParams }: { searchParams: Message
         Redefinir Senha
       </SubmitButton>
 
-      <p className="text-center text-sm text-gray-600">
+      <p className="text-center text-sm text-muted-foreground">
         Já possui conta?{" "}
         <Link href="/sign-in" className="text-blue-600 hover:underline">
           Faça login

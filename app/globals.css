@@ -2,64 +2,54 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face { font-family: TeacherSource; src: url("/fonts/source-sans-3/latin.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+
+/* Caderno tokens, also inherited by overlays rendered outside the workspace. */
 :root {
-  --foreground: 220 9% 20%;         /* Cinza escuro suave */
-  --background: 0 0% 98%;           /* Quase branco */
-  --card: 0 0% 100%;                /* Branco */
-  --card-foreground: 220 9% 25%;    /* Cinza escuro */
-
-  --popover: 0 0% 100%;
-  --popover-foreground: 220 9% 20%;
-
-  --primary: 210 100% 50%;
-  --primary-foreground: 0 0% 100%;
-
-  --secondary: 240 5% 75%;
-  --secondary-foreground: 0 0% 20%;
-
-  --muted: 210 20% 94%;
-  --muted-foreground: 220 10% 40%;
-
-  --accent: 14 100% 63%;
-  --accent-foreground: 0 0% 100%;
-
-  --destructive: 0 70% 45%;
-  --destructive-foreground: 0 0% 100%;
-
-  --border: 210 16% 88%;
-  --input: 210 20% 95%;
-
-  --ring: 210 100% 60%;
+  --background: 45.00 33.33% 95.29%;
+  --foreground: 202.50 20.00% 15.69%;
+  --card: 45.00 100.00% 98.43%;
+  --card-foreground: 202.50 20.00% 15.69%;
+  --popover: 45.00 100.00% 98.43%;
+  --popover-foreground: 202.50 20.00% 15.69%;
+  --primary: 223.03 66.82% 42.55%;
+  --primary-foreground: 0.00 0.00% 100.00%;
+  --secondary: 49.09 25.58% 91.57%;
+  --secondary-foreground: 202.50 20.00% 15.69%;
+  --muted: 49.09 25.58% 91.57%;
+  --muted-foreground: 197.65 9.50% 35.10%;
+  --accent: 222.86 77.78% 94.71%;
+  --accent-foreground: 223.14 69.14% 34.31%;
+  --destructive: 0.00 61.68% 41.96%;
+  --destructive-foreground: 0.00 0.00% 100.00%;
+  --border: 60.00 9.43% 79.22%;
+  --input: 186.67 3.70% 52.35%;
+  --ring: 223.03 66.82% 42.55%;
+  --guide: 223.03 66.82% 42.55%;
+  --radius: .625rem;
 }
 
 .dark {
-  --background: 222 19% 11%;        /* Cinza-azulado escuro */
-  --foreground: 0 0% 90%;           /* Quase branco */
-  --card: 222 14% 15%;              /* Cinza escuro */
-  --card-foreground: 0 0% 85%;
-
-  --popover: 222 14% 17%;
-  --popover-foreground: 0 0% 90%;
-
-  --primary: 210 100% 70%;
-  --primary-foreground: 0 0% 0%;
-
-  --secondary: 240 6% 25%;
-  --secondary-foreground: 0 0% 85%;
-
-  --muted: 220 6% 20%;
-  --muted-foreground: 220 9% 60%;
-
-  --accent: 33 100% 55%;
-  --accent-foreground: 0 0% 10%;
-
-  --destructive: 0 70% 45%;
-  --destructive-foreground: 0 0% 100%;
-
-  --border: 220 5% 28%;
-  --input: 220 5% 26%;
-
-  --ring: 210 100% 70%;
+  --background: 197.14 10.45% 13.14%;
+  --foreground: 52.50 26.67% 94.12%;
+  --card: 198.00 12.20% 16.08%;
+  --card-foreground: 52.50 26.67% 94.12%;
+  --popover: 198.00 12.20% 16.08%;
+  --popover-foreground: 52.50 26.67% 94.12%;
+  --primary: 223.26 100.00% 83.14%;
+  --primary-foreground: 224.44 57.45% 18.43%;
+  --secondary: 195.00 11.11% 21.18%;
+  --secondary-foreground: 52.50 26.67% 94.12%;
+  --muted: 195.00 12.50% 18.82%;
+  --muted-foreground: 189.23 9.77% 73.92%;
+  --accent: 218.75 32.43% 29.02%;
+  --accent-foreground: 220.65 100.00% 93.92%;
+  --destructive: 1.32 100.00% 82.16%;
+  --destructive-foreground: 0.00 59.55% 17.45%;
+  --border: 190.00 8.11% 29.02%;
+  --input: 186.67 7.20% 49.02%;
+  --ring: 223.26 100.00% 83.14%;
+  --guide: 223.26 100.00% 83.14%;
 }
 
 @layer base {
@@ -69,6 +59,7 @@
 
   body {
     @apply bg-background text-foreground;
+    font-family: TeacherSource, system-ui, sans-serif;
   }
 }
 
@@ -84,27 +75,32 @@
 
 /* Common visual language for the existing TeacherDesk modules. */
 .td-module {
-  background: var(--sheet, #fffdf7);
-  border: 1px solid var(--line, #cfcfc5);
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
   border-radius: .65rem;
 }
 .td-module-header {
-  border-bottom: 1px solid var(--line, #cfcfc5);
+  border-bottom: 1px solid hsl(var(--border));
   padding: clamp(1rem, 2.8vw, 1.8rem);
-  background: var(--sheet, #fffdf7);
+  background: hsl(var(--card));
 }
 .td-module-heading {
-  border-inline-start: 3px solid var(--blue, #244db5);
+  border-inline-start: 3px solid hsl(var(--guide));
   padding-inline-start: .875rem;
   min-width: 0;
   flex-wrap: wrap;
 }
 .td-module-title {
-  color: var(--ink, #202a30);
+  color: hsl(var(--foreground));
   font-size: clamp(1.8rem, 3vw, 2.35rem);
   line-height: 1.12;
   letter-spacing: -.034em;
   font-weight: 680;
 }
 .td-module-body { padding: clamp(.85rem, 2.7vw, 2rem); }
-.td-activity-surface { min-height: 100svh; background: #f7f5ef; color: #202a30; }
+.td-activity-surface { min-height: 100svh; background: hsl(var(--background)); color: hsl(var(--foreground)); }
+.td-panel { background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--radius); }
+.td-focus:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}

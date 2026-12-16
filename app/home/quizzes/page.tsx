@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import QuizList from "./components/QuizList";
 import QuizForm from "./components/QuizForm";
 import QuizResultados from "./components/QuizResultados";
-import { FaClipboardList, FaPlus, FaChartBar, FaGraduationCap, FaUsers, FaTrophy } from "react-icons/fa";
+import { FaClipboardList, FaPlus, FaChartBar, FaGraduationCap } from "react-icons/fa";
 
 type ViewType = "list" | "create" | "edit" | "results";
 
@@ -25,8 +25,7 @@ const PainelQuizzes = () => {
 
   const handleViewResults = (quizId: string, sessionId?: string) => handleViewChange("results", quizId, sessionId);
 
-  const handleSaveQuiz = (quizData: any) => {
-    console.log("Quiz salvo:", quizData);
+  const handleSaveQuiz = () => {
     handleViewChange("list");
   };
 
@@ -35,11 +34,11 @@ const PainelQuizzes = () => {
   const getPageTitle = () => {
     switch (activeView) {
       case "list":
-        return "Painel de Controle dos Quizzes";
+        return "Quizzes";
       case "create":
-        return "";
+        return "Novo quiz";
       case "edit":
-        return "";
+        return "Editar quiz";
       case "results":
         return "Resultados do Quiz";
       default:
@@ -92,14 +91,14 @@ const PainelQuizzes = () => {
         ) : (
           <div className="text-center py-12">
             <FaChartBar className="mx-auto text-6xl text-gray-400 mb-4" />
-            <p className="text-xl text-gray-600">Questionário não encontrado</p>
+            <p className="text-xl text-muted-foreground">Questionário não encontrado</p>
           </div>
         );
       default:
         return (
           <div className="text-center py-12">
             <FaGraduationCap className="mx-auto text-6xl text-gray-400 mb-4" />
-            <p className="text-xl text-gray-600">Conteúdo não encontrado</p>
+            <p className="text-xl text-muted-foreground">Conteúdo não encontrado</p>
           </div>
         );
     }
@@ -113,21 +112,17 @@ const PainelQuizzes = () => {
           <div className="td-module-header">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="td-module-heading flex items-center gap-3">
-                <div className={`p-3 rounded-xl ${
-                  activeView === "list" ? "bg-blue-500" :
-                  activeView === "create" ? "bg-green-500" :
-                  activeView === "edit" ? "bg-orange-500" : "bg-purple-500"
-                }`}>
-                  {activeView === "list" && <FaClipboardList className="text-white text-xl" />}
-                  {activeView === "create" && <FaPlus className="text-white text-xl" />}
-                  {activeView === "edit" && <FaClipboardList className="text-white text-xl" />}
-                  {activeView === "results" && <FaChartBar className="text-white text-xl" />}
+                <div className="rounded-lg bg-accent p-2 text-accent-foreground">
+                  {activeView === "list" && <FaClipboardList className="text-current text-lg" />}
+                  {activeView === "create" && <FaPlus className="text-current text-lg" />}
+                  {activeView === "edit" && <FaClipboardList className="text-current text-lg" />}
+                  {activeView === "results" && <FaChartBar className="text-current text-lg" />}
                 </div>
                 <div>
                   <h1 className="td-module-title">
                     {getPageTitle()}
                   </h1>
-                  <p className="text-gray-600 dark:text-gray-300 text-lg mt-1">
+                  <p className="text-muted-foreground text-lg mt-1">
                     {getPageDescription()}
                   </p>
                 </div>

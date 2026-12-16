@@ -172,10 +172,10 @@ export default function QuizForm({ quizId, onCancel, onSave }: QuizFormProps) {
   if (isLoading) {
     return (
         <div className="flex items-center justify-center min-h-[400px]">
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 border border-gray-200 dark:border-gray-700">
+          <div className="bg-card rounded-lg shadow-sm p-8 border border-border">
             <div className="flex items-center space-x-4">
               <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-              <p className="text-xl text-gray-700 dark:text-gray-300">Carregando dados do quiz...</p>
+              <p className="text-xl text-muted-foreground">Carregando dados do quiz...</p>
             </div>
           </div>
         </div>
@@ -192,16 +192,16 @@ export default function QuizForm({ quizId, onCancel, onSave }: QuizFormProps) {
             variant="ghost" 
             size="icon" 
             onClick={onCancel}
-            className="bg-white dark:bg-gray-800 shadow-lg hover:shadow-xl transition-all duration-200 rounded-xl"
+            className="bg-card shadow-lg hover:shadow-md transition-all duration-200 rounded-xl"
           >
             <FaArrowLeft className="text-blue-600" />
           </Button>
         )}
         <div>
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
+          <h2 className="text-3xl font-bold text-foreground">
             {isEditing ? "Editar Quiz" : "Criar Novo Quiz"}
           </h2>
-          <p className="text-gray-600 dark:text-gray-300 text-lg mt-1">
+          <p className="text-muted-foreground text-lg mt-1">
             {isEditing ? "Aprimore seu Quiz existente" : "Configure seu Quiz interativo"}
           </p>
         </div>
@@ -209,7 +209,7 @@ export default function QuizForm({ quizId, onCancel, onSave }: QuizFormProps) {
 
       {/* Seção de Instruções */}
       {!isEditing && (
-        <div className="bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl shadow-xl overflow-hidden">
+        <div className="bg-[#244db5] rounded-lg shadow-sm overflow-hidden">
           <div className="p-8 text-white">
             <div className="flex items-center space-x-4 mb-6">
               <div className="bg-white bg-opacity-20 p-3 rounded-xl">
@@ -273,18 +273,18 @@ export default function QuizForm({ quizId, onCancel, onSave }: QuizFormProps) {
         {/* Coluna Principal */}
         <div className="lg:col-span-2 space-y-6">
           {/* Informações Básicas */}
-          <Card className="border-0 shadow-xl bg-white dark:bg-gray-800 rounded-2xl overflow-hidden">
-            <CardHeader className="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-600 p-6">
+          <Card className="border-0 shadow-sm bg-card rounded-lg overflow-hidden">
+            <CardHeader className="bg-muted p-6">
               <CardTitle className="flex items-center space-x-3 text-xl">
                 <div className="bg-blue-500 p-2 rounded-xl">
                   <FaQuestionCircle className="text-white" />
                 </div>
-                <span className="text-gray-900 dark:text-white">Informações Básicas</span>
+                <span className="text-foreground">Informações Básicas</span>
               </CardTitle>
             </CardHeader>
             <CardContent className="p-6 space-y-6">
               <div>
-                <Label htmlFor="title" className="text-lg font-semibold text-gray-700 dark:text-gray-300">
+                <Label htmlFor="title" className="text-lg font-semibold text-muted-foreground">
                   Título do Quiz *
                 </Label>
                 <Input
@@ -292,16 +292,16 @@ export default function QuizForm({ quizId, onCancel, onSave }: QuizFormProps) {
                   placeholder="Digite um título atrativo para seu quiz"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="mt-2 h-12 text-lg border-2 border-gray-200 dark:border-gray-600 rounded-xl focus:border-blue-500 transition-colors"
+                  className="mt-2 h-12 text-lg border-2 border-border rounded-xl focus:border-primary transition-colors"
                 />
               </div>
 
               <div>
-                <Label htmlFor="disciplina" className="text-lg font-semibold text-gray-700 dark:text-gray-300">
+                <Label htmlFor="disciplina" className="text-lg font-semibold text-muted-foreground">
                   Disciplina *
                 </Label>
                 <Select value={disciplinaId ?? ""} onValueChange={(val) => setDisciplinaId(val)}>
-                  <SelectTrigger className="mt-2 h-12 text-lg border-2 border-gray-200 dark:border-gray-600 rounded-xl">
+                  <SelectTrigger className="mt-2 h-12 text-lg border-2 border-border rounded-xl">
                     <SelectValue placeholder="Selecione uma disciplina" />
                   </SelectTrigger>
                   <SelectContent>
@@ -319,14 +319,14 @@ export default function QuizForm({ quizId, onCancel, onSave }: QuizFormProps) {
           {/* Perguntas */}
           <div className="space-y-6">
             {questions.map((q, i) => (
-              <Card key={i} className="border-0 shadow-xl bg-white dark:bg-gray-800 rounded-2xl overflow-hidden">
-                <CardHeader className="bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-indigo-900 dark:to-purple-900 p-6">
+              <Card key={i} className="border-0 shadow-sm bg-card rounded-lg overflow-hidden">
+                <CardHeader className="bg-muted p-6">
                   <CardTitle className="flex items-center justify-between">
                     <div className="flex items-center space-x-3">
-                      <div className="bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-xl p-3 font-bold">
+                      <div className="bg-[#244db5] text-white rounded-xl p-3 font-bold">
                         {i + 1}
                       </div>
-                      <span className="text-xl text-gray-900 dark:text-white">Pergunta {i + 1}</span>
+                      <span className="text-xl text-foreground">Pergunta {i + 1}</span>
                     </div>
                     {questions.length > 1 && (
                       <Button
@@ -343,7 +343,7 @@ export default function QuizForm({ quizId, onCancel, onSave }: QuizFormProps) {
                 </CardHeader>
                 <CardContent className="p-6 space-y-6">
                   <div>
-                    <Label htmlFor={`question-${i}`} className="text-lg font-semibold text-gray-700 dark:text-gray-300">
+                    <Label htmlFor={`question-${i}`} className="text-lg font-semibold text-muted-foreground">
                       Texto da pergunta *
                     </Label>
                     <Input
@@ -355,13 +355,13 @@ export default function QuizForm({ quizId, onCancel, onSave }: QuizFormProps) {
                         updated[i].text = e.target.value;
                         setQuestions(updated);
                       }}
-                      className="mt-2 h-12 text-lg border-2 border-gray-200 dark:border-gray-600 rounded-xl focus:border-indigo-500 transition-colors"
+                      className="mt-2 h-12 text-lg border-2 border-border rounded-xl focus:border-indigo-500 transition-colors"
                     />
                   </div>
 
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
-                      <Label className="text-lg font-semibold text-gray-700 dark:text-gray-300">
+                      <Label className="text-lg font-semibold text-muted-foreground">
                         Opções de resposta *
                       </Label>
                       <Button 
@@ -374,7 +374,7 @@ export default function QuizForm({ quizId, onCancel, onSave }: QuizFormProps) {
                       </Button>
                     </div>
                     
-                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                    <p className="text-sm text-muted-foreground">
                       Clique no círculo para marcar a resposta correta:
                     </p>
                     
@@ -387,7 +387,7 @@ export default function QuizForm({ quizId, onCancel, onSave }: QuizFormProps) {
                       }}
                     >
                       {q.options.map((opt, j) => (
-                        <div key={j} className="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-700 rounded-xl border border-gray-200 dark:border-gray-600">
+                        <div key={j} className="flex items-center gap-3 p-3 bg-muted rounded-xl border border-border">
                           <RadioGroupItem 
                             value={String(j)} 
                             id={`q${i}-opt${j}`}
@@ -401,7 +401,7 @@ export default function QuizForm({ quizId, onCancel, onSave }: QuizFormProps) {
                               updated[i].options[j] = e.target.value;
                               setQuestions(updated);
                             }}
-                            className="flex-1 border-0 bg-white dark:bg-gray-800 h-10"
+                            className="flex-1 border-0 bg-card h-10"
                           />
                           {q.options.length > 2 && (
                             <Button
@@ -443,7 +443,7 @@ export default function QuizForm({ quizId, onCancel, onSave }: QuizFormProps) {
           <div className="text-center">
             <Button 
               onClick={handleAddQuestion} 
-              className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white px-8 py-4 rounded-2xl font-semibold text-lg shadow-xl hover:shadow-2xl transition-all duration-200 flex items-center gap-3 mx-auto"
+              className="bg-[#244db5] text-white px-8 py-4 rounded-lg font-semibold text-lg shadow-sm hover:shadow-2xl transition-all duration-200 flex items-center gap-3 mx-auto"
             >
               <FaPlus size={16} /> Adicionar Nova Pergunta
             </Button>
@@ -453,30 +453,30 @@ export default function QuizForm({ quizId, onCancel, onSave }: QuizFormProps) {
         {/* Sidebar */}
         <div className="space-y-6">
           {/* Resumo */}
-          <Card className="border-0 shadow-xl bg-white dark:bg-gray-800 rounded-2xl overflow-hidden sticky top-4">
+          <Card className="border-0 shadow-sm bg-card rounded-lg overflow-hidden sticky top-4">
             <CardHeader className="bg-gradient-to-r from-yellow-50 to-orange-50 dark:from-yellow-900 dark:to-orange-900 p-6">
               <CardTitle className="flex items-center space-x-3">
-                <div className="bg-gradient-to-r from-yellow-500 to-orange-600 p-2 rounded-xl">
+                <div className="bg-amber-700 p-2 rounded-xl">
                   <FaLightbulb className="text-white" />
                 </div>
-                <span className="text-gray-900 dark:text-white">Resumo do Quiz</span>
+                <span className="text-foreground">Resumo do Quiz</span>
               </CardTitle>
             </CardHeader>
             <CardContent className="p-6 space-y-4">
               <div className="flex justify-between items-center">
-                <span className="text-gray-600 dark:text-gray-400">Perguntas:</span>
+                <span className="text-muted-foreground">Perguntas:</span>
                 <span className="font-bold text-xl text-blue-600">{questions.length}</span>
               </div>
               
               <div className="flex justify-between items-center">
-                <span className="text-gray-600 dark:text-gray-400">Opções totais:</span>
+                <span className="text-muted-foreground">Opções totais:</span>
                 <span className="font-bold text-xl text-green-600">
                   {questions.reduce((acc, q) => acc + q.options.length, 0)}
                 </span>
               </div>
               
               <div className="flex justify-between items-center">
-                <span className="text-gray-600 dark:text-gray-400">Disciplina:</span>
+                <span className="text-muted-foreground">Disciplina:</span>
                 <span className="font-bold text-purple-600">
                   {disciplinaId ? disciplinas.find(d => d.id === disciplinaId)?.nome || "N/A" : "Não selecionada"}
                 </span>
@@ -485,13 +485,13 @@ export default function QuizForm({ quizId, onCancel, onSave }: QuizFormProps) {
           </Card>
 
           {/* Ações */}
-          <Card className="border-0 shadow-xl bg-white dark:bg-gray-800 rounded-2xl overflow-hidden">
+          <Card className="border-0 shadow-sm bg-card rounded-lg overflow-hidden">
             <CardContent className="p-6 space-y-4">
               {onCancel && (
                 <Button 
                   variant="outline" 
                   onClick={onCancel}
-                  className="w-full h-12 text-lg rounded-xl border-2 hover:bg-gray-50"
+                  className="w-full h-12 text-lg rounded-xl border-2 hover:bg-accent"
                 >
                   Cancelar
                 </Button>
@@ -499,7 +499,7 @@ export default function QuizForm({ quizId, onCancel, onSave }: QuizFormProps) {
               <Button 
                 onClick={handleSave} 
                 disabled={isPending}
-                className="w-full h-12 text-lg bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white rounded-xl shadow-xl hover:shadow-2xl transition-all duration-200"
+                className="w-full h-12 text-lg bg-emerald-700 text-white rounded-xl shadow-sm hover:shadow-2xl transition-all duration-200"
               >
                 {isPending ? (
                   <div className="flex items-center space-x-2">
@@ -516,7 +516,7 @@ export default function QuizForm({ quizId, onCancel, onSave }: QuizFormProps) {
           </Card>
 
           {/* Lembrete */}
-          <Card className="border-0 shadow-xl bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900 dark:to-pink-900 rounded-2xl overflow-hidden">
+          <Card className="border-0 shadow-sm bg-muted rounded-lg overflow-hidden">
             <CardContent className="p-6">
               <h4 className="font-bold mb-3 text-purple-700 dark:text-purple-300 flex items-center space-x-2">
                 <FaCheckCircle />

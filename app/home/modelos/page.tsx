@@ -239,14 +239,14 @@ export default function Modelos() {
         <div className="td-module-header">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="td-module-heading flex items-center gap-3">
-              <div className="p-3 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600">
+              <div className="p-3 rounded-xl bg-[#244db5]">
                 <FaDownload className="text-white text-xl" />
               </div>
               <div>
                 <h1 className="td-module-title">
                   Biblioteca de Modelos
                 </h1>
-                <p className="text-gray-600 dark:text-gray-300 text-lg mt-1">
+                <p className="text-muted-foreground text-lg mt-1">
                   Escolha e baixe os modelos disponíveis
                 </p>
               </div>
@@ -254,16 +254,16 @@ export default function Modelos() {
 
             <Dialog open={open} onOpenChange={setOpen}>
               <DialogTrigger asChild>
-                <Button className="bg-[#244db5] hover:bg-[#193986] text-white px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 flex items-center gap-2 text-lg font-semibold">
+                <Button className="bg-[#244db5] hover:bg-[#193986] text-white px-6 py-3 rounded-xl shadow-lg hover:shadow-md transition-all duration-200 flex items-center gap-2 text-lg font-semibold">
                   <FaPlus />
                   Novo Modelo
                 </Button>
               </DialogTrigger>
 
-              <DialogContent className="sm:max-w-md rounded-xl border-2 border-gray-200 dark:border-gray-700 shadow-2xl bg-gradient-to-b from-white to-gray-50 dark:from-gray-800 dark:to-gray-900">
-                <DialogHeader className="border-b border-gray-200 dark:border-gray-700 pb-4">
+              <DialogContent className="sm:max-w-md rounded-xl border-2 border-border shadow-2xl bg-muted">
+                <DialogHeader className="border-b border-border pb-4">
                   <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-lg bg-gradient-to-r from-blue-500 to-purple-600">
+                    <div className="p-2 rounded-lg bg-[#244db5]">
                       <FaFileAlt className="text-white text-xl" />
                     </div>
                     <DialogTitle className="text-xl font-bold">Adicionar Novo Modelo</DialogTitle>
@@ -272,7 +272,7 @@ export default function Modelos() {
 
                 <div className="space-y-6 py-4">
                   <div className="space-y-2">
-                    <Label htmlFor="nome" className="text-gray-700 dark:text-gray-300 font-medium">
+                    <Label htmlFor="nome" className="text-muted-foreground font-medium">
                       Nome do Modelo
                     </Label>
                     <Input
@@ -280,12 +280,12 @@ export default function Modelos() {
                       placeholder="Digite o nome do modelo"
                       value={nome}
                       onChange={(e) => setNome(e.target.value)}
-                      className="rounded-lg border-gray-300 dark:border-gray-600 focus:border-blue-500 focus:ring-blue-500"
+                      className="rounded-lg border-border focus:border-primary focus:ring-ring"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="arquivo" className="text-gray-700 dark:text-gray-300 font-medium">
+                    <Label htmlFor="arquivo" className="text-muted-foreground font-medium">
                       Arquivo
                     </Label>
                     <div className="relative">
@@ -295,24 +295,24 @@ export default function Modelos() {
                         ref={fileInputRef}
                         onChange={(e) => setFile(e.target.files?.[0] || null)}
                         accept=".doc,.docx,.ppt,.pptx,.xls,.xlsx,.pdf"
-                        className="rounded-lg border-gray-300 dark:border-gray-600 focus:border-blue-500 focus:ring-blue-500"
+                        className="rounded-lg border-border focus:border-primary focus:ring-ring"
                       />
                       {file && (
                         <div className="mt-2 p-2 bg-blue-50 dark:bg-gray-700 rounded-lg flex items-center gap-2">
                           <FaFileAlt className="text-blue-500 dark:text-blue-400" />
-                          <span className="text-sm text-gray-700 dark:text-gray-300 truncate">
+                          <span className="text-sm text-muted-foreground truncate">
                             {file.name}
                           </span>
                         </div>
                       )}
                     </div>
-                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                    <p className="text-xs text-muted-foreground mt-1">
                       Formatos aceitos: .doc, .docx, .ppt, .pptx, .xls, .xlsx, .pdf (máx. 10MB)
                     </p>
                   </div>
                 </div>
 
-                <DialogFooter className="border-t border-gray-200 dark:border-gray-700 pt-4">
+                <DialogFooter className="border-t border-border pt-4">
                   <Button
                     variant="outline"
                     onClick={() => setOpen(false)}
@@ -363,7 +363,7 @@ export default function Modelos() {
                   }}
                   variant={isTodos ? "default" : "outline"}
                   className={`rounded-xl transition-all duration-300 ${isTodos
-                    ? "bg-gradient-to-r from-blue-500 to-indigo-600 text-white hover:from-gray-100 hover:to-gray-400 hover:text-black"
+                    ? "bg-[#244db5] text-white hover:from-gray-100 hover:to-gray-400 hover:text-black"
                     : `bg-white text-black border ${gradientHover} hover:text-white hover:bg-gradient-to-r`
                     }`}
                 >
@@ -378,7 +378,7 @@ export default function Modelos() {
           {loading ? (
             <div className="text-center py-16">
               <div className="animate-spin rounded-full h-12 w-12 border-4 border-blue-500 border-t-transparent mx-auto mb-4"></div>
-              <p className="text-gray-500 dark:text-gray-400">Carregando modelos...</p>
+              <p className="text-muted-foreground">Carregando modelos...</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -395,11 +395,11 @@ export default function Modelos() {
                 return (
                   <Card
                     key={modelo.id}
-                    className="hover:shadow-2xl transition-all duration-300 transform hover:scale-105 border-2 border-gray-200 dark:border-gray-600 hover:border-blue-300 dark:hover:border-blue-500 bg-white dark:bg-gray-800"
+                    className="hover:shadow-2xl transition-all duration-300 transform hover:scale-105 border-2 border-border hover:border-blue-300 dark:hover:border-blue-500 bg-card"
                   >
                     <CardContent className="flex flex-col items-center p-8 text-center space-y-6">
                       <div className="flex justify-between w-full">
-                        <div className={`bg-gradient-to-r ${gradient} p-4 rounded-2xl shadow-lg`}>
+                        <div className={`bg-gradient-to-r ${gradient} p-4 rounded-lg shadow-lg`}>
                           <IconComponent className="text-4xl text-white" />
                         </div>
 
@@ -426,11 +426,11 @@ export default function Modelos() {
                       </div>
 
                       <div className="space-y-3">
-                        <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
+                        <h3 className="text-2xl font-bold text-foreground">
                           {modelo.nome}
                         </h3>
                         <div className="flex items-center justify-center gap-2">
-                          <span className="px-3 py-1 bg-gray-100 dark:bg-gray-700 rounded-full text-sm font-medium text-gray-600 dark:text-gray-300">
+                          <span className="px-3 py-1 bg-muted rounded-full text-sm font-medium text-muted-foreground">
                             {extensao.toUpperCase()}
                           </span>
                         </div>
@@ -440,7 +440,7 @@ export default function Modelos() {
                         href={fileUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`w-full py-3 px-6 rounded-xl bg-gradient-to-r ${gradient} text-white font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-3 no-underline`}
+                        className={`w-full py-3 px-6 rounded-xl bg-gradient-to-r ${gradient} text-white font-semibold text-lg shadow-lg hover:shadow-md transition-all duration-200 flex items-center justify-center gap-3 no-underline`}
                       >
                         <FaDownload className="text-lg" />
                         <span>Baixar Modelo</span>
@@ -455,13 +455,13 @@ export default function Modelos() {
 
           {!loading && modelos.length === 0 && (
             <div className="text-center py-16">
-              <div className="flex items-center justify-center w-24 h-24 bg-gray-100 dark:bg-gray-700 rounded-full mx-auto mb-6">
+              <div className="flex items-center justify-center w-24 h-24 bg-muted rounded-full mx-auto mb-6">
                 <FaDownload className="text-4xl text-gray-400" />
               </div>
-              <h3 className="text-xl font-semibold text-gray-600 dark:text-gray-300 mb-2">
+              <h3 className="text-xl font-semibold text-muted-foreground mb-2">
                 Nenhum modelo disponível
               </h3>
-              <p className="text-gray-500 dark:text-gray-400">
+              <p className="text-muted-foreground">
                 Adicione modelos clicando no botão Novo Modelo.
               </p>
             </div>

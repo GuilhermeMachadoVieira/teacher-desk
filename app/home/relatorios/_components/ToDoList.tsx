@@ -100,26 +100,26 @@ export function TodoList() {
 
   if (loading) {
     return (
-      <div className="p-6 text-center text-gray-600 dark:text-gray-400">
+      <div className="p-6 text-center text-muted-foreground">
         Carregando tarefas...
       </div>
     );
   }
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+    <div className="bg-card rounded-lg shadow-sm border border-border overflow-hidden">
       {/* Header Section */}
-      <div className="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-600 px-6 py-4 border-b border-gray-200 dark:border-gray-600">
+      <div className="bg-muted px-6 py-4 border-b border-border">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <div className="p-2 rounded-xl bg-gradient-to-r from-blue-500 to-purple-600">
+            <div className="p-2 rounded-xl bg-[#244db5]">
               <FaTasks className="text-white text-lg" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-gray-900 dark:text-white">
+              <h2 className="text-xl font-bold text-foreground">
                 Lista de Tarefas
               </h2>
-              <p className="text-gray-600 dark:text-gray-300 text-sm">
+              <p className="text-muted-foreground text-sm">
                 Organize suas atividades diárias
               </p>
             </div>
@@ -131,19 +131,19 @@ export function TodoList() {
               <div className="flex items-center justify-center w-8 h-8 bg-blue-100 dark:bg-blue-900 rounded-full mb-1">
                 <FaListUl className="text-blue-600 dark:text-blue-400 text-sm" />
               </div>
-              <p className="text-xs text-gray-600 dark:text-gray-400">{tasks.length}</p>
+              <p className="text-xs text-muted-foreground">{tasks.length}</p>
             </div>
             <div className="text-center">
               <div className="flex items-center justify-center w-8 h-8 bg-green-100 dark:bg-green-900 rounded-full mb-1">
                 <FaCheckCircle className="text-green-600 dark:text-green-400 text-sm" />
               </div>
-              <p className="text-xs text-gray-600 dark:text-gray-400">{completedTasks.length}</p>
+              <p className="text-xs text-muted-foreground">{completedTasks.length}</p>
             </div>
             <div className="text-center">
               <div className="flex items-center justify-center w-8 h-8 bg-orange-100 dark:bg-orange-900 rounded-full mb-1">
                 <FaClock className="text-orange-600 dark:text-orange-400 text-sm" />
               </div>
-              <p className="text-xs text-gray-600 dark:text-gray-400">{pendingTasks.length}</p>
+              <p className="text-xs text-muted-foreground">{pendingTasks.length}</p>
             </div>
           </div>
         </div>
@@ -151,7 +151,7 @@ export function TodoList() {
 
       <CardContent className="p-6">
         {/* Input Section */}
-        <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-gray-700 dark:to-gray-600 rounded-xl p-4 mb-6 border border-gray-200 dark:border-gray-600">
+        <div className="bg-muted rounded-xl p-4 mb-6 border border-border">
           <div className="flex gap-3">
             <div className="flex-1 relative">
               <Input
@@ -159,13 +159,13 @@ export function TodoList() {
                 value={newTask}
                 onChange={(e) => setNewTask(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && addTask()}
-                className="border-2 border-gray-300 dark:border-gray-500 focus:border-blue-500 dark:focus:border-blue-400 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 rounded-lg px-4 py-3 text-base"
+                className="border-2 border-border focus:border-primary dark:focus:border-blue-400 bg-card text-foreground placeholder:text-muted-foreground rounded-lg px-4 py-3 text-base"
               />
             </div>
             <Button
               onClick={addTask}
               disabled={!newTask.trim()}
-              className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-semibold px-6 py-3 rounded-lg shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+              className="bg-[#244db5] text-white font-semibold px-6 py-3 rounded-lg shadow-lg hover:shadow-md transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
             >
               <FaPlus className="text-sm" />
               Adicionar
@@ -190,13 +190,13 @@ export function TodoList() {
         <div className="space-y-3">
           {tasks.length === 0 ? (
             <div className="text-center py-12">
-              <div className="w-20 h-20 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-4">
-                <FaTasks className="text-3xl text-gray-400 dark:text-gray-500" />
+              <div className="w-20 h-20 bg-muted rounded-full flex items-center justify-center mx-auto mb-4">
+                <FaTasks className="text-3xl text-muted-foreground" />
               </div>
-              <h3 className="text-lg font-semibold text-gray-600 dark:text-gray-400 mb-2">
+              <h3 className="text-lg font-semibold text-muted-foreground mb-2">
                 Nenhuma tarefa cadastrada
               </h3>
-              <p className="text-gray-500 dark:text-gray-500">
+              <p className="text-muted-foreground">
                 Adicione uma nova tarefa para começar a organizar suas atividades
               </p>
             </div>
@@ -205,7 +205,7 @@ export function TodoList() {
               {/* Tarefas Pendentes */}
               {pendingTasks.length > 0 && (
                 <div className="space-y-2">
-                  <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wide mb-3 flex items-center gap-2">
+                  <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-3 flex items-center gap-2">
                     <FaClock className="text-orange-500" />
                     Pendentes ({pendingTasks.length})
                   </h3>
@@ -224,7 +224,7 @@ export function TodoList() {
               {/* Tarefas Concluídas */}
               {completedTasks.length > 0 && (
                 <div className="space-y-2 mt-6">
-                  <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wide mb-3 flex items-center gap-2">
+                  <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-3 flex items-center gap-2">
                     <FaCheckCircle className="text-green-500" />
                     Concluídas ({completedTasks.length})
                   </h3>
@@ -265,7 +265,7 @@ function TaskItem({
     <div className={`group flex items-center gap-4 p-4 rounded-xl border-2 transition-all duration-200 ${
       task.concluida
         ? 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-700 hover:border-green-300 dark:hover:border-green-600' 
-        : 'bg-white dark:bg-gray-700 border-gray-200 dark:border-gray-600 hover:border-blue-300 dark:hover:border-blue-500 hover:shadow-md'
+        : 'bg-card border-border hover:border-blue-300 dark:hover:border-blue-500 hover:shadow-md'
     }`}>
       <Checkbox
         id={`task-${task.id}`}
@@ -279,13 +279,13 @@ function TaskItem({
           htmlFor={`task-${task.id}`}
           className={`text-base cursor-pointer block ${
             task.concluida
-              ? "line-through text-gray-500 dark:text-gray-400" 
-              : "text-gray-900 dark:text-white"
+              ? "line-through text-muted-foreground"
+              : "text-foreground"
           }`}
         >
           {task.titulo}
         </Label>
-        <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+        <p className="text-xs text-muted-foreground mt-1">
           Criada em {dateStr} {timeStr && `às ${timeStr}`}
         </p>
       </div>

@@ -88,34 +88,34 @@ export function ListaMetas({ dados }: { dados: Record<MetaIndicador, number> }) 
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+    <div className="bg-card rounded-lg shadow-sm border border-border overflow-hidden">
       {/* Header */}
-      <div className="bg-gradient-to-r from-green-50 to-blue-100 dark:from-gray-700 dark:to-gray-600 px-6 py-4 border-b border-gray-200 dark:border-gray-600">
+      <div className="bg-gradient-to-r from-green-50 to-blue-100 dark:from-gray-700 dark:to-gray-600 px-6 py-4 border-b border-border">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <div className="p-2 rounded-xl bg-gradient-to-r from-green-500 to-blue-600">
+            <div className="p-2 rounded-xl bg-[#244db5]">
               <FaThLarge className="text-white text-lg" />
             </div>
             <div>
-              <h3 className="text-xl font-bold text-gray-900 dark:text-white">Gerenciamento de Metas</h3>
-              <p className="text-gray-600 dark:text-gray-300 text-sm">Defina e acompanhe seus objetivos</p>
+              <h3 className="text-xl font-bold text-foreground">Gerenciamento de Metas</h3>
+              <p className="text-muted-foreground text-sm">Defina e acompanhe seus objetivos</p>
             </div>
           </div>
           <div className="text-right">
             <p className="text-2xl font-bold text-green-600 dark:text-green-400">
               {metasConcluidas}/{metas.length}
             </p>
-            <p className="text-xs text-gray-600 dark:text-gray-400">Concluídas</p>
+            <p className="text-xs text-muted-foreground">Concluídas</p>
           </div>
         </div>
       </div>
 
       {/* Progresso Geral */}
       {metas.length > 0 && (
-        <div className="px-6 py-4 bg-gray-50 dark:bg-gray-750 border-b border-gray-200 dark:border-gray-600">
+        <div className="px-6 py-4 bg-muted border-b border-border">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Progresso Geral</span>
-            <span className="text-sm font-bold text-gray-900 dark:text-white">{progressoGeral.toFixed(1)}%</span>
+            <span className="text-sm font-medium text-muted-foreground">Progresso Geral</span>
+            <span className="text-sm font-bold text-foreground">{progressoGeral.toFixed(1)}%</span>
           </div>
           <Progress value={progressoGeral} className="h-2" />
         </div>
@@ -123,15 +123,15 @@ export function ListaMetas({ dados }: { dados: Record<MetaIndicador, number> }) 
 
       <div className="p-6">
         {/* Formulário de Adição */}
-        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-gray-700 dark:to-gray-600 rounded-xl p-4 mb-6 border border-blue-200 dark:border-gray-600">
-          <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center">
+        <div className="bg-muted rounded-xl p-4 mb-6 border border-blue-200 dark:border-gray-600">
+          <h4 className="text-lg font-semibold text-foreground mb-4 flex items-center">
             <FaPlus className="mr-2 text-blue-600" />
             Nova Meta
           </h4>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
             <Select value={indicador} onValueChange={(value) => setIndicador(value as MetaIndicador)}>
-              <SelectTrigger className="border-gray-300 dark:border-gray-600">
+              <SelectTrigger className="border-border">
                 <SelectValue placeholder="Selecione o indicador" />
               </SelectTrigger>
               <SelectContent>
@@ -152,14 +152,14 @@ export function ListaMetas({ dados }: { dados: Record<MetaIndicador, number> }) 
               value={quantidade}
               onChange={(e) => setQuantidade(parseInt(e.target.value) || 1)}
               placeholder="Quantidade desejada"
-              className="border-gray-300 dark:border-gray-600"
+              className="border-border"
             />
           </div>
 
           <Button
             onClick={handleAdicionar}
             disabled={!quantidade || quantidade < 1 || metas.some(meta => meta.indicador === indicador)}
-            className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-semibold py-2 px-4 rounded-lg shadow-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-[#244db5] text-white font-semibold py-2 px-4 rounded-lg shadow-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <FaPlus className="mr-2" />
             {metas.some(meta => meta.indicador === indicador)
@@ -170,7 +170,7 @@ export function ListaMetas({ dados }: { dados: Record<MetaIndicador, number> }) 
 
         {/* Lista de Metas */}
         {metas.length === 0 ? (
-          <div className="text-center py-8 text-gray-500 dark:text-gray-400">
+          <div className="text-center py-8 text-muted-foreground">
             <FaThLarge className="mx-auto text-4xl mb-4 opacity-50" />
             <p className="text-lg">Nenhuma meta definida ainda</p>
             <p className="text-sm">Adicione uma meta para começar a acompanhar seu progresso</p>
@@ -189,20 +189,20 @@ export function ListaMetas({ dados }: { dados: Record<MetaIndicador, number> }) 
                   className={`group p-4 rounded-xl border-2 transition-all duration-200 ${
                     concluida
                       ? "border-green-300 bg-green-50 dark:border-green-600 dark:bg-green-900/20"
-                      : "border-gray-200 bg-white dark:border-gray-600 dark:bg-gray-750 hover:border-blue-300 dark:hover:border-blue-500 hover:shadow-md"
+                      : "border-border bg-white dark:border-gray-600 dark:bg-gray-750 hover:border-blue-300 dark:hover:border-blue-500 hover:shadow-md"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center space-x-3">
                       {indicadorIcons[meta.indicador]}
                       <div>
-                        <h5 className="font-semibold text-gray-900 dark:text-white">
+                        <h5 className="font-semibold text-foreground">
                           {indicadorLabels[meta.indicador]}
                         </h5>
-                        <p className="text-sm text-gray-600 dark:text-gray-300">
+                        <p className="text-sm text-muted-foreground">
                           Meta: {meta.quantidade} | Atual: {atual}
                         </p>
-                        <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                        <p className="text-xs text-muted-foreground mt-1">
                           Criada em {dateStr} {timeStr && `às ${timeStr}`}
                         </p>
                       </div>
@@ -226,7 +226,7 @@ export function ListaMetas({ dados }: { dados: Record<MetaIndicador, number> }) 
 
                   <div className="space-y-2">
                     <div className="flex justify-between text-sm">
-                      <span className="text-gray-600 dark:text-gray-400">Progresso</span>
+                      <span className="text-muted-foreground">Progresso</span>
                       <span className={`font-bold ${concluida ? "text-green-600" : "text-blue-600"}`}>
                         {progresso.toFixed(1)}%
                       </span>

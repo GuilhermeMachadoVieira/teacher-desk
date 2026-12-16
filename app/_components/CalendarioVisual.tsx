@@ -66,7 +66,7 @@ const Calendar = () => {
       case "baixa":
         return "bg-green-50 border-green-200";
       default:
-        return "bg-white border-gray-200";
+        return "bg-white border-border";
     }
   };
 
@@ -152,14 +152,14 @@ const Calendar = () => {
       <div className="td-module-header">
         <div className="flex items-center justify-between">
           <div className="td-module-heading flex items-center gap-3">
-            <div className="bg-gradient-to-r from-blue-500 to-purple-600 p-3 rounded-xl shadow-lg">
+            <div className="bg-[#244db5] p-3 rounded-xl shadow-lg">
               <FaCalendarAlt className="text-white text-2xl" />
             </div>
             <div>
               <h1 className="td-module-title">
                 Calendário de Eventos
               </h1>
-              <p className="text-lg text-gray-600 dark:text-gray-300 mt-1">
+              <p className="text-lg text-muted-foreground mt-1">
                 Organize e gerencie seus compromissos importantes
               </p>
             </div>
@@ -168,19 +168,19 @@ const Calendar = () => {
       </div>
 
       {/* Navegação do Calendário */}
-      <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+      <div className="bg-card border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-4">
             <button
               onClick={() => changeMonth(-1)}
-              className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-xl font-semibold transition-all duration-200"
+              className="flex items-center gap-2 px-4 py-2 bg-muted text-muted-foreground hover:bg-accent rounded-xl font-semibold transition-all duration-200"
             >
               <FaChevronLeft />
               <span className="hidden sm:inline">Anterior</span>
             </button>
 
             <div className="text-center">
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+              <h2 className="text-2xl font-bold text-foreground">
                 {monthNames[currentMonth]} {currentYear}
               </h2>
             </div>
@@ -188,7 +188,7 @@ const Calendar = () => {
             <div className="flex items-center gap-3">
               <button
                 onClick={() => changeMonth(1)}
-                className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-xl font-semibold transition-all duration-200"
+                className="flex items-center gap-2 px-4 py-2 bg-muted text-muted-foreground hover:bg-accent rounded-xl font-semibold transition-all duration-200"
               >
                 <span className="hidden sm:inline">Próximo</span>
                 <FaChevronRight />
@@ -200,7 +200,7 @@ const Calendar = () => {
                   className={`p-3 rounded-xl font-semibold transition-all duration-200 ${
                     eventosProximos.length > 0 
                       ? 'bg-yellow-500 text-white shadow-lg' 
-                      : 'bg-gray-100 dark:bg-gray-700 text-gray-500'
+                      : 'bg-muted text-muted-foreground'
                   }`}
                   title="Eventos próximos"
                 >
@@ -214,23 +214,23 @@ const Calendar = () => {
 
                 {/* Lista suspensa de eventos próximos */}
                 {showEventosProximos && (
-                  <div className="absolute right-0 top-14 bg-white dark:bg-gray-800 shadow-xl rounded-xl p-4 w-80 z-50 border border-gray-200 dark:border-gray-700">
-                    <h4 className="font-semibold mb-3 text-gray-900 dark:text-white">Próximos eventos:</h4>
+                  <div className="absolute right-0 top-14 bg-card shadow-sm rounded-xl p-4 w-80 z-50 border border-border">
+                    <h4 className="font-semibold mb-3 text-foreground">Próximos eventos:</h4>
                     {eventosProximos.length > 0 ? (
                       <div className="space-y-2 max-h-60 overflow-y-auto">
                         {eventosProximos.map((ev, idx) => (
-                          <div key={idx} className="p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border-l-4 border-blue-500">
+                          <div key={idx} className="p-3 bg-muted rounded-lg border-l-4 border-blue-500">
                             <div className="flex items-center justify-between">
-                              <strong className="text-gray-900 dark:text-white">{ev.nome}</strong>
+                              <strong className="text-foreground">{ev.nome}</strong>
                               <span className={`w-3 h-3 rounded-full ${getCorIndicador(ev.prioridade)}`}></span>
                             </div>
-                            <p className="text-sm text-gray-600 dark:text-gray-300 mt-1">{formatDateBR(ev.data)}</p>
-                            <p className="text-sm text-gray-500 dark:text-gray-400 mt-1 truncate">{ev.descricao}</p>
+                            <p className="text-sm text-muted-foreground mt-1">{formatDateBR(ev.data)}</p>
+                            <p className="text-sm text-muted-foreground mt-1 truncate">{ev.descricao}</p>
                           </div>
                         ))}
                       </div>
                     ) : (
-                      <p className="text-gray-500 dark:text-gray-400 text-center py-4">Nenhum evento próximo.</p>
+                      <p className="text-muted-foreground text-center py-4">Nenhum evento próximo.</p>
                     )}
                   </div>
                 )}
@@ -238,7 +238,7 @@ const Calendar = () => {
 
               <button
                 onClick={() => abrirModalNovoEvento()}
-                className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
+                className="flex items-center gap-2 px-4 py-2 bg-emerald-700 text-white rounded-xl font-semibold shadow-lg hover:shadow-md transition-all duration-200"
               >
                 <FaPlus />
                 <span className="hidden sm:inline">Novo Evento</span>
@@ -253,13 +253,13 @@ const Calendar = () => {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           {/* Calendário Principal */}
           <div className="lg:col-span-3">
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
-              <div className="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-600 px-6 py-4 border-b border-gray-200 dark:border-gray-600">
+            <div className="bg-card rounded-lg shadow-sm border border-border overflow-hidden">
+              <div className="bg-muted px-6 py-4 border-b border-border">
                 <div className="flex items-center space-x-3">
                   <div className="bg-blue-500 p-2 rounded-lg">
                     <FaCalendarAlt className="text-white text-lg" />
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white">
+                  <h3 className="text-xl font-bold text-foreground">
                     Calendário do Mês
                   </h3>
                 </div>
@@ -269,8 +269,8 @@ const Calendar = () => {
                 {/* Cabeçalho dos dias da semana */}
                 <div className="grid grid-cols-7 gap-2 mb-4">
                   {daysOfWeek.map((day, idx) => (
-                    <div key={idx} className="text-center py-3 bg-gray-100 dark:bg-gray-700 rounded-lg">
-                      <span className="font-semibold text-gray-700 dark:text-gray-300">{day}</span>
+                    <div key={idx} className="text-center py-3 bg-muted rounded-lg">
+                      <span className="font-semibold text-muted-foreground">{day}</span>
                     </div>
                   ))}
                 </div>
@@ -295,7 +295,7 @@ const Calendar = () => {
                         className={`h-24 p-2 rounded-lg border-2 transition-all duration-200 hover:shadow-md cursor-pointer ${
                           isToday 
                             ? 'border-blue-400 bg-blue-50 dark:bg-blue-900/20 hover:border-blue-500' 
-                            : 'border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 hover:border-gray-300 hover:bg-gray-50 dark:hover:bg-gray-600'
+                            : 'border-border bg-card hover:border-gray-300 hover:bg-accent'
                         }`}
                         onClick={() => handleDayClick(dia)}
                       >
@@ -303,7 +303,7 @@ const Calendar = () => {
                           <span className={`text-sm font-semibold ${
                             isToday 
                               ? 'text-blue-600 dark:text-blue-400' 
-                              : 'text-gray-700 dark:text-gray-300'
+                              : 'text-muted-foreground'
                           }`}>
                             {dia}
                           </span>
@@ -326,12 +326,12 @@ const Calendar = () => {
                             >
                               <div className="flex items-center gap-1">
                                 <div className={`w-2 h-2 rounded-full ${getCorIndicador(evento.prioridade)}`}></div>
-                                <span className="text-gray-700 dark:text-gray-300 truncate">{evento.nome}</span>
+                                <span className="text-muted-foreground truncate">{evento.nome}</span>
                               </div>
                             </div>
                           ))}
                           {eventosDoDia.length > 2 && (
-                            <div className="text-xs text-gray-500 dark:text-gray-400 text-center">
+                            <div className="text-xs text-muted-foreground text-center">
                               +{eventosDoDia.length - 2} mais
                             </div>
                           )}
@@ -346,13 +346,13 @@ const Calendar = () => {
 
           {/* Sidebar com lista de eventos */}
           <div className="lg:col-span-1">
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
-              <div className="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-600 px-6 py-4 border-b border-gray-200 dark:border-gray-600">
+            <div className="bg-card rounded-lg shadow-sm border border-border overflow-hidden">
+              <div className="bg-muted px-6 py-4 border-b border-border">
                 <div className="flex items-center space-x-3">
                   <div className="bg-purple-500 p-2 rounded-lg">
                     <FaCalendarDay className="text-white text-lg" />
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white">
+                  <h3 className="text-xl font-bold text-foreground">
                     Todos os Eventos
                   </h3>
                 </div>
@@ -368,18 +368,18 @@ const Calendar = () => {
                         onClick={() => abrirModalEdicao(evento)}
                       >
                         <div className="flex justify-between items-start mb-2">
-                          <h4 className="font-semibold text-gray-900 dark:text-white truncate">{evento.nome}</h4>
+                          <h4 className="font-semibold text-foreground truncate">{evento.nome}</h4>
                           <div className={`w-3 h-3 rounded-full ${getCorIndicador(evento.prioridade)}`}></div>
                         </div>
                         
-                        <p className="text-sm text-gray-600 dark:text-gray-300 mb-2 line-clamp-2">
+                        <p className="text-sm text-muted-foreground mb-2 line-clamp-2">
                           {evento.descricao}
                         </p>
                         
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
                             <FaClock className="text-gray-400 text-xs" />
-                            <span className="text-xs text-gray-500 dark:text-gray-400">
+                            <span className="text-xs text-muted-foreground">
                               {formatDateBR(evento.data)}
                             </span>
                           </div>
@@ -388,7 +388,7 @@ const Calendar = () => {
                               evento.prioridade === 'alta' ? 'text-red-500' :
                               evento.prioridade === 'media' ? 'text-yellow-500' : 'text-green-500'
                             }`} />
-                            <span className="text-xs text-gray-500 dark:text-gray-400 capitalize">
+                            <span className="text-xs text-muted-foreground capitalize">
                               {evento.prioridade}
                             </span>
                           </div>
@@ -399,10 +399,10 @@ const Calendar = () => {
                 ) : (
                   <div className="text-center py-8">
                     <FaExclamationTriangle className="text-gray-400 text-4xl mx-auto mb-4" />
-                    <p className="text-gray-500 dark:text-gray-400 text-lg font-medium">
+                    <p className="text-muted-foreground text-lg font-medium">
                       Nenhum evento encontrado
                     </p>
-                    <p className="text-gray-400 dark:text-gray-500 text-sm mt-2">
+                    <p className="text-muted-foreground text-sm mt-2">
                       Clique em &quot;Novo Evento&quot; para adicionar seu primeiro compromisso
                     </p>
                   </div>

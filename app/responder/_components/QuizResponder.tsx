@@ -14,6 +14,7 @@ import { QuizResult } from "./QuizResult";
 import { Trophy, Clock, Zap, Award } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import confetti from "canvas-confetti";
+import { Button } from "@/components/ui/button";
 
 export default function QuizResponder() {
   const [mounted, setMounted] = useState(false);
@@ -29,6 +30,14 @@ export default function QuizResponder() {
   const [acertos, setAcertos] = useState<number | null>(null);
   const [score, setScore] = useState<number>(0); // Novo estado para o score
   const [loading, setLoading] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [loadAttempt, setLoadAttempt] = useState(0);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [needsFinishRetry, setNeedsFinishRetry] = useState(false);
+  const [submittingAnswer, setSubmittingAnswer] = useState(false);
+  const answerPending = useRef(false);
+  const startPending = useRef(false);
+  const finishPending = useRef(false);
   const [quizLoaded, setQuizLoaded] = useState(false);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const startTimeRef = useRef<number>(0);
@@ -54,35 +63,40 @@ export default function QuizResponder() {
   useEffect(() => {
     if (!mounted || !id) return;
 
+    let cancelled = false;
+    setQuizLoaded(false);
+    setLoadError(null);
+    setSessionInfo(null);
+
     async function fetchQuizAndSession() {
       try {
-        setLoading(true);
-        const quizData = await QuizService.fetchQuiz(id!); 
-        
-        if (quizData) {
-          setQuiz(quizData);
-          setQuizLoaded(true);
+        const quizData = await QuizService.fetchQuiz(id!);
+        if (cancelled) return;
+        if (!quizData?.perguntas?.length) {
+          setLoadError("O quiz não existe ou ainda não tem perguntas. Confira o link com o professor.");
+          return;
         }
-
-        // Se tiver sessionId, buscar informações da sessão
         if (sessionId) {
           const sessionData = await QuizService.fetchQuizSession(sessionId, id!);
-          if (sessionData) {
-            setSessionInfo({
-              id: sessionData.id,
-              nome: sessionData.nome_sessao || `Sessão de ${new Date(sessionData.created_at).toLocaleDateString()}`
-            });
+          if (cancelled) return;
+          if (!sessionData) {
+            setLoadError("Este link não corresponde a uma turma do quiz. Peça o link atualizado ao professor.");
+            return;
           }
+          setSessionInfo({
+            id: sessionData.id,
+            nome: sessionData.nome_sessao || `Sessão de ${new Date(sessionData.created_at).toLocaleDateString("pt-BR")}`
+          });
         }
-      } catch (error) {
-        console.error("Erro ao carregar quiz:", error);
-      } finally {
-        setLoading(false);
+        setQuiz(quizData);
+        setQuizLoaded(true);
+      } catch {
+        if (!cancelled) setLoadError("Não conseguimos carregar o quiz. Confira a conexão e tente novamente.");
       }
     }
-
-    fetchQuizAndSession();
-  }, [mounted, id, sessionId]);
+    void fetchQuizAndSession();
+    return () => { cancelled = true; };
+  }, [mounted, id, sessionId, loadAttempt]);
 
   // Timer para atualizar o tempo decorrido
   useEffect(() => {
@@ -101,8 +115,9 @@ export default function QuizResponder() {
 
   // Iniciar o quiz com contagem regressiva
   const iniciarQuiz = async (dadosParticipante: Participante) => {
-    if (!quiz) return;
-    
+    if (!quiz || startPending.current || showCountdown || participanteId) return;
+    startPending.current = true;
+    setActionError(null);
     setParticipante(dadosParticipante);
     setLoading(true);
     
@@ -138,8 +153,9 @@ export default function QuizResponder() {
       }
     } catch (error) {
       console.error("Erro ao iniciar quiz:", error);
-      alert("Erro ao iniciar o quiz. Tente novamente.");
+      setActionError("Não foi possível começar. Seus dados continuam aqui. Tente novamente.");
     } finally {
+      startPending.current = false;
       setLoading(false);
     }
   };
@@ -147,6 +163,7 @@ export default function QuizResponder() {
   // Função para disparar confetti quando acertar
   const triggerConfetti = () => {
     confetti({
+      disableForReducedMotion: true,
       particleCount: 100,
       spread: 70,
       origin: { y: 0.6 }
@@ -155,8 +172,9 @@ export default function QuizResponder() {
 
   // Função para finalizar o quiz automaticamente
   const finalizarQuizAutomatico = async () => {
-    if (!quiz || !participanteId) return;
-
+    if (!quiz || !participanteId || finishPending.current) return;
+    finishPending.current = true;
+    setActionError(null);
     setLoading(true);
     try {
       // Agora enviarRespostas retorna um objeto com acertos e score
@@ -175,15 +193,20 @@ export default function QuizResponder() {
       }
     } catch (error) {
       console.error("Erro ao enviar respostas:", error);
-      alert("Erro ao enviar respostas. Tente novamente.");
+      setNeedsFinishRetry(true);
+      setActionError("As respostas foram registradas, mas não conseguimos abrir o resultado. Tente finalizar novamente.");
     } finally {
+      finishPending.current = false;
       setLoading(false);
     }
   };
 
   // Selecionar resposta e salvar tempo
   const selecionarResposta = async (opcaoId: string) => {
-    if (!quiz || votado || !participanteId) return;
+    if (!quiz || votado || !participanteId || answerPending.current || quiz.perguntas[currentQuestionIndex]?.respostaSelecionada) return;
+    answerPending.current = true;
+    setSubmittingAnswer(true);
+    setActionError(null);
 
     const tempoResposta = Date.now() - startTimeRef.current;
     const perguntaAtual = quiz.perguntas[currentQuestionIndex];
@@ -247,7 +270,10 @@ export default function QuizResponder() {
       }, 1500);
     } catch (error) {
       console.error("Erro ao salvar resposta:", error);
-      alert("Erro ao salvar sua resposta. Tente novamente.");
+      setActionError("Não foi possível confirmar sua resposta. Toque na alternativa para tentar novamente.");
+    } finally {
+      answerPending.current = false;
+      setSubmittingAnswer(false);
     }
   };
 
@@ -270,8 +296,11 @@ export default function QuizResponder() {
     return <ErrorScreen />;
   }
 
-  // Exibir tela de carregamento enquanto o quiz está sendo carregado
-  if (!quizLoaded || (loading && etapa === "info")) {
+  if (loadError) {
+    return <ErrorScreen title="Não foi possível abrir o quiz" message={loadError} onRetry={() => setLoadAttempt(n => n + 1)} />;
+  }
+
+  if (!quizLoaded) {
     return <LoadingScreen message="Carregando questionário..." subMessage="Preparando seu quiz, aguarde um momento." />;
   }
 
@@ -280,11 +309,11 @@ export default function QuizResponder() {
     return (
       <div className="td-activity-surface flex flex-col items-center justify-center px-4">
         <div className="text-center">
-          <h2 className="text-xl sm:text-2xl font-bold text-gray-700 mb-4">Prepare-se!</h2>
+          <h2 className="text-xl sm:text-2xl font-bold text-muted-foreground mb-4">Prepare-se!</h2>
           <div className="text-6xl sm:text-8xl font-bold text-blue-600 mb-8 animate-pulse">
             {countdown}
           </div>
-          <p className="text-gray-600 text-sm sm:text-base">O quiz começará em instantes...</p>
+          <p className="text-muted-foreground text-sm sm:text-base">O quiz começará em instantes...</p>
         </div>
       </div>
     );
@@ -301,6 +330,7 @@ export default function QuizResponder() {
                 quiz={quiz}
                 sessionInfo={sessionInfo}
               />
+              {actionError && <p role="alert" className="mb-3 rounded-md border border-destructive p-3 text-destructive">{actionError}</p>}
               <ParticipantInfoForm 
                 onSubmit={iniciarQuiz} 
                 loading={loading} 
@@ -329,7 +359,7 @@ export default function QuizResponder() {
   return (
     <div className="td-activity-surface">
       {/* Header compacto no mobile durante o quiz */}
-      <div className="md:hidden bg-white shadow-sm border-b border-gray-200 sticky top-0 z-10">
+      <div className="md:hidden bg-white shadow-sm border-b border-border sticky top-0 z-10">
         <div className="px-4 py-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -339,14 +369,14 @@ export default function QuizResponder() {
                 </div>
               </div>
               <div>
-                <h2 className="text-sm font-semibold text-gray-900 truncate max-w-[120px]">
+                <h2 className="text-sm font-semibold text-foreground truncate max-w-[120px]">
                   {quiz?.titulo}
                 </h2>
-                <p className="text-xs text-gray-600">{participante.nome}</p>
+                <p className="text-xs text-muted-foreground">{participante.nome}</p>
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <div className="text-xs text-gray-600">
+              <div className="text-xs text-muted-foreground">
                 {currentQuestionIndex + 1}/{quiz?.perguntas.length}
               </div>
             </div>
@@ -371,7 +401,7 @@ export default function QuizResponder() {
             {/* Barra de progresso e informações */}
             <div className="mb-4 sm:mb-6">
               <div className="flex justify-between items-center mb-2">
-                <div className="text-sm text-gray-600 hidden md:block">
+                <div className="text-sm text-muted-foreground hidden md:block">
                   Pergunta {currentQuestionIndex + 1} de {quiz.perguntas.length}
                 </div>
                 
@@ -404,7 +434,7 @@ export default function QuizResponder() {
                   exit={{ opacity: 0, y: -20 }}
                   className="fixed top-1/4 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 px-4"
                 >
-                  <div className="bg-gradient-to-r from-amber-500 to-amber-600 text-white px-4 sm:px-6 py-3 rounded-xl shadow-lg flex items-center gap-2">
+                  <div className="bg-amber-700 text-white px-4 sm:px-6 py-3 rounded-xl shadow-lg flex items-center gap-2">
                     <Award size={20} className="sm:w-6 sm:h-6" />
                     <span className="text-lg sm:text-xl font-bold">Sequência de {streakAcertos} acertos!</span>
                   </div>
@@ -423,12 +453,12 @@ export default function QuizResponder() {
                     exit={{ opacity: 0 }}
                     className="absolute inset-0 flex items-center justify-center z-10"
                   >
-                    <div className={`text-white text-2xl sm:text-4xl font-bold p-6 sm:p-8 rounded-2xl ${
+                    <div role="status" className={`text-white text-2xl sm:text-4xl font-bold p-6 sm:p-8 rounded-lg ${
                       feedbackCorreto 
                         ? "bg-green-500/90" 
                         : "bg-red-500/90"
                     }`}>
-                      {feedbackCorreto ? "Correto!" : "Incorreto!"}
+                      {feedbackCorreto ? "Correto!" : "Resposta incorreta"}
                     </div>
                   </motion.div>
                 )}
@@ -438,15 +468,19 @@ export default function QuizResponder() {
                 <QuizQuestion
                   pergunta={quiz.perguntas[currentQuestionIndex]}
                   onSelectOption={selecionarResposta}
-                  disabled={showFeedback}
+                  disabled={submittingAnswer || showFeedback || Boolean(quiz.perguntas[currentQuestionIndex]?.respostaSelecionada)}
                   index={currentQuestionIndex}
                 />
               </div>
             </div>
             
+            {submittingAnswer && <p role="status" className="mt-3 text-sm text-muted-foreground">Registrando sua resposta…</p>}
+            {actionError && <p role="alert" className="mt-3 rounded-md border border-destructive p-3 text-destructive">{actionError}</p>}
+            {needsFinishRetry && <Button className="mt-3" disabled={loading} onClick={finalizarQuizAutomatico}>{loading ? "Finalizando…" : "Tentar finalizar novamente"}</Button>}
+
             {/* Indicador de progresso na parte inferior */}
             <div className="mt-6 text-center">
-              <div className="text-sm text-gray-600">
+              <div className="text-sm text-muted-foreground">
                 {currentQuestionIndex === quiz.perguntas.length - 1 ? (
                   <span className="flex items-center justify-center gap-2 text-green-600 font-medium">
                     <Trophy size={16} />

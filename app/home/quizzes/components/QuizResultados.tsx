@@ -146,29 +146,29 @@ export default function QuizResultados({ quizId, sessionId, onBack }: QuizResult
       case 3:
         return <Medal className="w-5 h-5 text-amber-600" />;
       default:
-        return <span className="w-5 h-5 flex items-center justify-center text-sm font-bold text-gray-500">{posicao}</span>;
+        return <span className="w-5 h-5 flex items-center justify-center text-sm font-bold text-muted-foreground">{posicao}</span>;
     }
   };
 
   const getRankingBadgeColor = (posicao: number) => {
     switch (posicao) {
       case 1:
-        return "bg-gradient-to-r from-yellow-400 to-yellow-500 text-yellow-900";
+        return "bg-amber-700 text-yellow-900";
       case 2:
-        return "bg-gradient-to-r from-gray-300 to-gray-400 text-gray-800";
+        return "bg-gradient-to-r from-gray-300 to-gray-400 text-foreground";
       case 3:
-        return "bg-gradient-to-r from-amber-500 to-amber-600 text-amber-900";
+        return "bg-amber-700 text-amber-900";
       default:
-        return "bg-gradient-to-r from-blue-100 to-blue-200 text-blue-800";
+        return "bg-muted text-blue-800";
     }
   };
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-700">
+      <div className="min-h-screen bg-muted">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
-            <div className="bg-gradient-to-r from-purple-500 to-purple-600 px-8 py-6">
+          <div className="bg-card rounded-lg shadow-sm border border-border overflow-hidden">
+            <div className="bg-[#244db5] px-8 py-6">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-4">
                   {onBack && (
@@ -187,11 +187,11 @@ export default function QuizResultados({ quizId, sessionId, onBack }: QuizResult
 
             <div className="p-8">
               <div className="text-center py-16">
-                <div className="bg-gradient-to-r from-purple-500 to-purple-600 p-4 rounded-full w-20 h-20 mx-auto mb-6 flex items-center justify-center">
+                <div className="bg-[#244db5] p-4 rounded-full w-20 h-20 mx-auto mb-6 flex items-center justify-center">
                   <RefreshCw className="animate-spin h-8 w-8 text-white" />
                 </div>
-                <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Carregando Resultados</h3>
-                <p className="text-lg text-gray-600 dark:text-gray-300">Processando dados dos participantes...</p>
+                <h3 className="text-2xl font-bold text-foreground mb-2">Carregando Resultados</h3>
+                <p className="text-lg text-muted-foreground">Processando dados dos participantes...</p>
               </div>
             </div>
           </div>
@@ -202,10 +202,10 @@ export default function QuizResultados({ quizId, sessionId, onBack }: QuizResult
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-700">
+      <div className="min-h-screen bg-muted">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
-            <div className="bg-gradient-to-r from-red-500 to-red-600 px-8 py-6">
+          <div className="bg-card rounded-lg shadow-sm border border-border overflow-hidden">
+            <div className="bg-red-700 px-8 py-6">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-4">
                   {onBack && (
@@ -234,11 +234,11 @@ export default function QuizResultados({ quizId, sessionId, onBack }: QuizResult
                 <div className="bg-red-100 dark:bg-red-900 p-4 rounded-full w-20 h-20 mx-auto mb-6 flex items-center justify-center">
                   <BarChart3 className="h-8 w-8 text-red-500 dark:text-red-400" />
                 </div>
-                <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Erro ao Carregar</h3>
+                <h3 className="text-2xl font-bold text-foreground mb-2">Erro ao Carregar</h3>
                 <p className="text-lg text-red-600 dark:text-red-400 mb-6">{error}</p>
                 <Button 
                   onClick={fetchResultados} 
-                  className="bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white px-8 py-3 rounded-xl font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-200 flex items-center gap-3 mx-auto"
+                  className="bg-red-700 text-white px-8 py-3 rounded-xl font-semibold text-lg shadow-lg hover:shadow-md transition-all duration-200 flex items-center gap-3 mx-auto"
                 >
                   <RefreshCw size={20} />
                   Tentar Novamente
@@ -253,10 +253,10 @@ export default function QuizResultados({ quizId, sessionId, onBack }: QuizResult
 
   if (!dados) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-700">
+      <div className="min-h-screen bg-muted">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
-            <div className="bg-gradient-to-r from-gray-500 to-gray-600 px-8 py-6">
+          <div className="bg-card rounded-lg shadow-sm border border-border overflow-hidden">
+            <div className="bg-[#445457] px-8 py-6">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-4">
                   {onBack && (
@@ -282,11 +282,11 @@ export default function QuizResultados({ quizId, sessionId, onBack }: QuizResult
 
             <div className="p-8">
               <div className="text-center py-16">
-                <div className="bg-gray-100 dark:bg-gray-700 p-4 rounded-full w-20 h-20 mx-auto mb-6 flex items-center justify-center">
+                <div className="bg-muted p-4 rounded-full w-20 h-20 mx-auto mb-6 flex items-center justify-center">
                   <BarChart3 className="h-8 w-8 text-gray-400" />
                 </div>
-                <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Nenhum Dado Encontrado</h3>
-                <p className="text-lg text-gray-600 dark:text-gray-300">Este quiz ainda não possui resultados para exibir.</p>
+                <h3 className="text-2xl font-bold text-foreground mb-2">Nenhum Dado Encontrado</h3>
+                <p className="text-lg text-muted-foreground">Este quiz ainda não possui resultados para exibir.</p>
               </div>
             </div>
           </div>
@@ -296,11 +296,11 @@ export default function QuizResultados({ quizId, sessionId, onBack }: QuizResult
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-700">
+    <div className="min-h-screen bg-muted">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+        <div className="bg-card rounded-lg shadow-sm border border-border overflow-hidden">
           {/* Header */}
-          <div className="bg-gradient-to-r from-purple-500 to-purple-600 px-8 py-6">
+          <div className="bg-[#244db5] px-8 py-6">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-4">
                 {onBack && (
@@ -363,14 +363,14 @@ export default function QuizResultados({ quizId, sessionId, onBack }: QuizResult
             {/* Resumo Geral */}
             <div>
               <div className="flex items-center gap-3 mb-6">
-                <div className="bg-gradient-to-r from-blue-500 to-blue-600 p-2 rounded-lg">
+                <div className="bg-[#244db5] p-2 rounded-lg">
                   <TrendingUp className="text-white text-xl" />
                 </div>
-                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Resumo Geral</h2>
+                <h2 className="text-2xl font-bold text-foreground">Resumo Geral</h2>
               </div>
               
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900 dark:to-blue-800 p-6 rounded-2xl border border-blue-200 dark:border-blue-700 shadow-lg">
+                <div className="bg-muted p-6 rounded-lg border border-blue-200 dark:border-blue-700 shadow-lg">
                   <div className="flex items-center justify-between mb-4">
                     <div className="bg-blue-500 p-3 rounded-xl">
                       <Users className="text-white text-xl" />
@@ -386,7 +386,7 @@ export default function QuizResultados({ quizId, sessionId, onBack }: QuizResult
                     Total de estudantes que responderam
                   </div>
                 </div>
-                <div className="bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900 dark:to-green-800 p-6 rounded-2xl border border-green-200 dark:border-green-700 shadow-lg">
+                <div className="bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900 dark:to-green-800 p-6 rounded-lg border border-green-200 dark:border-green-700 shadow-lg">
                   <div className="flex items-center justify-between mb-4">
                     <div className="bg-green-500 p-3 rounded-xl">
                       <Target className="text-white text-xl" />
@@ -402,7 +402,7 @@ export default function QuizResultados({ quizId, sessionId, onBack }: QuizResult
                     Total de questões no quiz
                   </div>
                 </div>
-                <div className="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900 dark:to-purple-800 p-6 rounded-2xl border border-purple-200 dark:border-purple-700 shadow-lg">
+                <div className="bg-muted p-6 rounded-lg border border-purple-200 dark:border-purple-700 shadow-lg">
                   <div className="flex items-center justify-between mb-4">
                     <div className="bg-purple-500 p-3 rounded-xl">
                       <Award className="text-white text-xl" />
@@ -424,23 +424,23 @@ export default function QuizResultados({ quizId, sessionId, onBack }: QuizResult
             {/* Ranking de Participantes */}
             <div>
               <div className="flex items-center gap-3 mb-6">
-                <div className="bg-gradient-to-r from-amber-500 to-amber-600 p-2 rounded-lg">
+                <div className="bg-amber-700 p-2 rounded-lg">
                   <Trophy className="text-white text-xl" />
                 </div>
-                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Ranking de Participantes</h2>
+                <h2 className="text-2xl font-bold text-foreground">Ranking de Participantes</h2>
               </div>
               
-              <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-lg overflow-hidden">
+              <div className="bg-card rounded-lg border border-border shadow-lg overflow-hidden">
                 <div className="overflow-x-auto">
                   <Table>
                     <TableHeader>
-                      <TableRow className="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-800 border-b border-gray-200 dark:border-gray-600">
-                        <TableHead className="text-left py-4 px-6 font-bold text-gray-900 dark:text-white">Posição</TableHead>
-                        <TableHead className="text-left py-4 px-6 font-bold text-gray-900 dark:text-white">Participante</TableHead>
-                        <TableHead className="text-center py-4 px-6 font-bold text-gray-900 dark:text-white">Score</TableHead>
-                        <TableHead className="text-center py-4 px-6 font-bold text-gray-900 dark:text-white">Acertos</TableHead>
-                        <TableHead className="text-center py-4 px-6 font-bold text-gray-900 dark:text-white">Taxa de Acerto</TableHead>
-                        <TableHead className="text-center py-4 px-6 font-bold text-gray-900 dark:text-white">Tempo Total</TableHead>
+                      <TableRow className="bg-muted border-b border-border">
+                        <TableHead className="text-left py-4 px-6 font-bold text-foreground">Posição</TableHead>
+                        <TableHead className="text-left py-4 px-6 font-bold text-foreground">Participante</TableHead>
+                        <TableHead className="text-center py-4 px-6 font-bold text-foreground">Score</TableHead>
+                        <TableHead className="text-center py-4 px-6 font-bold text-foreground">Acertos</TableHead>
+                        <TableHead className="text-center py-4 px-6 font-bold text-foreground">Taxa de Acerto</TableHead>
+                        <TableHead className="text-center py-4 px-6 font-bold text-foreground">Tempo Total</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -448,7 +448,7 @@ export default function QuizResultados({ quizId, sessionId, onBack }: QuizResult
                         <TableRow 
                           key={participante.id} 
                           className={`
-                            border-b border-gray-100 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors
+                            border-b border-border hover:bg-accent dark:hover:bg-gray-700/50 transition-colors
                             ${index < 3 ? 'bg-gradient-to-r from-yellow-50/30 to-amber-50/30 dark:from-yellow-900/20 dark:to-amber-900/20' : ''}
                           `}
                         >
@@ -460,21 +460,21 @@ export default function QuizResultados({ quizId, sessionId, onBack }: QuizResult
                               `}>
                                 {getRankingIcon(index + 1)}
                               </div>
-                              <span className="font-semibold text-gray-700 dark:text-gray-300">#{index + 1}</span>
+                              <span className="font-semibold text-muted-foreground">#{index + 1}</span>
                             </div>
                           </TableCell>
                           <TableCell className="py-4 px-6">
                             <div>
-                              <div className="font-semibold text-gray-900 dark:text-white text-lg">
+                              <div className="font-semibold text-foreground text-lg">
                                 {participante.nome}
                               </div>
-                              <div className="text-sm text-gray-500 dark:text-gray-400 font-mono">
+                              <div className="text-sm text-muted-foreground font-mono">
                                 RA: {participante.ra}
                               </div>
                             </div>
                           </TableCell>
                           <TableCell className="py-4 px-6 text-center">
-                            <div className="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-gradient-to-r from-purple-100 to-purple-200 dark:from-purple-800 dark:to-purple-700">
+                            <div className="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-muted">
                               <Star className="w-4 h-4 text-purple-600 dark:text-purple-300" />
                               <span className="font-bold text-purple-800 dark:text-purple-200 text-lg">
                                 {participante.score || 0}
@@ -482,7 +482,7 @@ export default function QuizResultados({ quizId, sessionId, onBack }: QuizResult
                             </div>
                           </TableCell>
                           <TableCell className="py-4 px-6 text-center">
-                            <div className="font-semibold text-gray-900 dark:text-white">
+                            <div className="font-semibold text-foreground">
                               {participante.totalAcertos}/{participante.totalRespostas}
                             </div>
                           </TableCell>
@@ -501,8 +501,8 @@ export default function QuizResultados({ quizId, sessionId, onBack }: QuizResult
                           </TableCell>
                           <TableCell className="py-4 px-6 text-center">
                             <div className="flex items-center justify-center gap-1">
-                              <Clock className="w-4 h-4 text-gray-500" />
-                              <span className="font-mono text-sm text-gray-700 dark:text-gray-300">
+                              <Clock className="w-4 h-4 text-muted-foreground" />
+                              <span className="font-mono text-sm text-muted-foreground">
                                 {formatarTempoDetalhado(participante.tempoTotal)}
                               </span>
                             </div>
@@ -518,31 +518,31 @@ export default function QuizResultados({ quizId, sessionId, onBack }: QuizResult
             {/* Análise por Pergunta */}
             <div>
               <div className="flex items-center gap-3 mb-6">
-                <div className="bg-gradient-to-r from-indigo-500 to-indigo-600 p-2 rounded-lg">
+                <div className="bg-[#244db5] p-2 rounded-lg">
                   <Target className="text-white text-xl" />
                 </div>
-                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Análise por Pergunta</h2>
+                <h2 className="text-2xl font-bold text-foreground">Análise por Pergunta</h2>
               </div>
               
               <div className="grid gap-6">
                 {dados.perguntas.map((pergunta, index) => (
-                  <Card key={pergunta.id} className="border border-gray-200 dark:border-gray-700 shadow-lg hover:shadow-xl transition-shadow">
+                  <Card key={pergunta.id} className="border border-border shadow-lg hover:shadow-md transition-shadow">
                     <CardContent className="p-6">
                       <div className="flex items-start justify-between mb-4">
                         <div className="flex-1">
                           <div className="flex items-center gap-3 mb-2">
-                            <div className="bg-gradient-to-r from-indigo-500 to-indigo-600 text-white px-3 py-1 rounded-full text-sm font-bold">
+                            <div className="bg-[#244db5] text-white px-3 py-1 rounded-full text-sm font-bold">
                               Pergunta {index + 1}
                             </div>
                           </div>
-                          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-3">
+                          <h3 className="text-lg font-semibold text-foreground mb-3">
                             {pergunta.texto}
                           </h3>
                         </div>
                       </div>
                       
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/30 dark:to-blue-800/30 p-4 rounded-xl border border-blue-200 dark:border-blue-700">
+                        <div className="bg-muted p-4 rounded-xl border border-blue-200 dark:border-blue-700">
                           <div className="flex items-center justify-between">
                             <div>
                               <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">
@@ -570,7 +570,7 @@ export default function QuizResultados({ quizId, sessionId, onBack }: QuizResult
                           </div>
                         </div>
                         
-                        <div className="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/30 dark:to-purple-800/30 p-4 rounded-xl border border-purple-200 dark:border-purple-700">
+                        <div className="bg-muted p-4 rounded-xl border border-purple-200 dark:border-purple-700">
                           <div className="flex items-center justify-between">
                             <div>
                               <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">
@@ -587,7 +587,7 @@ export default function QuizResultados({ quizId, sessionId, onBack }: QuizResult
                       
                       {/* Barra de progresso visual */}
                       <div className="mt-4">
-                        <div className="flex items-center justify-between text-sm text-gray-600 dark:text-gray-400 mb-2">
+                        <div className="flex items-center justify-between text-sm text-muted-foreground mb-2">
                           <span>Dificuldade de acordo com acertos</span>
                           <span>
                             {pergunta.percentualAcerto >= 80 ? 'Fácil' : 
@@ -595,13 +595,13 @@ export default function QuizResultados({ quizId, sessionId, onBack }: QuizResult
                              pergunta.percentualAcerto >= 40 ? 'Difícil' : 'Muito Difícil'}
                           </span>
                         </div>
-                        <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
+                        <div className="w-full bg-muted rounded-full h-3">
                           <div 
                             className={`h-3 rounded-full transition-all duration-500 ${
-                              pergunta.percentualAcerto >= 80 ? 'bg-gradient-to-r from-green-400 to-green-500' :
-                              pergunta.percentualAcerto >= 60 ? 'bg-gradient-to-r from-yellow-400 to-yellow-500' :
-                              pergunta.percentualAcerto >= 40 ? 'bg-gradient-to-r from-orange-400 to-orange-500' :
-                              'bg-gradient-to-r from-red-400 to-red-500'
+                              pergunta.percentualAcerto >= 80 ? 'bg-emerald-700' :
+                              pergunta.percentualAcerto >= 60 ? 'bg-amber-700' :
+                              pergunta.percentualAcerto >= 40 ? 'bg-amber-700' :
+                              'bg-red-700'
                             }`}
                             style={{ width: `${pergunta.percentualAcerto}%` }}
                           />

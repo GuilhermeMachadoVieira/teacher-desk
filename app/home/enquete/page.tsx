@@ -328,17 +328,17 @@ export default function EnquetePage() {
           
           {/* Área de Criação/Gestão da Enquete */}
           <div className="xl:col-span-2">
-            <Card className="bg-white dark:bg-gray-800 shadow-xl border-2 border-gray-200 dark:border-gray-700">
+            <Card className="bg-card shadow-sm border-2 border-border">
               <CardContent className="td-module-body">
                 <div className="flex items-center space-x-4 mb-6">
-                  <div className="p-3 rounded-xl bg-gradient-to-r from-blue-500 to-purple-600">
+                  <div className="p-3 rounded-xl bg-[#244db5]">
                     <FaPoll className="text-white text-xl" />
                   </div>
                   <div>
-                    <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+                    <h2 className="text-2xl font-bold text-foreground">
                       {enqueteAtiva ? "Enquete Ativa" : "Criar Nova Enquete"}
                     </h2>
-                    <p className="text-gray-600 dark:text-gray-300 text-lg">
+                    <p className="text-muted-foreground text-lg">
                       {enqueteAtiva ? "Gerencie sua enquete em andamento" : "Configure sua enquete e gere o QR Code para votação"}
                     </p>
                   </div>
@@ -348,21 +348,21 @@ export default function EnquetePage() {
                   <div className="space-y-6">
                     {/* Pergunta da Enquete */}
                     <div>
-                      <label className="block text-lg font-semibold text-gray-700 dark:text-gray-300 mb-3">
+                      <label className="block text-lg font-semibold text-muted-foreground mb-3">
                         Pergunta da Enquete
                       </label>
                       <Input
                         placeholder="Digite a pergunta que deseja fazer..."
                         value={pergunta}
                         onChange={(e) => setPergunta(e.target.value)}
-                        className="text-lg p-4 border-2 border-gray-300 dark:border-gray-600 rounded-xl focus:border-blue-500 dark:bg-gray-700"
+                        className="text-lg p-4 border-2 border-border rounded-xl focus:border-primary dark:bg-gray-700"
                         disabled={loading}
                       />
                     </div>
 
                     {/* Opções da Enquete */}
                     <div>
-                      <label className="block text-lg font-semibold text-gray-700 dark:text-gray-300 mb-3">
+                      <label className="block text-lg font-semibold text-muted-foreground mb-3">
                         Opções de Resposta
                       </label>
                       <div className="space-y-3">
@@ -373,7 +373,7 @@ export default function EnquetePage() {
                                 placeholder={`Opção ${index + 1}`}
                                 value={opcao.texto}
                                 onChange={(e) => atualizarTextoOpcao(index, e.target.value)}
-                                className="text-lg p-3 border-2 border-gray-300 dark:border-gray-600 rounded-xl focus:border-blue-500 dark:bg-gray-700"
+                                className="text-lg p-3 border-2 border-border rounded-xl focus:border-primary dark:bg-gray-700"
                                 disabled={loading}
                               />
                             </div>
@@ -406,7 +406,7 @@ export default function EnquetePage() {
                       </Button>
                       <Button
                         onClick={gerarEnquete}
-                        className="flex-1 py-3 text-lg font-semibold bg-gradient-to-r from-blue-500 to-purple-600 text-white hover:from-blue-600 hover:to-purple-700 shadow-lg"
+                        className="flex-1 py-3 text-lg font-semibold bg-[#244db5] text-white hover:from-blue-600 hover:to-purple-700 shadow-lg"
                         disabled={loading}
                       >
                         <FaPlay className="mr-2" />
@@ -420,21 +420,21 @@ export default function EnquetePage() {
                     <div className="bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-900/20 dark:to-blue-900/20 p-6 rounded-xl border-2 border-green-200 dark:border-green-700">
                       <div className="flex items-center space-x-4 mb-4">
                         <div className="w-4 h-4 bg-green-500 rounded-full animate-pulse"></div>
-                        <h3 className="text-xl font-bold text-gray-900 dark:text-white">
+                        <h3 className="text-xl font-bold text-foreground">
                           Enquete Ativa
                         </h3>
                       </div>
-                      <p className="text-gray-700 dark:text-gray-300 mb-4 text-lg">
+                      <p className="text-muted-foreground mb-4 text-lg">
                         {perguntaAtual}
                       </p>
-                      <div className="flex items-center justify-center bg-white dark:bg-gray-800 p-6 rounded-xl border-2 border-gray-200 dark:border-gray-600 mb-4">
+                      <div className="flex items-center justify-center bg-card p-6 rounded-xl border-2 border-border mb-4">
                         <QRCode value={urlVotacao} size={200} />
                       </div>
                       <div className="space-y-3">
                         <Input
                           readOnly
                           value={urlVotacao}
-                          className="text-center font-mono text-sm bg-gray-50 dark:bg-gray-700 border-2 border-gray-300 dark:border-gray-600"
+                          className="text-center font-mono text-sm bg-muted border-2 border-border"
                         />
                         <div className="flex gap-3">
                           <Button
@@ -469,17 +469,17 @@ export default function EnquetePage() {
 
           {/* Área de Instruções */}
           <div>
-            <Card className="bg-white dark:bg-gray-800 shadow-xl border-2 border-gray-200 dark:border-gray-700">
+            <Card className="bg-card shadow-sm border-2 border-border">
               <CardContent className="p-8">
                 <div className="flex items-center space-x-4 mb-6">
-                  <div className="p-3 rounded-xl bg-gradient-to-r from-green-500 to-teal-600">
+                  <div className="p-3 rounded-xl bg-emerald-700">
                     <FaQrcode className="text-white text-xl" />
                   </div>
                   <div>
-                    <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+                    <h2 className="text-2xl font-bold text-foreground">
                       Como Usar
                     </h2>
-                    <p className="text-gray-600 dark:text-gray-300 text-lg">
+                    <p className="text-muted-foreground text-lg">
                       Siga os passos abaixo
                     </p>
                   </div>
@@ -514,18 +514,18 @@ export default function EnquetePage() {
 
         {/* Seção de Histórico */}
         {historicoEnquetes.length > 0 && (
-          <Card className="bg-white dark:bg-gray-800 shadow-xl border-2 border-gray-200 dark:border-gray-700 mt-8">
+          <Card className="bg-card shadow-sm border-2 border-border mt-8">
             <CardContent className="p-8">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center space-x-4">
-                  <div className="p-3 rounded-xl bg-gradient-to-r from-purple-500 to-pink-600">
+                  <div className="p-3 rounded-xl bg-[#244db5]">
                     <FaHistory className="text-white text-xl" />
                   </div>
                   <div>
-                    <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+                    <h2 className="text-2xl font-bold text-foreground">
                       Histórico de Enquetes
                     </h2>
-                    <p className="text-gray-600 dark:text-gray-300 text-lg">
+                    <p className="text-muted-foreground text-lg">
                       Suas enquetes criadas e resultados
                     </p>
                   </div>
@@ -554,24 +554,24 @@ export default function EnquetePage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {historicoEnquetes.map((enquete, index) => (
-                  <Card key={enquete.id} className="border-2 border-gray-200 dark:border-gray-600 hover:border-purple-300 dark:hover:border-purple-600 transition-colors">
+                  <Card key={enquete.id} className="border-2 border-border hover:border-purple-300 dark:hover:border-purple-600 transition-colors">
                     <CardContent className="p-6">
                       <div className="flex items-center justify-between mb-4">
-                        <h3 className="text-lg font-bold text-gray-900 dark:text-white">
+                        <h3 className="text-lg font-bold text-foreground">
                           Enquete #{index + 1}
                         </h3>
                         <span className={`px-3 py-1 rounded-full text-sm font-semibold ${
                           enquete.ativa 
                             ? 'bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400'
-                            : 'bg-gray-100 text-gray-800 dark:bg-gray-900/20 dark:text-gray-400'
+                            : 'bg-muted text-foreground dark:bg-gray-900/20 dark:text-gray-400'
                         }`}>
                           {enquete.ativa ? 'Ativa' : 'Encerrada'}
                         </span>
                       </div>
-                      <p className="text-gray-700 dark:text-gray-300 mb-4 line-clamp-2">
+                      <p className="text-muted-foreground mb-4 line-clamp-2">
                         {enquete.pergunta}
                       </p>
-                      <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
+                      <p className="text-sm text-muted-foreground mb-4">
                         Criada em: {new Date(enquete.criada_em).toLocaleDateString('pt-BR')}
                       </p>
                       
@@ -612,15 +612,15 @@ export default function EnquetePage() {
         <Dialog open={mostrarResultado} onOpenChange={setMostrarResultado}>
           <DialogContent className="max-w-2xl">
             <DialogHeader>
-              <DialogTitle className="text-2xl font-bold text-gray-900 dark:text-white flex items-center">
+              <DialogTitle className="text-2xl font-bold text-foreground flex items-center">
                 <FaChartBar className="mr-3 text-blue-500" />
                 Resultados da Enquete
               </DialogTitle>
             </DialogHeader>
             
             <div className="space-y-6">
-              <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 p-6 rounded-xl border-2 border-blue-200 dark:border-blue-700">
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+              <div className="bg-muted p-6 rounded-xl border-2 border-blue-200 dark:border-blue-700">
+                <h3 className="text-lg font-semibold text-foreground mb-4">
                   Pergunta: {perguntaAtual}
                 </h3>
                 <div className="space-y-4">
@@ -629,18 +629,18 @@ export default function EnquetePage() {
                     const percentual = totalVotos > 0 ? Math.round((opcao.votos / totalVotos) * 100) : 0;
                     
                     return (
-                      <div key={index} className="bg-white dark:bg-gray-800 p-4 rounded-lg border-2 border-gray-200 dark:border-gray-600">
+                      <div key={index} className="bg-card p-4 rounded-lg border-2 border-border">
                         <div className="flex justify-between items-center mb-2">
-                          <span className="font-semibold text-gray-900 dark:text-white">
+                          <span className="font-semibold text-foreground">
                             {opcao.texto}
                           </span>
                           <span className="text-lg font-bold text-blue-600 dark:text-blue-400">
                             {opcao.votos} votos ({percentual}%)
                           </span>
                         </div>
-                        <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
+                        <div className="w-full bg-muted rounded-full h-3">
                           <div 
-                            className="bg-gradient-to-r from-blue-500 to-purple-600 h-3 rounded-full transition-all duration-500"
+                            className="bg-[#244db5] h-3 rounded-full transition-all duration-500"
                             style={{ width: `${percentual}%` }}
                           ></div>
                         </div>
@@ -649,7 +649,7 @@ export default function EnquetePage() {
                   })}
                 </div>
                 <div className="mt-6 text-center">
-                  <p className="text-lg font-semibold text-gray-700 dark:text-gray-300">
+                  <p className="text-lg font-semibold text-muted-foreground">
                     Total de votos: {resultados.reduce((total, opcao) => total + opcao.votos, 0)}
                   </p>
                 </div>
@@ -660,7 +660,7 @@ export default function EnquetePage() {
 
               <Button
                 onClick={criarOutraEnquete}
-                className="bg-gradient-to-r from-blue-500 to-purple-600 text-white hover:from-blue-600 hover:to-purple-700"
+                className="bg-[#244db5] text-white hover:from-blue-600 hover:to-purple-700"
               >
                 <FaPlus className="mr-2" />
                 Criar Nova Enquete

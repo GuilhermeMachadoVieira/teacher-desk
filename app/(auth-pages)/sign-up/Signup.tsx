@@ -13,7 +13,7 @@ export default function Signup({ searchParams }: { searchParams: Message }) {
     <AccessFrame title="Criar conta" description="Cadastre-se para começar a organizar suas aulas.">
     <form className="space-y-5" action={signUpAction}>
       <div>
-        <Label htmlFor="name" className="text-sm text-gray-700">Nome completo</Label>
+        <Label htmlFor="name" className="text-sm text-muted-foreground">Nome completo</Label>
         <Input
           className=" bg-white"
           id="name"
@@ -24,7 +24,7 @@ export default function Signup({ searchParams }: { searchParams: Message }) {
       </div>
 
       <div>
-        <Label htmlFor="email" className="text-sm text-gray-700">E-mail</Label>
+        <Label htmlFor="email" className="text-sm text-muted-foreground">E-mail</Label>
         <Input
           className=" bg-white"
           id="email"
@@ -36,7 +36,7 @@ export default function Signup({ searchParams }: { searchParams: Message }) {
       </div>
 
       <div>
-        <Label htmlFor="password" className="text-sm text-gray-700">Senha</Label>
+        <Label htmlFor="password" className="text-sm text-muted-foreground">Senha</Label>
         <Input
           className=" bg-white"
           id="password"
@@ -52,7 +52,7 @@ export default function Signup({ searchParams }: { searchParams: Message }) {
         Registrar-se
       </SubmitButton>
 
-      <p className="text-center text-sm text-gray-600">
+      <p className="text-center text-sm text-muted-foreground">
         Já possui conta?{" "}
         <Link href="/sign-in" className="text-blue-600 hover:underline">
           Faça login

@@ -1,29 +1,23 @@
 "use client";
 
-import React from "react";
-import { XCircle } from "lucide-react";
+import { CircleAlert } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
-type ErrorScreenProps = {
-  title?: string;
-  message?: string;
-};
+type ErrorScreenProps = { title?: string; message?: string; onRetry?: () => void };
 
-export const ErrorScreen: React.FC<ErrorScreenProps> = ({ 
-  title = "Quiz não encontrado", 
-  message = "O questionário solicitado não foi encontrado." 
-}) => {
+export function ErrorScreen({
+  title = "Link do quiz incompleto",
+  message = "Abra o link completo ou leia novamente o QR Code enviado pelo professor.",
+  onRetry,
+}: ErrorScreenProps) {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-700">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700">
-          <div className="p-12 text-center">
-            <XCircle className="mx-auto text-6xl text-red-500 mb-4" />
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">{title}</h2>
-            <p className="text-lg text-gray-600 dark:text-gray-300">{message}</p>
-          </div>
-        </div>
+    <main className="td-activity-surface px-4 py-12">
+      <div className="td-panel mx-auto max-w-lg space-y-3 p-6">
+        <CircleAlert className="size-6 text-primary" aria-hidden />
+        <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
+        <p className="text-muted-foreground">{message}</p>
+        {onRetry && <Button onClick={onRetry} variant="outline">Tentar novamente</Button>}
       </div>
-    </div>
+    </main>
   );
-};
-
+}

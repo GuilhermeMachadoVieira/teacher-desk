@@ -7,17 +7,9 @@ import QRCode from "react-qr-code";
 import { Copy } from "lucide-react";
 import { createClient } from "@supabase/supabase-js";
 
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { criarSessaoQuiz, listarSessoesQuiz, obterLinkQuizSession, excluirSessaoQuiz } from "../action";
 
@@ -51,6 +43,8 @@ interface QuizListProps {
 }
 
 const QuizList: React.FC<QuizListProps> = ({ onCreateQuiz, onEditQuiz, onViewResults }) => {
+  const [listError, setListError] = useState(false);
+  const [listAttempt, setListAttempt] = useState(0);
   const [quizzes, setQuizzes] = useState<Quiz[]>([]);
   const [disciplinas, setDisciplinas] = useState<Disciplina[]>([]);
   const [selectedDisciplina, setSelectedDisciplina] = useState<string | null>(null);
@@ -88,6 +82,7 @@ const QuizList: React.FC<QuizListProps> = ({ onCreateQuiz, onEditQuiz, onViewRes
   useEffect(() => {
     const fetchQuizzes = async () => {
       setIsLoading(true);
+      setListError(false);
       try {
         const query = selectedDisciplina
           ? `/api/quizzes?disciplinaId=${selectedDisciplina}`
@@ -98,12 +93,13 @@ const QuizList: React.FC<QuizListProps> = ({ onCreateQuiz, onEditQuiz, onViewRes
         setQuizzes(data);
       } catch (error) {
         console.error("Erro ao buscar quizzes:", error);
+        setListError(true);
       } finally {
         setIsLoading(false);
       }
     };
     fetchQuizzes();
-  }, [selectedDisciplina]);
+  }, [selectedDisciplina, listAttempt]);
 
   const handleDelete = async (quizId: string) => {
     if (!confirm("Tem certeza que deseja excluir este quiz?")) return;
@@ -267,7 +263,7 @@ const QuizList: React.FC<QuizListProps> = ({ onCreateQuiz, onEditQuiz, onViewRes
     <div className="space-y-8">
 
       {/* Área de Filtros e Pesquisa */}
-      <div className="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-600 p-6 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-600">
+      <div className="bg-muted p-6 rounded-lg shadow-lg border border-border">
         <div className="flex flex-col lg:flex-row gap-4 items-center">
           <div className="flex items-center gap-3 flex-1">
             <div className="bg-blue-500 p-2 rounded-lg">
@@ -277,7 +273,7 @@ const QuizList: React.FC<QuizListProps> = ({ onCreateQuiz, onEditQuiz, onViewRes
               placeholder="Buscar quiz por título..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="flex-1 bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 rounded-xl shadow-sm"
+              className="min-w-0 flex-1 bg-card border-border rounded-xl shadow-sm"
             />
           </div>
 
@@ -289,7 +285,7 @@ const QuizList: React.FC<QuizListProps> = ({ onCreateQuiz, onEditQuiz, onViewRes
               onValueChange={(value) => setSelectedDisciplina(value === "all" ? null : value)}
               value={selectedDisciplina ?? "all"}
             >
-              <SelectTrigger className="w-[240px] bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 rounded-xl shadow-sm">
+              <SelectTrigger className="w-full sm:w-60 bg-card border-border rounded-xl shadow-sm">
                 <SelectValue placeholder="Filtrar por Disciplina" />
               </SelectTrigger>
               <SelectContent>
@@ -305,7 +301,7 @@ const QuizList: React.FC<QuizListProps> = ({ onCreateQuiz, onEditQuiz, onViewRes
 
           <Button
             onClick={onCreateQuiz}
-            className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-6 py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all duration-200 flex items-center gap-3"
+            className="bg-emerald-700 text-white px-6 py-3 rounded-xl font-semibold shadow-lg hover:shadow-md transition-all duration-200 flex items-center gap-3"
           >
             <FaPlus className="text-lg" />
             Novo quiz
@@ -314,225 +310,117 @@ const QuizList: React.FC<QuizListProps> = ({ onCreateQuiz, onEditQuiz, onViewRes
       </div>
 
       {/* Área de Conteúdo Principal */}
-      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+      <div className="bg-card rounded-lg shadow-sm border border-border overflow-hidden">
         {isLoading ? (
           <div className="text-center py-16">
             <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mb-4"></div>
-            <p className="text-xl text-gray-600 dark:text-gray-300">Carregando quizs...</p>
+            <p className="text-xl text-muted-foreground">Carregando quizzes…</p>
+          </div>
+        ) : listError ? (
+          <div className="space-y-3 p-5">
+            <p role="alert">Não foi possível carregar os quizzes.</p>
+            <Button variant="outline" onClick={() => setListAttempt(n => n + 1)}>Tentar novamente</Button>
           </div>
         ) : filteredQuizzes.length === 0 ? (
           <div className="text-center py-16">
-            <div className="bg-gray-100 dark:bg-gray-700 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-6">
+            <div className="bg-muted rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-6">
               <FaQuestionCircle className="text-4xl text-gray-400" />
             </div>
-            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+            <h3 className="text-2xl font-bold text-foreground mb-2">
               Nenhum quiz encontrado
             </h3>
-            <p className="text-gray-600 dark:text-gray-300 mb-6 text-lg">
+            <p className="text-muted-foreground mb-6 text-lg">
               {searchQuery || selectedDisciplina
                 ? "Tente ajustar os filtros de pesquisa"
                 : "Comece criando seu primeiro quiz"}
             </p>
             <Button
               onClick={onCreateQuiz}
-              className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-200 flex items-center gap-3"
+              className="bg-[#244db5] text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-lg hover:shadow-md transition-all duration-200 flex items-center gap-3"
             >
               <FaPlus className="text-xl" />
-              Criar Primeiro quiz
+              Criar primeiro quiz
             </Button>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <Table>
-              <TableHeader>
-                <TableRow className="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-600 border-b border-gray-200 dark:border-gray-600">
-                  <TableHead className="text-left py-4 px-6 font-bold text-gray-900 dark:text-white text-lg">
-                    Título do quiz
-                  </TableHead>
-                  <TableHead className="text-left py-4 px-6 font-bold text-gray-900 dark:text-white text-lg">
-                    Disciplina
-                  </TableHead>
-                  <TableHead className="text-center py-4 px-6 font-bold text-gray-900 dark:text-white text-lg">
-                    Ações
-                  </TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {filteredQuizzes.map((quiz, index) => (
-                  <TableRow
-                    key={quiz.id}
-                    className={`border-b border-gray-100 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors duration-150 ${index % 2 === 0 ? 'bg-white dark:bg-gray-800' : 'bg-gray-50 dark:bg-gray-900'}
-                      }`}
-                  >
-                    <TableCell className="py-4 px-6">
-                      <div className="flex items-center gap-3">
-                        <div className="bg-blue-100 dark:bg-blue-900 p-2 rounded-lg">
-                          <FaQuestionCircle className="text-blue-600 dark:text-blue-400" />
-                        </div>
-                        <div>
-                          <p className="font-semibold text-gray-900 dark:text-white text-lg">
-                            {quiz.titulo}
-                          </p>
-                        </div>
-                      </div>
-                    </TableCell>
-                    <TableCell className="py-4 px-6">
-                      <span className="bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 px-3 py-1 rounded-lg font-medium">
-                        {disciplinas.find((d) => d.id === quiz.disciplina_id)?.nome ?? "N/A"}
-                      </span>
-                    </TableCell>
-
-                    <TableCell className="py-4 px-6">
-                      <div className="flex justify-center gap-2">
-                        <Button
-                          size="icon"
-                          variant="outline"
-                          onClick={() => onEditQuiz(quiz.id)}
-                          title="Editar quiz"
-                          className="h-10 w-10 rounded-xl border-2 border-blue-200 hover:border-blue-300 hover:bg-blue-50 dark:border-blue-700 dark:hover:border-blue-600 dark:hover:bg-blue-900 transition-all duration-200"
-                        >
-                          <FaEdit className="text-blue-600 dark:text-blue-400" />
-                        </Button>
-
-                        {onViewResults && (
-                          <Button
-                            size="icon"
-                            variant="outline"
-                            onClick={() => onViewResults(quiz.id)}
-                            title="Ver Resultados"
-                            className="h-10 w-10 rounded-xl border-2 border-green-200 hover:border-green-300 hover:bg-green-50 dark:border-green-700 dark:hover:border-green-600 dark:hover:bg-green-900 transition-all duration-200"
-                          >
-                            <FaChartBar className="text-green-600 dark:text-green-400" />
-                          </Button>
-                        )}
-
-                        <Button
-                          size="icon"
-                          variant="outline"
-                          onClick={() => handleOpenSessionDialog(quiz)} // Alterado para abrir o modal de gerenciamento
-                          title="Gerenciar Turma / Gerar QR Code"
-                          className="h-10 w-10 rounded-xl border-2 border-orange-200 hover:border-orange-300 hover:bg-orange-50 dark:border-orange-700 dark:hover:border-orange-600 dark:hover:bg-orange-900 transition-all duration-200"
-                        >
-                          <FaQrcode className="text-orange-600 dark:text-orange-400" />
-                        </Button>
-
-                        <Button
-                          size="icon"
-                          variant="outline"
-                          onClick={() => handleDelete(quiz.id)}
-                          title="Excluir quiz"
-                          className="h-10 w-10 rounded-xl border-2 border-red-200 hover:border-red-300 hover:bg-red-50 dark:border-red-700 dark:hover:border-red-600 dark:hover:bg-red-900 transition-all duration-200"
-                        >
-                          <FaTrash className="text-red-600 dark:text-red-400" />
-                        </Button>
-                      </div>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
+          <ul className="divide-y" aria-label="Quizzes cadastrados">
+            {filteredQuizzes.map((quiz) => (
+              <li key={quiz.id} className="grid min-w-0 gap-3 px-4 py-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+                <div className="min-w-0">
+                  <p className="break-words text-lg font-semibold">{quiz.titulo}</p>
+                  <p className="break-words text-sm text-muted-foreground">{disciplinas.find((d) => d.id === quiz.disciplina_id)?.nome ?? "Sem disciplina"}</p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button onClick={() => handleOpenSessionDialog(quiz)}><FaQrcode aria-hidden /> Aplicar em aula</Button>
+                  <Button variant="outline" onClick={() => onEditQuiz(quiz.id)}><FaEdit aria-hidden /> Editar</Button>
+                  {onViewResults && <Button variant="ghost" onClick={() => onViewResults(quiz.id)}><FaChartBar aria-hidden /> Resultados</Button>}
+                  <Button variant="ghost" size="icon" onClick={() => handleDelete(quiz.id)} aria-label={`Excluir quiz ${quiz.titulo}`} className="text-destructive"><FaTrash aria-hidden /></Button>
+                </div>
+              </li>
+            ))}
+          </ul>
         )}
       </div>
 
       {/* Diálogo de Gerenciamento de Sessões (reintroduzido e adaptado) */}
       <Dialog open={isSessionDialogOpen} onOpenChange={handleSessionDialogChange}>
-        <DialogContent className="sm:max-w-[600px] p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-xl">
+        <DialogContent className="sm:max-w-[600px] p-6 bg-card rounded-lg shadow-sm">
           <DialogHeader>
-            <DialogTitle className="text-2xl font-bold text-gray-900 dark:text-white text-center mb-4">
-              Gerenciar Turma do Quiz: {selectedQuiz?.titulo}
+            <DialogTitle className="text-2xl font-bold text-foreground text-center mb-4">
+              Aplicar {selectedQuiz?.titulo} em aula
             </DialogTitle>
+            <DialogDescription>Crie ou escolha a turma. Use o QR Code para iniciar a atividade e o diagnóstico para acompanhar a participação.</DialogDescription>
           </DialogHeader>
-          <div className="grid gap-4 py-4">
+          <div className="grid gap-4 py-2">
             <div className="flex flex-col sm:flex-row items-center gap-2 mb-4">
               <Input
-                placeholder="Nome da nova turma (opcional)"
+                aria-label="Nome da nova turma"
+                placeholder="Nome da turma (opcional)"
                 value={newSessionName}
                 onChange={(e) => setNewSessionName(e.target.value)}
-                className="flex-1 bg-gray-50 dark:bg-gray-700 border-gray-300 dark:border-gray-600 rounded-xl shadow-sm"
+                className="flex-1 bg-muted border-border rounded-xl shadow-sm"
               />
               <Button
                 onClick={handleCreateSession}
                 disabled={isCreatingSession}
-                className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white px-6 py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
+                className="bg-[#244db5] text-white px-6 py-3 rounded-xl font-semibold shadow-lg hover:shadow-md transition-all duration-200"
               >
-                {isCreatingSession ? "Criando..." : "Criar Nova Turma"}
+                {isCreatingSession ? "Criando..." : "Criar turma"}
               </Button>
             </div>
-            <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2">Turmas Existentes:</h3>
+            <h3 className="text-lg font-semibold text-foreground mb-2">Turmas deste quiz</h3>
             {isLoadingSessions ? (
               <div className="text-center py-4">
                 <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mb-2"></div>
-                <p className="text-gray-600 dark:text-gray-300">Carregando turmas...</p>
+                <p className="text-muted-foreground">Carregando turmas...</p>
               </div>
             ) : sessoes.length === 0 ? (
-              <div className="text-center py-4 text-gray-600 dark:text-gray-300">
+              <div className="text-center py-4 text-muted-foreground">
                 Nenhuma Turma criada para este quiz ainda.
               </div>
             ) : (
-              <div className="overflow-x-auto">
-                <Table>
-                  <TableHeader>
-                    <TableRow className="bg-gray-50 dark:bg-gray-700">
-                      <TableHead className="text-gray-700 dark:text-gray-200">Nome da Turma</TableHead>
-                      <TableHead className="text-gray-700 dark:text-gray-200">Data de Criação</TableHead>
-                      <TableHead className="text-gray-700 dark:text-gray-200">Participantes</TableHead>
-                      <TableHead className="text-right text-gray-700 dark:text-gray-200">Ações</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {sessoes.map((sessao) => (
-                      <TableRow key={sessao.id} className="border-b border-gray-100 dark:border-gray-700">
-                        <TableCell className="font-medium text-gray-900 dark:text-white">{sessao.nome}</TableCell>
-                        <TableCell className="text-gray-700 dark:text-gray-300">{sessao.data}</TableCell>
-                        <TableCell className="text-gray-700 dark:text-gray-300">{sessao.participantes}</TableCell>
-                        <TableCell className="text-right">
-                          <div className="flex justify-end gap-2">
-                            <Button asChild variant="outline" size="sm">
-                              <Link href={`/home/quizzes/diagnostico/${sessao.id}`}>Diagnóstico</Link>
-                            </Button>
-                            <Button
-                              size="icon"
-                              variant="outline"
-                              onClick={() => handleGenerateSessionQRCode(sessao)}
-                              title="Gerar QR Code"
-                              className="h-9 w-9 rounded-xl border-2 border-orange-200 hover:border-orange-300 hover:bg-orange-50 dark:border-orange-700 dark:hover:border-orange-600 dark:hover:bg-orange-900 transition-all duration-200"
-                            >
-                              <FaQrcode className="text-orange-600 dark:text-orange-400" />
-                            </Button>
-                            {onViewResults && (
-                              <Button
-                                size="icon"
-                                variant="outline"
-                                onClick={() => onViewResults(selectedQuiz!.id, sessao.id)}
-                                title="Ver Resultados da Turma"
-                                className="h-9 w-9 rounded-xl border-2 border-green-200 hover:border-green-300 hover:bg-green-50 dark:border-green-700 dark:hover:border-green-600 dark:hover:bg-green-900 transition-all duration-200"
-                              >
-                                <FaChartBar className="text-green-600 dark:text-green-400" />
-                              </Button>
-                            )}
-                            <Button
-                              size="icon"
-                              variant="outline"
-                              onClick={() => handleDeleteSession(sessao.id, sessao.nome)}
-                              title="Excluir Turma"
-                              className="h-9 w-9 rounded-xl border-2 border-red-200 hover:border-red-300 hover:bg-red-50 dark:border-red-700 dark:hover:border-red-600 dark:hover:bg-red-900 transition-all duration-200"
-                            >
-                              <FaTrash className="text-red-600 dark:text-red-400" />
-                            </Button>
-                          </div>
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
+              <ul className="divide-y rounded-lg border">
+                {sessoes.map((sessao) => (
+                  <li key={sessao.id} className="space-y-2 p-3">
+                    <div>
+                      <p className="break-words font-semibold">{sessao.nome}</p>
+                      <p className="text-sm text-muted-foreground">{sessao.data} · {sessao.participantes} {sessao.participantes === 1 ? "participante" : "participantes"}</p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Button size="sm" onClick={() => handleGenerateSessionQRCode(sessao)}><FaQrcode aria-hidden /> QR Code e link</Button>
+                      <Button asChild size="sm" variant="outline"><Link href={`/home/quizzes/diagnostico/${sessao.id}`}>Diagnóstico</Link></Button>
+                      {onViewResults && <Button size="sm" variant="ghost" onClick={() => onViewResults(selectedQuiz!.id, sessao.id)}>Resultados</Button>}
+                      <Button size="icon" variant="ghost" aria-label={`Excluir turma ${sessao.nome}`} className="text-destructive" onClick={() => handleDeleteSession(sessao.id, sessao.nome)}><FaTrash aria-hidden /></Button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
             )}
           </div>
           <DialogFooter className="mt-4">
             <Button
               onClick={() => handleSessionDialogChange(false)}
-              className="bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold py-2 px-4 rounded-xl shadow-sm"
+              className="bg-gray-300 hover:bg-gray-400 text-foreground font-semibold py-2 px-4 rounded-xl shadow-sm"
             >
               Fechar
             </Button>
@@ -542,20 +430,20 @@ const QuizList: React.FC<QuizListProps> = ({ onCreateQuiz, onEditQuiz, onViewRes
 
       {/* Diálogo de QR Code da Sessão (simplificado) */}
       <Dialog open={isSessionQRCodeOpen} onOpenChange={handleSessionQRCodeDialogChange}>
-        <DialogContent className="sm:max-w-[425px] p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-xl">
+        <DialogContent className="sm:max-w-[425px] p-6 bg-card rounded-lg shadow-sm">
           <DialogHeader>
-            <DialogTitle className="text-2xl font-bold text-gray-900 dark:text-white text-center mb-2">
+            <DialogTitle className="text-2xl font-bold text-foreground text-center mb-2">
               QR Code da Turma
             </DialogTitle>
-            <p className="text-center text-gray-600 dark:text-gray-400 mb-4">
+            <p className="text-center text-muted-foreground mb-4">
               Compartilhe este QR Code ou link para os participantes acessarem o quiz.
             </p>
           </DialogHeader>
-          <div className="flex flex-col items-center justify-center p-4 bg-gray-50 dark:bg-gray-700 rounded-xl mb-4">
+          <div className="flex flex-col items-center justify-center p-4 bg-muted rounded-xl mb-4">
             {sessionQRCodeUrl ? (
-              <QRCode value={sessionQRCodeUrl} size={200} level="H" />
+              <div className="max-w-full bg-white p-3"><QRCode value={sessionQRCodeUrl} size={176} level="H" className="h-auto max-w-full" /></div>
             ) : (
-              <p className="text-gray-500 dark:text-gray-400">Gerando QR Code...</p>
+              <p className="text-muted-foreground">Gerando QR Code...</p>
             )}
           </div>
           {sessionQRCodeUrl && (
@@ -565,7 +453,7 @@ const QuizList: React.FC<QuizListProps> = ({ onCreateQuiz, onEditQuiz, onViewRes
                   type="text"
                   value={sessionQRCodeUrl}
                   readOnly
-                  className="w-full pr-10 bg-gray-100 dark:bg-gray-700 border-gray-300 dark:border-gray-600 rounded-xl"
+                  className="w-full pr-10 bg-muted border-border rounded-xl"
                 />
                 <Button
                   size="icon"
@@ -589,12 +477,12 @@ const QuizList: React.FC<QuizListProps> = ({ onCreateQuiz, onEditQuiz, onViewRes
           </DialogFooter>
         </DialogContent>
       </Dialog>
-      <div className="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-600 p-6 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-600">
+      <div className="bg-muted p-6 rounded-lg shadow-lg border border-border">
         <p className="text-2xl font-bold mt-2 mb-4 align-middle">Instruções</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
           {/* Editar */}
-          <div className="bg-gradient-to-br from-blue-500/80 to-blue-600/80 backdrop-blur-sm p-4 rounded-xl shadow-md text-white">
+          <div className="bg-[#244db5] backdrop-blur-sm p-4 rounded-xl shadow-md text-white">
             <div className="flex items-center gap-3">
               <div className="flex-shrink-0">
                 <div className="h-10 w-10 rounded-lg border-2 border-white/30 bg-white/20 flex items-center justify-center">
@@ -611,7 +499,7 @@ const QuizList: React.FC<QuizListProps> = ({ onCreateQuiz, onEditQuiz, onViewRes
           </div>
 
           {/* Estatísticas */}
-          <div className="bg-gradient-to-br from-green-500/80 to-green-600/80 backdrop-blur-sm p-4 rounded-xl shadow-md text-white">
+          <div className="bg-emerald-700 backdrop-blur-sm p-4 rounded-xl shadow-md text-white">
             <div className="flex items-center gap-3">
               <div className="flex-shrink-0">
                 <div className="h-10 w-10 rounded-lg border-2 border-white/30 bg-white/20 flex items-center justify-center">
@@ -628,7 +516,7 @@ const QuizList: React.FC<QuizListProps> = ({ onCreateQuiz, onEditQuiz, onViewRes
           </div>
 
           {/* QR Code */}
-          <div className="bg-gradient-to-br from-purple-500/80 to-purple-600/80 backdrop-blur-sm p-4 rounded-xl shadow-md text-white">
+          <div className="bg-[#244db5] backdrop-blur-sm p-4 rounded-xl shadow-md text-white">
             <div className="flex items-center gap-3">
               <div className="flex-shrink-0">
                 <div className="h-10 w-10 rounded-lg border-2 border-white/30 bg-white/20 flex items-center justify-center">
@@ -645,7 +533,7 @@ const QuizList: React.FC<QuizListProps> = ({ onCreateQuiz, onEditQuiz, onViewRes
           </div>
 
           {/* Excluir */}
-          <div className="bg-gradient-to-br from-red-500/80 to-red-600/80 backdrop-blur-sm p-4 rounded-xl shadow-md text-white">
+          <div className="bg-red-700 backdrop-blur-sm p-4 rounded-xl shadow-md text-white">
             <div className="flex items-center gap-3">
               <div className="flex-shrink-0">
                 <div className="h-10 w-10 rounded-lg border-2 border-white/30 bg-white/20 flex items-center justify-center">
