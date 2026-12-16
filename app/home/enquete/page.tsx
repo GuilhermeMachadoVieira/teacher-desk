@@ -321,14 +321,15 @@ export default function EnquetePage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-700">
+    <div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <header className="td-module-heading mb-6"><h1 className="td-module-title">Enquetes</h1></header>
+        <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
           
           {/* Área de Criação/Gestão da Enquete */}
-          <div className="lg:col-span-2">
+          <div className="xl:col-span-2">
             <Card className="bg-white dark:bg-gray-800 shadow-xl border-2 border-gray-200 dark:border-gray-700">
-              <CardContent className="p-8">
+              <CardContent className="td-module-body">
                 <div className="flex items-center space-x-4 mb-6">
                   <div className="p-3 rounded-xl bg-gradient-to-r from-blue-500 to-purple-600">
                     <FaPoll className="text-white text-xl" />

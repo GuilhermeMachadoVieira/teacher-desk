@@ -77,7 +77,7 @@ export default function MeuPerfil() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-700 flex items-center justify-center">
+      <div className="min-h-[55vh] flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto mb-4"></div>
           <p className="text-lg text-gray-600 dark:text-gray-300">Carregando perfil...</p>
@@ -90,17 +90,17 @@ export default function MeuPerfil() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
 
       {/* Card de Perfil */}
-      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
-        <div className="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-600 px-8 py-6 border-b border-gray-200 dark:border-gray-600">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4">
+      <div className="td-module">
+        <div className="td-module-header">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="td-module-heading flex items-center gap-3">
               <div className="p-3 rounded-xl bg-gradient-to-r from-purple-500 to-pink-600">
                 <FaUser className="text-white text-xl" />
               </div>
               <div>
-                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+                <h1 className="td-module-title">
                   Informações Pessoais
-                </h2>
+                </h1>
                 <p className="text-gray-600 dark:text-gray-300 text-lg mt-1">
                   Seus dados e configurações de conta
                 </p>
@@ -108,7 +108,7 @@ export default function MeuPerfil() {
             </div>
           </div>
 
-          <div className="p-8">
+          <div className="td-module-body">
             <Card className="border-2 border-gray-200 dark:border-gray-600 bg-gradient-to-r from-white to-gray-50 dark:from-gray-800 dark:to-gray-700 shadow-lg">
               <CardContent className="p-8">
                 <div className="flex flex-col lg:flex-row items-center gap-8">

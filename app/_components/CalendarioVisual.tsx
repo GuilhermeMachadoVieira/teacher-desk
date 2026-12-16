@@ -148,15 +148,15 @@ const Calendar = () => {
   });
 
   return (
-    <div className="bg-white dark:bg-gray-800 shadow-lg border-b border-gray-200 dark:border-gray-700">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div className="td-module">
+      <div className="td-module-header">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-4">
+          <div className="td-module-heading flex items-center gap-3">
             <div className="bg-gradient-to-r from-blue-500 to-purple-600 p-3 rounded-xl shadow-lg">
               <FaCalendarAlt className="text-white text-2xl" />
             </div>
             <div>
-              <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+              <h1 className="td-module-title">
                 Calendário de Eventos
               </h1>
               <p className="text-lg text-gray-600 dark:text-gray-300 mt-1">

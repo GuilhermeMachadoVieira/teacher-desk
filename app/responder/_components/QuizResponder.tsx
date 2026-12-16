@@ -278,7 +278,7 @@ export default function QuizResponder() {
   // Exibir tela de contagem regressiva
   if (showCountdown) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 px-4">
+      <div className="td-activity-surface flex flex-col items-center justify-center px-4">
         <div className="text-center">
           <h2 className="text-xl sm:text-2xl font-bold text-gray-700 mb-4">Prepare-se!</h2>
           <div className="text-6xl sm:text-8xl font-bold text-blue-600 mb-8 animate-pulse">
@@ -293,7 +293,7 @@ export default function QuizResponder() {
   // Exibir formulário de informações do participante
   if (etapa === "info") {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4 sm:p-6">
+      <div className="td-activity-surface p-4 sm:p-6">
         <div className="max-w-2xl mx-auto">
           {quiz && (
             <>
@@ -327,13 +327,13 @@ export default function QuizResponder() {
 
   // Exibir quiz em andamento
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+    <div className="td-activity-surface">
       {/* Header compacto no mobile durante o quiz */}
       <div className="md:hidden bg-white shadow-sm border-b border-gray-200 sticky top-0 z-10">
         <div className="px-4 py-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="bg-gradient-to-r from-blue-500 to-purple-600 p-1.5 rounded-lg">
+              <div className="bg-[#244db5] p-1.5 rounded-lg">
                 <div className="w-4 h-4 text-white flex items-center justify-center text-xs font-bold">
                   {quiz?.titulo.charAt(0).toUpperCase()}
                 </div>

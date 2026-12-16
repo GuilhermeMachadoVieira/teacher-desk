@@ -108,11 +108,11 @@ const PainelQuizzes = () => {
   return (
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+        <div className="td-module">
           {/* Cabeçalho do Conteúdo */}
-          <div className="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-600 px-8 py-6 border-b border-gray-200 dark:border-gray-600">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-4">
+          <div className="td-module-header">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="td-module-heading flex items-center gap-3">
                 <div className={`p-3 rounded-xl ${
                   activeView === "list" ? "bg-blue-500" :
                   activeView === "create" ? "bg-green-500" :
@@ -124,9 +124,9 @@ const PainelQuizzes = () => {
                   {activeView === "results" && <FaChartBar className="text-white text-xl" />}
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+                  <h1 className="td-module-title">
                     {getPageTitle()}
-                  </h2>
+                  </h1>
                   <p className="text-gray-600 dark:text-gray-300 text-lg mt-1">
                     {getPageDescription()}
                   </p>
@@ -136,7 +136,7 @@ const PainelQuizzes = () => {
           </div>
 
           {/* Área Principal do Conteúdo */}
-          <div className="p-8">
+          <div className="td-module-body">
             {renderMainContent()}
           </div>
         </div>

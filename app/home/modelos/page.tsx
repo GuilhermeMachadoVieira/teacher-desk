@@ -235,17 +235,17 @@ export default function Modelos() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
-        <div className="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-600 px-8 py-6 border-b border-gray-200 dark:border-gray-600">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4">
+      <div className="td-module">
+        <div className="td-module-header">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="td-module-heading flex items-center gap-3">
               <div className="p-3 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600">
                 <FaDownload className="text-white text-xl" />
               </div>
               <div>
-                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+                <h1 className="td-module-title">
                   Biblioteca de Modelos
-                </h2>
+                </h1>
                 <p className="text-gray-600 dark:text-gray-300 text-lg mt-1">
                   Escolha e baixe os modelos disponíveis
                 </p>
@@ -254,7 +254,7 @@ export default function Modelos() {
 
             <Dialog open={open} onOpenChange={setOpen}>
               <DialogTrigger asChild>
-                <Button className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 flex items-center gap-2 text-lg font-semibold">
+                <Button className="bg-[#244db5] hover:bg-[#193986] text-white px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 flex items-center gap-2 text-lg font-semibold">
                   <FaPlus />
                   Novo Modelo
                 </Button>
@@ -323,7 +323,7 @@ export default function Modelos() {
                   <Button
                     onClick={handleUpload}
                     disabled={uploading || !nome || !file}
-                    className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white rounded-lg shadow-md hover:shadow-lg transition-all duration-200 flex items-center gap-2"
+                    className="bg-[#244db5] hover:bg-[#193986] text-white rounded-lg shadow-md hover:shadow-lg transition-all duration-200 flex items-center gap-2"
                   >
                     {uploading ? (
                       <>
@@ -374,7 +374,7 @@ export default function Modelos() {
           </div>
         </div>
 
-        <div className="p-8">
+        <div className="td-module-body">
           {loading ? (
             <div className="text-center py-16">
               <div className="animate-spin rounded-full h-12 w-12 border-4 border-blue-500 border-t-transparent mx-auto mb-4"></div>

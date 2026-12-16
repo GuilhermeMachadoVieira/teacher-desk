@@ -81,3 +81,30 @@
 .input-rounded-bottom {
   border-radius: 0 0 0.375rem 0.375rem;
 }
+
+/* Common visual language for the existing TeacherDesk modules. */
+.td-module {
+  background: var(--sheet, #fffdf7);
+  border: 1px solid var(--line, #cfcfc5);
+  border-radius: .65rem;
+}
+.td-module-header {
+  border-bottom: 1px solid var(--line, #cfcfc5);
+  padding: clamp(1rem, 2.8vw, 1.8rem);
+  background: var(--sheet, #fffdf7);
+}
+.td-module-heading {
+  border-inline-start: 3px solid var(--blue, #244db5);
+  padding-inline-start: .875rem;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.td-module-title {
+  color: var(--ink, #202a30);
+  font-size: clamp(1.8rem, 3vw, 2.35rem);
+  line-height: 1.12;
+  letter-spacing: -.034em;
+  font-weight: 680;
+}
+.td-module-body { padding: clamp(.85rem, 2.7vw, 2rem); }
+.td-activity-surface { min-height: 100svh; background: #f7f5ef; color: #202a30; }

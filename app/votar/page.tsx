@@ -103,7 +103,7 @@ export default function VotarPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-700 flex items-center justify-center">
+      <div className="td-activity-surface flex items-center justify-center">
         <Card className="w-full max-w-md mx-4">
           <CardContent className="p-8 text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto mb-4"></div>
@@ -116,7 +116,7 @@ export default function VotarPage() {
 
   if (erro) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-700 flex items-center justify-center">
+      <div className="td-activity-surface flex items-center justify-center">
         <Card className="w-full max-w-md mx-4">
           <CardContent className="p-8 text-center">
             <div className="p-4 rounded-full bg-red-100 dark:bg-red-900/20 w-16 h-16 mx-auto mb-4 flex items-center justify-center">
@@ -135,7 +135,7 @@ export default function VotarPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-700">
+    <div className="td-activity-surface">
       <div className="max-w-2xl mx-auto px-4 py-8">
         <Card className="bg-white dark:bg-gray-800 shadow-xl border-2 border-gray-200 dark:border-gray-700">
           <CardContent className="p-8">
@@ -191,7 +191,7 @@ export default function VotarPage() {
                 <Button
                   onClick={handleVotar}
                   disabled={!opcaoSelecionada || loadingVoto}
-                  className="w-full py-4 text-lg font-semibold bg-gradient-to-r from-blue-500 to-purple-600 text-white hover:from-blue-600 hover:to-purple-700 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full py-4 text-lg font-semibold bg-[#244db5] text-white hover:bg-[#193986] shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {loadingVoto ? "Registrando voto..." : "Confirmar Voto"}
                 </Button>

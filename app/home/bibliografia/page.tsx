@@ -238,7 +238,7 @@ const Bibliografia: React.FC = () => {
   if (carregando && bibliografia.length === 0) {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+        <div className="td-module">
           <div className="p-8 text-center">
             <p className="text-xl text-gray-500 dark:text-gray-400">Carregando...</p>
           </div>
@@ -251,16 +251,16 @@ const Bibliografia: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
         {/* Cabeçalho do Conteúdo */}
-        <div className="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-600 px-8 py-6 border-b border-gray-200 dark:border-gray-600">
+        <div className="td-module-header">
           <div className="flex items-center justify-between flex-wrap gap-4">
-            <div className="flex items-center space-x-4">
+            <div className="td-module-heading flex items-center gap-3">
               <div className="p-3 rounded-xl bg-gradient-to-r from-blue-500 to-purple-600">
                 <FaSearch className="text-white text-xl" />
               </div>
               <div>
-                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+                <h1 className="td-module-title">
                   Bibliografias
-                </h2>
+                </h1>
                 <p className="text-gray-600 dark:text-gray-300 text-lg mt-1">
                   Adicione links de bibliografias e conteúdos para suas disciplinas
                 </p>
@@ -270,7 +270,7 @@ const Bibliografia: React.FC = () => {
             <Button
               onClick={abrirModalNovo}
               disabled={carregando}
-              className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 flex items-center space-x-2 disabled:opacity-50"
+              className="bg-[#244db5] hover:bg-[#193986] text-white px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 flex items-center space-x-2 disabled:opacity-50"
             >
               <FaPlus className="text-lg" />
               <span className="font-semibold">Adicionar Livro</span>
