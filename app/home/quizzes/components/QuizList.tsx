@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import { FaEdit, FaTrash, FaQrcode, FaChartBar, FaSearch, FaFilter, FaPlus, FaUsers, FaQuestionCircle, FaHistory } from "react-icons/fa";
 import QRCode from "react-qr-code";
@@ -487,6 +488,9 @@ const QuizList: React.FC<QuizListProps> = ({ onCreateQuiz, onEditQuiz, onViewRes
                         <TableCell className="text-gray-700 dark:text-gray-300">{sessao.participantes}</TableCell>
                         <TableCell className="text-right">
                           <div className="flex justify-end gap-2">
+                            <Button asChild variant="outline" size="sm">
+                              <Link href={`/home/quizzes/diagnostico/${sessao.id}`}>Diagnóstico</Link>
+                            </Button>
                             <Button
                               size="icon"
                               variant="outline"
