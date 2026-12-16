@@ -28,6 +28,7 @@ export default async function DiagnosticoPage({ params }: { params: Promise<{ se
     {diagnostico ? <>
       <h2 className="text-2xl font-semibold">{diagnostico.titulo}</h2>
       <p>{diagnostico.sessao || "Sessão sem nome"}</p>
+      <Link className="mt-3 inline-flex min-h-11 items-center rounded-md bg-[#244db5] px-4 font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" href={`/apresentar/${sessao}`} target="_blank" rel="noopener noreferrer">Abrir telão (nova aba)</Link>
       <div className={styles.sections}>
         <section><h2>Participantes ({diagnostico.pessoas.length})</h2>
           {!diagnostico.pessoas.length && <p className="py-3">Nenhuma entrada registrada nesta sessão.</p>}
