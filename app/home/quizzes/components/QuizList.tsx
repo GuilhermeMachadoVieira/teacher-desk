@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { FaEdit, FaTrash, FaQrcode, FaChartBar, FaSearch, FaFilter, FaPlus, FaUsers, FaQuestionCircle, FaHistory } from "react-icons/fa";
 import QRCode from "react-qr-code";
 import { Copy } from "lucide-react";
@@ -63,7 +63,14 @@ const QuizList: React.FC<QuizListProps> = ({ onCreateQuiz, onEditQuiz, onViewRes
   const [isSessionQRCodeOpen, setIsSessionQRCodeOpen] = useState(false);
   const [selectedSession, setSelectedSession] = useState<QuizSession | null>(null);
   const [sessionQRCodeUrl, setSessionQRCodeUrl] = useState("");
-  const [sessionCopied, setSessionCopied] = useState(false);
+  const [sessionCopyState, setSessionCopyState] = useState<"idle" | "pending" | "copied" | "manual">("idle");
+  const [sessionMessage, setSessionMessage] = useState("");
+  const [openingQR, setOpeningQR] = useState(false);
+  const turmaTrigger = useRef<HTMLElement | null>(null);
+  const qrTrigger = useRef<HTMLElement | null>(null);
+  const turmaInput = useRef<HTMLInputElement>(null);
+  const linkInput = useRef<HTMLInputElement>(null);
+  const qrAttempt = useRef(0);
 
   useEffect(() => {
     const fetchDisciplinas = async () => {
@@ -137,7 +144,9 @@ const QuizList: React.FC<QuizListProps> = ({ onCreateQuiz, onEditQuiz, onViewRes
   };
 
   // Reintroduzindo e adaptando handleOpenSessionDialog
-  const handleOpenSessionDialog = async (quiz: Quiz) => {
+  const handleOpenSessionDialog = async (quiz: Quiz, trigger?: HTMLElement) => {
+    if (trigger) turmaTrigger.current = trigger;
+    setSessionMessage("");
     setSelectedQuiz(quiz);
     setIsSessionDialogOpen(true);
     setIsLoadingSessions(true);
@@ -146,7 +155,7 @@ const QuizList: React.FC<QuizListProps> = ({ onCreateQuiz, onEditQuiz, onViewRes
       setSessoes(sessoes);
     } catch (error) {
       console.error("Erro ao listar sessões:", error);
-      alert("Erro ao carregar sessões do quiz");
+      setSessionMessage("Não foi possível carregar as turmas.");
     } finally {
       setIsLoadingSessions(false);
     }
@@ -156,6 +165,8 @@ const QuizList: React.FC<QuizListProps> = ({ onCreateQuiz, onEditQuiz, onViewRes
   const handleSessionDialogChange = (open: boolean) => {
     setIsSessionDialogOpen(open);
     if (!open) {
+      qrAttempt.current += 1;
+      setOpeningQR(false);
       setSelectedQuiz(null);
       setSessoes([]);
       setNewSessionName("");
@@ -167,6 +178,7 @@ const QuizList: React.FC<QuizListProps> = ({ onCreateQuiz, onEditQuiz, onViewRes
     if (!selectedQuiz) return;
 
     setIsCreatingSession(true);
+    setSessionMessage("");
     try {
       const sessaoNome = newSessionName.trim() || `Turma ${new Date().toLocaleDateString()} - ${new Date().toLocaleTimeString()}`;
       const novaSessao = await criarSessaoQuiz(selectedQuiz.id, sessaoNome);
@@ -186,7 +198,7 @@ const QuizList: React.FC<QuizListProps> = ({ onCreateQuiz, onEditQuiz, onViewRes
 
     } catch (error) {
       console.error("Erro ao criar turma:", error);
-      alert("Erro ao criar nova turma de quiz");
+      setSessionMessage("Não foi possível confirmar a criação da turma. Confira a lista antes de tentar novamente.");
     } finally {
       setIsCreatingSession(false);
     }
@@ -227,26 +239,39 @@ const QuizList: React.FC<QuizListProps> = ({ onCreateQuiz, onEditQuiz, onViewRes
   };
 
   // Nova função para gerar QR Code da sessão
-  const handleGenerateSessionQRCode = async (session: QuizSession) => {
+  const handleGenerateSessionQRCode = async (session: QuizSession, trigger?: HTMLElement) => {
+    const attempt = ++qrAttempt.current;
+    qrTrigger.current = trigger ?? null;
+    setSessionCopyState("idle");
+    setSessionMessage("");
+    setOpeningQR(true);
     try {
       const linkInfo = await obterLinkQuizSession(session.id);
       const fullUrl = `${typeof window !== "undefined" ? window.location.origin : ""}${linkInfo.link}`;
 
+      if (attempt !== qrAttempt.current) return;
       setSelectedSession(session);
       setSessionQRCodeUrl(fullUrl);
       setIsSessionQRCodeOpen(true);
     } catch (error) {
       console.error("Erro ao gerar QR Code da Turma:", error);
-      alert("Erro ao gerar QR Code da Turma");
+      if (attempt === qrAttempt.current) setSessionMessage("Não foi possível abrir o link da turma. Tente novamente.");
+    } finally {
+      if (attempt === qrAttempt.current) setOpeningQR(false);
     }
   };
 
-  // Função para copiar link da sessão (QR Code)
-  const handleCopySessionLink = () => {
-    if (!sessionQRCodeUrl) return;
-    navigator.clipboard.writeText(sessionQRCodeUrl);
-    setSessionCopied(true);
-    setTimeout(() => setSessionCopied(false), 2000);
+  const handleCopySessionLink = async () => {
+    if (!sessionQRCodeUrl || sessionCopyState === "pending") return;
+    setSessionCopyState("pending");
+    try {
+      await navigator.clipboard.writeText(sessionQRCodeUrl);
+      setSessionCopyState("copied");
+    } catch {
+      linkInput.current?.focus();
+      linkInput.current?.select();
+      setSessionCopyState("manual");
+    }
   };
 
   // Função para fechar dialog do QR Code da sessão
@@ -255,7 +280,7 @@ const QuizList: React.FC<QuizListProps> = ({ onCreateQuiz, onEditQuiz, onViewRes
     if (!open) {
       setSelectedSession(null);
       setSessionQRCodeUrl("");
-      setSessionCopied(false);
+      setSessionCopyState("idle");
     }
   };
 
@@ -351,7 +376,7 @@ const QuizList: React.FC<QuizListProps> = ({ onCreateQuiz, onEditQuiz, onViewRes
                   <p className="break-words text-sm text-muted-foreground">{disciplinas.find((d) => d.id === quiz.disciplina_id)?.nome ?? "Sem disciplina"}</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <Button onClick={() => handleOpenSessionDialog(quiz)}><FaQrcode aria-hidden /> Aplicar em aula</Button>
+                  <Button onClick={e => handleOpenSessionDialog(quiz, e.currentTarget)}><FaQrcode aria-hidden /> Aplicar em aula</Button>
                   <Button variant="outline" onClick={() => onEditQuiz(quiz.id)}><FaEdit aria-hidden /> Editar</Button>
                   {onViewResults && <Button variant="ghost" onClick={() => onViewResults(quiz.id)}><FaChartBar aria-hidden /> Resultados</Button>}
                   <Button variant="ghost" size="icon" onClick={() => handleDelete(quiz.id)} aria-label={`Excluir quiz ${quiz.titulo}`} className="text-destructive"><FaTrash aria-hidden /></Button>
@@ -364,16 +389,21 @@ const QuizList: React.FC<QuizListProps> = ({ onCreateQuiz, onEditQuiz, onViewRes
 
       {/* Diálogo de Gerenciamento de Sessões (reintroduzido e adaptado) */}
       <Dialog open={isSessionDialogOpen} onOpenChange={handleSessionDialogChange}>
-        <DialogContent className="sm:max-w-[600px] p-6 bg-card rounded-lg shadow-sm">
+        <DialogContent onCloseAutoFocus={event => { if (turmaTrigger.current?.isConnected) { event.preventDefault(); turmaTrigger.current.focus(); } }} className="sm:max-w-[600px] p-6 bg-card rounded-lg shadow-sm">
           <DialogHeader>
             <DialogTitle className="text-2xl font-bold text-foreground text-center mb-4">
               Aplicar {selectedQuiz?.titulo} em aula
             </DialogTitle>
             <DialogDescription>Crie ou escolha a turma. Use o QR Code para iniciar a atividade e o diagnóstico para acompanhar a participação.</DialogDescription>
           </DialogHeader>
+          {sessionMessage && <div role="alert" className="rounded-md border border-destructive p-3 text-sm text-destructive">
+            {sessionMessage} {selectedQuiz && <Button variant="ghost" size="sm" onClick={() => handleOpenSessionDialog(selectedQuiz)}>Atualizar turmas</Button>}
+          </div>}
           <div className="grid gap-4 py-2">
+            <span role="status" className="sr-only">{openingQR ? "Abrindo link da turma…" : ""}</span>
             <div className="flex flex-col sm:flex-row items-center gap-2 mb-4">
               <Input
+                ref={turmaInput}
                 aria-label="Nome da nova turma"
                 placeholder="Nome da turma (opcional)"
                 value={newSessionName}
@@ -407,7 +437,7 @@ const QuizList: React.FC<QuizListProps> = ({ onCreateQuiz, onEditQuiz, onViewRes
                       <p className="text-sm text-muted-foreground">{sessao.data} · {sessao.participantes} {sessao.participantes === 1 ? "participante" : "participantes"}</p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <Button size="sm" onClick={() => handleGenerateSessionQRCode(sessao)}><FaQrcode aria-hidden /> QR Code e link</Button>
+                      <Button size="sm" disabled={openingQR} onClick={e => handleGenerateSessionQRCode(sessao, e.currentTarget)}><FaQrcode aria-hidden /> QR Code e link</Button>
                       <Button asChild size="sm" variant="outline"><Link href={`/home/quizzes/diagnostico/${sessao.id}`}>Diagnóstico</Link></Button>
                       {onViewResults && <Button size="sm" variant="ghost" onClick={() => onViewResults(selectedQuiz!.id, sessao.id)}>Resultados</Button>}
                       <Button size="icon" variant="ghost" aria-label={`Excluir turma ${sessao.nome}`} className="text-destructive" onClick={() => handleDeleteSession(sessao.id, sessao.nome)}><FaTrash aria-hidden /></Button>
@@ -430,14 +460,12 @@ const QuizList: React.FC<QuizListProps> = ({ onCreateQuiz, onEditQuiz, onViewRes
 
       {/* Diálogo de QR Code da Sessão (simplificado) */}
       <Dialog open={isSessionQRCodeOpen} onOpenChange={handleSessionQRCodeDialogChange}>
-        <DialogContent className="sm:max-w-[425px] p-6 bg-card rounded-lg shadow-sm">
+        <DialogContent onCloseAutoFocus={event => { const target = qrTrigger.current ?? turmaInput.current; if (target?.isConnected) { event.preventDefault(); target.focus(); } }} className="sm:max-w-[425px] p-6 bg-card rounded-lg shadow-sm">
           <DialogHeader>
             <DialogTitle className="text-2xl font-bold text-foreground text-center mb-2">
               QR Code da Turma
             </DialogTitle>
-            <p className="text-center text-muted-foreground mb-4">
-              Compartilhe este QR Code ou link para os participantes acessarem o quiz.
-            </p>
+            <DialogDescription>Compartilhe o QR Code ou o link com {selectedSession?.nome || "a turma"}.</DialogDescription>
           </DialogHeader>
           <div className="flex flex-col items-center justify-center p-4 bg-muted rounded-xl mb-4">
             {sessionQRCodeUrl ? (
@@ -448,31 +476,23 @@ const QuizList: React.FC<QuizListProps> = ({ onCreateQuiz, onEditQuiz, onViewRes
           </div>
           {sessionQRCodeUrl && (
             <div className="flex flex-col gap-2 items-center">
-              <div className="relative w-full">
-                <Input
-                  type="text"
-                  value={sessionQRCodeUrl}
-                  readOnly
-                  className="w-full pr-10 bg-muted border-border rounded-xl"
-                />
-                <Button
-                  size="icon"
-                  onClick={handleCopySessionLink}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg"
-                  title="Copiar link"
-                >
-                  <Copy className="h-4 w-4" />
-                </Button>
+              <label htmlFor="quiz-session-url" className="self-start text-sm font-semibold">Link da turma</label>
+              <Input ref={linkInput} id="quiz-session-url" type="text" value={sessionQRCodeUrl} readOnly />
+              <Button variant="outline" onClick={handleCopySessionLink} disabled={sessionCopyState === "pending"} className="min-h-11">
+                <Copy className="size-4" aria-hidden /> {sessionCopyState === "pending" ? "Copiando…" : "Copiar link"}
+              </Button>
+              <div role="status" className="min-h-5 text-center text-sm text-muted-foreground">
+                {sessionCopyState === "copied" && "Link copiado."}
+                {sessionCopyState === "manual" && "Não deu para copiar automaticamente. Copie o link no campo acima."}
               </div>
-              {sessionCopied && <span className="text-green-500 text-sm">Copiado!</span>}
             </div>
           )}
           <DialogFooter className="mt-4">
             <Button
               onClick={() => handleSessionQRCodeDialogChange(false)}
-              className="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 rounded-xl"
+              variant="outline"
             >
-              Fechar
+              Voltar às turmas
             </Button>
           </DialogFooter>
         </DialogContent>

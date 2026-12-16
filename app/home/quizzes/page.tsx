@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import QuizList from "./components/QuizList";
 import QuizForm from "./components/QuizForm";
 import QuizResultados from "./components/QuizResultados";
@@ -9,15 +9,25 @@ import { FaClipboardList, FaPlus, FaChartBar, FaGraduationCap } from "react-icon
 type ViewType = "list" | "create" | "edit" | "results";
 
 const PainelQuizzes = () => {
+  const [notice, setNotice] = useState("");
+  const heading = useRef<HTMLHeadingElement>(null);
+  const moveFocus = useRef(false);
   const [activeView, setActiveView] = useState<ViewType>("list");
   const [currentQuizId, setCurrentQuizId] = useState<string | null>(null);
   const [currentSessionId, setCurrentSessionId] = useState<string | undefined>(undefined);
 
   const handleViewChange = (view: ViewType, quizId?: string, sessionId?: string) => {
+    moveFocus.current = true;
     setActiveView(view);
+    setNotice("");
     setCurrentQuizId(quizId ?? null);
     setCurrentSessionId(sessionId);
   };
+
+  useEffect(() => {
+    if (moveFocus.current) heading.current?.focus();
+    moveFocus.current = false;
+  }, [activeView]);
 
   const handleCreateQuiz = () => handleViewChange("create");
 
@@ -27,6 +37,7 @@ const PainelQuizzes = () => {
 
   const handleSaveQuiz = () => {
     handleViewChange("list");
+    setNotice(activeView === "edit" ? "Alterações salvas." : "Quiz salvo. Use Aplicar em aula para compartilhar com a turma.");
   };
 
   const handleCancel = () => handleViewChange("list");
@@ -119,7 +130,7 @@ const PainelQuizzes = () => {
                   {activeView === "results" && <FaChartBar className="text-current text-lg" />}
                 </div>
                 <div>
-                  <h1 className="td-module-title">
+                  <h1 ref={heading} tabIndex={-1} className="td-module-title">
                     {getPageTitle()}
                   </h1>
                   <p className="text-muted-foreground text-lg mt-1">
@@ -132,6 +143,7 @@ const PainelQuizzes = () => {
 
           {/* Área Principal do Conteúdo */}
           <div className="td-module-body">
+            <div role="status">{notice && <p className="mb-4 rounded-md border border-border bg-accent p-3 text-accent-foreground">{notice}</p>}</div>
             {renderMainContent()}
           </div>
         </div>

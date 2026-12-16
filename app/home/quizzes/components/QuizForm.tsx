@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
-import { FaPlus, FaTrash, FaArrowLeft, FaQuestionCircle, FaLightbulb, FaCheckCircle } from "react-icons/fa";
-import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { FaPlus, FaTrash, FaQuestionCircle, FaLightbulb, FaCheckCircle } from "react-icons/fa";
+import Link from "next/link";
 import { useCallback } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -17,8 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-import { saveQuiz, buscarQuizParaEdicao, atualizarQuiz } from "../action";
-import { listarDisciplinas } from "../../../actions";
+import { saveQuiz, buscarQuizParaEdicao, atualizarQuiz, listarDisciplinas } from "../action";
 
 interface Question {
   text: string;
@@ -34,7 +33,7 @@ interface Disciplina {
 interface QuizFormProps {
   quizId?: string;
   onCancel?: () => void;
-  onSave?: (quizData: any) => void;
+  onSave?: () => void;
 }
 
 export default function QuizForm({ quizId, onCancel, onSave }: QuizFormProps) {
@@ -44,35 +43,38 @@ export default function QuizForm({ quizId, onCancel, onSave }: QuizFormProps) {
   ]);
   const [disciplinas, setDisciplinas] = useState<Disciplina[]>([]);
   const [disciplinaId, setDisciplinaId] = useState<string | null>(null);
-  const [isPending, startTransition] = useTransition();
+  const [isPending, setIsPending] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [disciplinesState, setDisciplinesState] = useState<"loading" | "ready" | "error">("loading");
+  const [loadAttempt, setLoadAttempt] = useState(0);
+  const [quizLoadError, setQuizLoadError] = useState(false);
+  const saveInFlight = useRef(false);
+  const messageRef = useRef<HTMLParagraphElement>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const router = useRouter();
 
   const isEditing = !!quizId;
 
   useEffect(() => {
     async function fetchDisciplinas() {
+      setDisciplinesState("loading");
       try {
         const data = await listarDisciplinas();
         setDisciplinas(data);
+        setDisciplinesState("ready");
       } catch (error: any) {
         console.error("Erro ao carregar disciplinas:", error);
-        if (error.message?.includes("não autenticado")) {
-          alert("Sessão expirada. Faça login novamente.");
-          router.push("/sign-in");
-        } else {
-          alert("Erro ao carregar disciplinas");
-        }
+        setDisciplinesState("error");
       }
     }
     fetchDisciplinas();
-  }, [router]);
+  }, [loadAttempt]);
 
 
 
   const loadQuizData = useCallback(
     async (id: string) => {
       setIsLoading(true);
+      setQuizLoadError(false);
       try {
         const quizData = await buscarQuizParaEdicao(id);
         setTitle(quizData.titulo);
@@ -80,20 +82,12 @@ export default function QuizForm({ quizId, onCancel, onSave }: QuizFormProps) {
         setQuestions(quizData.questions);
       } catch (error: any) {
         console.error("Erro ao carregar quiz:", error);
-        if (error.message?.includes("não autenticado")) {
-          alert("Sessão expirada. Faça login novamente.");
-          router.push("/sign-in");
-        } else if (error.message?.includes("não tem permissão")) {
-          alert("Você não tem permissão para editar este quiz.");
-          if (onCancel) onCancel();
-        } else {
-          alert("Erro ao carregar dados do quiz");
-        }
+        setQuizLoadError(true);
       } finally {
         setIsLoading(false);
       }
     },
-    [router, onCancel]
+    []
   );
 
   useEffect(() => {
@@ -128,46 +122,41 @@ export default function QuizForm({ quizId, onCancel, onSave }: QuizFormProps) {
     setQuestions(updated);
   };
 
-  const handleSave = () => {
-    if (!disciplinaId) {
-      alert("Selecione uma disciplina para o quiz.");
+  useEffect(() => {
+    if (saveError) messageRef.current?.focus();
+  }, [saveError]);
+
+  const handleSave = async () => {
+    if (saveInFlight.current || quizLoadError || disciplinesState !== "ready") return;
+    setSaveError(null);
+    if (!disciplinaId || !title.trim() || questions.some(q => !q.text.trim() || q.options.length < 2 || q.options.some(o => !o.trim()))) {
+      setSaveError("Preencha o título, selecione a disciplina e escreva a pergunta e todas as alternativas.");
       return;
     }
-
-    startTransition(async () => {
-      try {
-        if (isEditing && quizId) {
-          await atualizarQuiz(quizId, title, questions, disciplinaId);
-          alert("Quiz atualizado com sucesso!");
-        } else {
-          await saveQuiz(title, questions, disciplinaId);
-          alert("Quiz salvo com sucesso!");
-        }
-        
-        // Resetar formulário apenas se estiver criando
-        if (!isEditing) {
-          setTitle("");
-          setDisciplinaId(null);
-          setQuestions([{ text: "", options: ["", ""], correctAnswer: 0 }]);
-        }
-        
-        // Chamar callback se fornecido
-        if (onSave) {
-          onSave({ title, questions, disciplinaId });
-        }
-      } catch (error: any) {
-        console.error(error);
-        if (error.message?.includes("não autenticado")) {
-          alert("Sessão expirada. Faça login novamente.");
-          router.push("/sign-in");
-        } else if (error.message?.includes("não tem permissão")) {
-          alert("Você não tem permissão para realizar esta ação.");
-        } else {
-          alert("Erro ao salvar o quiz: " + (error.message || error));
-        }
-      }
-    });
+    saveInFlight.current = true;
+    setIsPending(true);
+    try {
+      if (isEditing && quizId) await atualizarQuiz(quizId, title, questions, disciplinaId);
+      else await saveQuiz(title, questions, disciplinaId);
+      onSave?.();
+    } catch (error) {
+      console.error("Falha no salvamento do quiz:", error);
+      setSaveError("Não foi possível confirmar o salvamento. Seu texto continua aqui. Antes de repetir, confira a lista de quizzes em outra aba para evitar duplicar.");
+    } finally {
+      saveInFlight.current = false;
+      setIsPending(false);
+    }
   };
+
+  if (quizLoadError) {
+    return <div className="td-panel space-y-3 p-4">
+      <p role="alert">Não foi possível abrir este quiz para edição. Nenhuma alteração foi feita.</p>
+      <div className="flex flex-wrap gap-2">
+        {quizId && <Button onClick={() => loadQuizData(quizId)}>Tentar novamente</Button>}
+        {onCancel && <Button variant="outline" onClick={onCancel}>Voltar aos quizzes</Button>}
+      </div>
+    </div>;
+  }
 
   if (isLoading) {
     return (
@@ -185,91 +174,15 @@ export default function QuizForm({ quizId, onCancel, onSave }: QuizFormProps) {
 
   return (
     <div className="space-y-8">
-      {/* Header da Seção */}
-      <div className="flex items-center gap-4">
-        {onCancel && (
-          <Button 
-            variant="ghost" 
-            size="icon" 
-            onClick={onCancel}
-            className="bg-card shadow-lg hover:shadow-md transition-all duration-200 rounded-xl"
-          >
-            <FaArrowLeft className="text-blue-600" />
-          </Button>
-        )}
-        <div>
-          <h2 className="text-3xl font-bold text-foreground">
-            {isEditing ? "Editar Quiz" : "Criar Novo Quiz"}
-          </h2>
-          <p className="text-muted-foreground text-lg mt-1">
-            {isEditing ? "Aprimore seu Quiz existente" : "Configure seu Quiz interativo"}
-          </p>
-        </div>
-      </div>
-
-      {/* Seção de Instruções */}
       {!isEditing && (
-        <div className="bg-[#244db5] rounded-lg shadow-sm overflow-hidden">
-          <div className="p-8 text-white">
-            <div className="flex items-center space-x-4 mb-6">
-              <div className="bg-white bg-opacity-20 p-3 rounded-xl">
-                <FaQuestionCircle className="text-2xl" />
-              </div>
-              <h3 className="text-2xl font-bold">Como criar um quiz perfeito</h3>
-            </div>
-            
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="space-y-4">
-                <div className="flex items-start space-x-3">
-                  <div className="bg-white bg-opacity-20 rounded-full p-2 mt-1">
-                    <span className="text-sm font-bold">1</span>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-lg">Defina o título</h4>
-                    <p className="text-blue-100">Digite um título descritivo e atrativo</p>
-                  </div>
-                </div>
-                
-                <div className="flex items-start space-x-3">
-                  <div className="bg-white bg-opacity-20 rounded-full p-2 mt-1">
-                    <span className="text-sm font-bold">2</span>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-lg">Escolha a disciplina</h4>
-                    <p className="text-blue-100">Selecione a matéria relacionada</p>
-                  </div>
-                </div>
-                
-                <div className="flex items-start space-x-3">
-                  <div className="bg-white bg-opacity-20 rounded-full p-2 mt-1">
-                    <span className="text-sm font-bold">3</span>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-lg">Crie as perguntas</h4>
-                    <p className="text-blue-100">Adicione pelo menos 2 opções por pergunta</p>
-                  </div>
-                </div>
-              </div>
-              
-              <div className="bg-white bg-opacity-10 rounded-xl p-6">
-                <div className="flex items-center space-x-3 mb-4">
-                  <FaLightbulb className="text-yellow-300 text-xl" />
-                  <h4 className="font-semibold text-lg">Dicas importantes</h4>
-                </div>
-                <ul className="space-y-2 text-blue-100">
-                  <li>• Seja claro e objetivo nas perguntas</li>
-                  <li>• Marque sempre a resposta correta</li>
-                  <li>• Use opções plausíveis para desafiar</li>
-                  <li>• Teste seu quiz antes de publicar</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
+        <details className="td-panel px-4 py-3 text-sm">
+          <summary className="td-focus cursor-pointer font-semibold">Dicas para escrever perguntas</summary>
+          <p className="mt-2 max-w-prose text-muted-foreground">Escreva perguntas claras, use pelo menos duas alternativas plausíveis e marque a correta em cada uma.</p>
+        </details>
       )}
 
       {/* Formulário Principal */}
-      <div className="grid lg:grid-cols-3 gap-8">
+      <fieldset disabled={isPending} className="grid min-w-0 gap-6 lg:grid-cols-3">
         {/* Coluna Principal */}
         <div className="lg:col-span-2 space-y-6">
           {/* Informações Básicas */}
@@ -300,9 +213,9 @@ export default function QuizForm({ quizId, onCancel, onSave }: QuizFormProps) {
                 <Label htmlFor="disciplina" className="text-lg font-semibold text-muted-foreground">
                   Disciplina *
                 </Label>
-                <Select value={disciplinaId ?? ""} onValueChange={(val) => setDisciplinaId(val)}>
-                  <SelectTrigger className="mt-2 h-12 text-lg border-2 border-border rounded-xl">
-                    <SelectValue placeholder="Selecione uma disciplina" />
+                <Select disabled={isPending || disciplinesState !== "ready" || disciplinas.length === 0} value={disciplinaId ?? ""} onValueChange={(val) => setDisciplinaId(val)}>
+                  <SelectTrigger id="disciplina" className="mt-2 h-12 text-lg border-2 border-border rounded-xl">
+                    <SelectValue placeholder={disciplinesState === "loading" ? "Carregando disciplinas…" : "Selecione uma disciplina"} />
                   </SelectTrigger>
                   <SelectContent>
                     {disciplinas.map((d) => (
@@ -312,6 +225,15 @@ export default function QuizForm({ quizId, onCancel, onSave }: QuizFormProps) {
                     ))}
                   </SelectContent>
                 </Select>
+                {disciplinesState === "ready" && disciplinas.length === 0 && (
+                  <p className="mt-2 text-sm text-muted-foreground">Você precisa de uma disciplina para salvar.{" "}
+                    <Link target="_blank" rel="noopener noreferrer" href="/header/perfil#disciplinas" className="font-semibold text-primary underline">Cadastrar disciplina (nova aba)</Link>{" "}
+                    <button type="button" onClick={() => setLoadAttempt(n => n + 1)} className="font-semibold text-primary underline">Atualizar lista</button>
+                  </p>
+                )}
+                {disciplinesState === "error" && <p role="alert" className="mt-2 text-sm text-destructive">Não foi possível carregar as disciplinas.{" "}
+                  <button type="button" onClick={() => setLoadAttempt(n => n + 1)} className="font-semibold underline">Tentar novamente</button>
+                </p>}
               </div>
             </CardContent>
           </Card>
@@ -496,14 +418,16 @@ export default function QuizForm({ quizId, onCancel, onSave }: QuizFormProps) {
                   Cancelar
                 </Button>
               )}
-              <Button 
+              {saveError && <p ref={messageRef} role="alert" tabIndex={-1} className="rounded-md border border-destructive p-3 text-sm text-destructive">{saveError}</p>}
+              <span role="status" className="sr-only">{isPending ? "Salvando quiz. Aguarde." : ""}</span>
+              <Button
                 onClick={handleSave} 
-                disabled={isPending}
-                className="w-full h-12 text-lg bg-emerald-700 text-white rounded-xl shadow-sm hover:shadow-2xl transition-all duration-200"
+                disabled={isPending || disciplinesState !== "ready" || disciplinas.length === 0}
+                className="min-h-11 w-full"
               >
                 {isPending ? (
                   <div className="flex items-center space-x-2">
-                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
+                    <div aria-hidden className="motion-safe:animate-spin rounded-full h-5 w-5 border-b-2 border-current"></div>
                     <span>Salvando...</span>
                   </div>
                 ) : (
@@ -543,7 +467,7 @@ export default function QuizForm({ quizId, onCancel, onSave }: QuizFormProps) {
             </CardContent>
           </Card>
         </div>
-      </div>
+      </fieldset>
     </div>
   );
 }
