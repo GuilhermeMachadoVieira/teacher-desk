@@ -23,7 +23,7 @@ export function ThemeToggle() {
 
   return (
     <div className="flex items-center gap-2">
-      <Switch 
+      <Switch aria-label="Tema escuro"
         checked={isDark} 
         onCheckedChange={toggleTheme} 
         className="bg-muted-foreground data-[state=checked]:bg-blue-600 relative w-[60px] h-[32px] rounded-full transition"

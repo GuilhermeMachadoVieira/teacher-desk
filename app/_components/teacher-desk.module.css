@@ -1,0 +1,20 @@
+@font-face{font-family:TeacherSource;src:url("/fonts/source-sans-3/latin.woff2") format("woff2");font-weight:200 900;font-display:swap}
+.paper,.header{font-family:TeacherSource,system-ui,sans-serif;--paper:#f7f5ef;--ink:#202a30;--muted:#515d62;--blue:#244db5;--line:#cfcfc5;--hover:#ebece4;background:var(--paper);color:var(--ink)}
+:global(.dark) .paper,:global(.dark) .header{--paper:#1e2325;--ink:#f4f3ec;--muted:#b6c1c3;--blue:#a9c1ff;--line:#444e50;--hover:#2a3336}
+.header{border-bottom:1px solid var(--line)}
+.bar,.desk{width:min(100% - 48px,1080px);margin-inline:auto}
+.bar,.controls,.brand,.trigger,.heading,.profile,.diary,.item{display:flex;align-items:center}
+.bar,.heading{justify-content:space-between;gap:16px}.bar{min-height:64px}
+.controls{gap:16px}.brand{gap:9px;font-size:21px;font-weight:700;letter-spacing:-.055em}.brand svg,.item svg{color:var(--blue)}
+.trigger,.profile{min-height:44px;gap:6px;font-weight:600}.profile img{border-radius:50%}
+.header :focus-visible,.paper :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.paper{min-height:calc(100svh - 64px)}.desk{padding:44px 0}
+.heading{padding-left:16px;border-left:3px solid var(--blue)}.heading p,.item small{color:var(--muted)}
+.heading p{font-size:14px}.heading h1{font-size:clamp(32px,4vw,48px);line-height:1.15;letter-spacing:-.055em;font-weight:650}
+.diary{margin-top:28px;background:#263f72;color:white;border-radius:6px;padding:16px 20px;gap:14px;font-weight:650;font-size:20px}
+.diary svg:last-child,.item span:last-child{margin-left:auto}.diary:hover{background:#1c345f}
+.sections{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;margin-top:30px}
+.sections h2{font-size:20px;font-weight:650;letter-spacing:-.025em;border-bottom:1px solid var(--line);padding-bottom:8px}
+.item{gap:12px;min-height:62px;padding:9px 4px;border-bottom:1px solid var(--line)}
+.item:hover,.trigger:hover,.profile:hover{background:var(--hover)}.item strong,.item small{display:block}.item small{font-size:14px}.item strong{font-weight:600}.item svg{flex:none}
+@media(max-width:650px){.bar,.desk{width:calc(100% - 32px)}.desk{padding:26px 0}.controls{gap:8px}.bar{flex-wrap:wrap;padding:8px 0}.sections{grid-template-columns:1fr;gap:22px}.heading{align-items:flex-start;flex-wrap:wrap}.profile{max-width:100%;overflow-wrap:anywhere}.brand{font-size:19px}}

@@ -160,7 +160,7 @@ export default function MeuPerfil() {
         </div>
       </div>
 
-      <div className="p-8">
+      <div id="disciplinas" className="p-8">
         <DisciplinaLista userId={user.id} />
       </div>
 
