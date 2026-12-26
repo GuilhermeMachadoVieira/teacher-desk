@@ -105,6 +105,8 @@ NEXT_PUBLIC_SUPABASE_URL=https://seu-projeto.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=sua-chave-anon-publica
 ```
 
+Opcionalmente, defina `NEXT_PUBLIC_SITE_URL` (ex.: `http://localhost:3000`) para fixar a origem usada nos links de confirmação de e-mail. Sem essa variável, a aplicação utiliza o `Origin` da requisição.
+
 > O arquivo `.env.local` não é versionado. Nunca utilize a `service_role key` em variáveis `NEXT_PUBLIC_*`.
 
 ### 3. Aplicar as migrations
@@ -241,6 +243,8 @@ Acesse [http://localhost:3000](http://localhost:3000). Crie uma conta em `/sign-
 
 - **Erro de variável de ambiente ausente:** confirme que `.env.local` existe na raiz com `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY` e reinicie o servidor de desenvolvimento.
 - **Login redireciona de volta para `/sign-in`:** verifique se a Site URL e as Redirect URLs do Supabase Auth incluem a origem usada (ex.: `http://localhost:3000`).
+- **Cadastro falha com “e-mail não autorizado” ou “limite de envio de e-mails atingido”:** o serviço de e-mail embutido do Supabase envia apenas para membros da equipe do projeto e tem limite de 2 mensagens por hora. Para desenvolvimento, desative temporariamente **Confirm email** em **Authentication → Sign In / Providers → Email** ou configure um SMTP próprio em **Authentication → SMTP Settings**. Em produção, utilize um SMTP próprio.
+- **Cadastro falha com “URL de retorno não autorizada”:** adicione `http://localhost:3000/auth/callback` (e a URL de produção equivalente) em **Authentication → URL Configuration → Redirect URLs**.
 - **Upload de modelo falha com erro de permissão:** confirme se a migration `20261211000400_modelos.sql` foi aplicada e se o bucket `arquivos-modelos` existe como bucket privado.
 - **Voto em enquete bloqueado:** cada navegador recebe um identificador de votante via cookie `httpOnly`; para testar novamente, limpe os cookies do site. Cada enquete aceita apenas um voto por votante.
 - **Tema não alterna:** o tema é controlado por `next-themes` no layout raiz; certifique-se de que o componente `ThemeToggle` está dentro do `ThemeProvider` (já aplicado em `app/layout.tsx`).

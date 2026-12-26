@@ -18,23 +18,98 @@ const sanitizarDescricaoTutorial = (descricao: string) =>
     allowedAttributes: {},
   });
 
+const mensagemErroCadastro = (error: { code?: string; message?: string; status?: number }) => {
+  const codigo = (error.code ?? "").toLowerCase();
+  const mensagem = (error.message ?? "").toLowerCase();
+
+  if (
+    codigo.includes("user_already_exists") ||
+    codigo.includes("email_exists") ||
+    mensagem.includes("already registered") ||
+    mensagem.includes("already been registered")
+  ) {
+    return MENSAGENS.cadastro.emailJaCadastrado;
+  }
+
+  if (
+    codigo.includes("over_email_send_rate_limit") ||
+    codigo.includes("over_request_rate_limit") ||
+    error.status === 429 ||
+    mensagem.includes("rate limit")
+  ) {
+    return MENSAGENS.cadastro.limiteEnvioEmail;
+  }
+
+  if (
+    codigo.includes("email_address_not_authorized") ||
+    mensagem.includes("email address not authorized")
+  ) {
+    return MENSAGENS.cadastro.emailNaoAutorizado;
+  }
+
+  if (
+    codigo.includes("weak_password") ||
+    mensagem.includes("password should be")
+  ) {
+    return MENSAGENS.cadastro.senhaFraca;
+  }
+
+  if (
+    codigo.includes("signup_disabled") ||
+    codigo.includes("email_provider_disabled")
+  ) {
+    return MENSAGENS.cadastro.cadastroDesabilitado;
+  }
+
+  if (
+    codigo.includes("email_address_invalid") ||
+    mensagem.includes("invalid email") ||
+    mensagem.includes("unable to validate email")
+  ) {
+    return MENSAGENS.cadastro.erroEmail;
+  }
+
+  if (mensagem.includes("redirect")) {
+    return MENSAGENS.cadastro.redirecionamentoInvalido;
+  }
+
+  return MENSAGENS.cadastro.erro;
+};
+
 // Função para criar um novo usuário
 export const signUpAction = async (formData: FormData) => {
-  const email = formData.get("email")?.toString();
+  const email = formData.get("email")?.toString().trim().toLowerCase();
   const password = formData.get("password")?.toString();
-  const name = formData.get("name")?.toString();
+  const name = formData.get("name")?.toString().trim();
   const supabase = await createClient();
-  const origin = (await headers()).get("origin");
+  const requestHeaders = await headers();
+  const originHeader = requestHeaders.get("origin");
+  const host = requestHeaders.get("host");
+  const protocol =
+    requestHeaders.get("x-forwarded-proto") ??
+    (host?.startsWith("localhost") || host?.startsWith("127.0.0.1") ? "http" : "https");
+  const siteOrigin =
+    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
+    originHeader ||
+    (host ? `${protocol}://${host}` : undefined);
 
   if (!email || !password || !name) {
     return encodedRedirect("error", "/sign-up", MENSAGENS.cadastro.camposObrigatorios);
+  }
+
+  if (!/^\S+@\S+\.\S+$/.test(email)) {
+    return encodedRedirect("error", "/sign-up", MENSAGENS.cadastro.erroEmail);
+  }
+
+  if (password.length < 6) {
+    return encodedRedirect("error", "/sign-up", MENSAGENS.cadastro.erroSenhaCurta);
   }
 
   const { error } = await supabase.auth.signUp({
     email,
     password,
     options: {
-      emailRedirectTo: `${origin}/auth/callback`,
+      emailRedirectTo: siteOrigin ? `${siteOrigin}/auth/callback` : undefined,
       data: {
         name,
       },
@@ -42,8 +117,8 @@ export const signUpAction = async (formData: FormData) => {
   });
 
   if (error) {
-    console.error(error.code, error.message);
-    return encodedRedirect("error", "/sign-up", MENSAGENS.cadastro.erro);
+    console.error("Erro no cadastro:", error.code, error.message, error.status);
+    return encodedRedirect("error", "/sign-up", mensagemErroCadastro(error));
   }
 
   return encodedRedirect("success", "/sign-in", MENSAGENS.cadastro.sucesso);
