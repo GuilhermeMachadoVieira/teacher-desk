@@ -200,12 +200,6 @@ export default function Modelos() {
 
   // Função para excluir um modelo (exclusão lógica)
   const handleDelete = async (id: string, arquivoPath: string) => {
-    const senha = prompt("Digite a senha de admin para confirmar a exclusão:");
-    if (senha !== "admin123") {
-      alert("Senha incorreta! Exclusão cancelada.");
-      return;
-    }
-
     if (!confirm("Tem certeza que deseja excluir este modelo?")) {
       return;
     }

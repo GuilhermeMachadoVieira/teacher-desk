@@ -5,6 +5,18 @@ import { createClient } from "@/lib/utils/supabase/server";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { MENSAGENS } from "@/constants/messages";
+import sanitizeHtml from "sanitize-html";
+
+const TIPOS_TUTORIAL = ["tecnico", "institucional", "plataforma", "administrativos", "outro"] as const;
+
+const sanitizarDescricaoTutorial = (descricao: string) =>
+  sanitizeHtml(descricao, {
+    allowedTags: [
+      "p", "br", "strong", "b", "em", "i", "s", "strike", "code", "pre",
+      "blockquote", "ul", "ol", "li", "h1", "h2", "h3", "h4", "hr",
+    ],
+    allowedAttributes: {},
+  });
 
 // Função para criar um novo usuário
 export const signUpAction = async (formData: FormData) => {
@@ -562,9 +574,9 @@ export const buscarResultados = async (enqueteId: string) => {
   return { resultados };
 };
 
-// Criar tutorial (sem autenticação)
+// Criar tutorial (requer usuário autenticado)
 export const criarTutorial = async (formData: FormData) => {
-    const titulo = formData.get("titulo")?.toString();
+    const titulo = formData.get("titulo")?.toString().trim();
     const tipo = formData.get("tipo")?.toString();
     const descricao = formData.get("descricao")?.toString();
 
@@ -572,11 +584,21 @@ export const criarTutorial = async (formData: FormData) => {
         return { error: "Todos os campos são obrigatórios" };
     }
 
+    if (!TIPOS_TUTORIAL.includes(tipo as (typeof TIPOS_TUTORIAL)[number])) {
+        return { error: "Tipo de tutorial inválido" };
+    }
+
     const supabase = await createClient();
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    if (authError || !user) {
+        return { error: "Usuário não autenticado" };
+    }
+
+    const descricaoSanitizada = sanitizarDescricaoTutorial(descricao);
 
     const { data, error } = await supabase
         .from("tutoriais")
-        .insert({ titulo, tipo, descricao })
+        .insert({ titulo, tipo, descricao: descricaoSanitizada, fixo: false })
         .select();
 
     if (error) {
@@ -605,7 +627,7 @@ export const listarTutoriais = async () => {
 
 export const editarTutorial = async (formData: FormData) => {
     const id = formData.get("id")?.toString();
-    const titulo = formData.get("titulo")?.toString();
+    const titulo = formData.get("titulo")?.toString().trim();
     const tipo = formData.get("tipo")?.toString();
     const descricao = formData.get("descricao")?.toString();
 
@@ -613,16 +635,31 @@ export const editarTutorial = async (formData: FormData) => {
         return { error: "Todos os campos são obrigatórios" };
     }
 
-    const supabase = await createClient();
+    if (!TIPOS_TUTORIAL.includes(tipo as (typeof TIPOS_TUTORIAL)[number])) {
+        return { error: "Tipo de tutorial inválido" };
+    }
 
-    const { error } = await supabase
+    const supabase = await createClient();
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    if (authError || !user) {
+        return { error: "Usuário não autenticado" };
+    }
+
+    const descricaoSanitizada = sanitizarDescricaoTutorial(descricao);
+
+    const { data, error } = await supabase
         .from("tutoriais")
-        .update({ titulo, tipo, descricao })
-        .eq("id", id);
+        .update({ titulo, tipo, descricao: descricaoSanitizada })
+        .eq("id", id)
+        .select("id");
 
     if (error) {
         console.error("Erro ao editar tutorial:", error.message);
         return { error: error.message };
+    }
+
+    if (!data || data.length === 0) {
+        return { error: "Tutorial não encontrado ou não pode ser editado" };
     }
 
     return { success: true };
@@ -630,15 +667,28 @@ export const editarTutorial = async (formData: FormData) => {
 
 export const deletarTutorial = async (tutorialId: string) => {
     const supabase = await createClient();
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    if (authError || !user) {
+        return { error: "Usuário não autenticado" };
+    }
 
-    const { error } = await supabase
+    if (!tutorialId) {
+        return { error: "Tutorial não informado" };
+    }
+
+    const { data, error } = await supabase
         .from("tutoriais")
         .delete()
-        .eq("id", tutorialId);
+        .eq("id", tutorialId)
+        .select("id");
 
     if (error) {
         console.error("Erro ao deletar tutorial:", error.message);
         return { error: error.message };
+    }
+
+    if (!data || data.length === 0) {
+        return { error: "Tutorial não encontrado ou não pode ser excluído" };
     }
 
     return { success: true };

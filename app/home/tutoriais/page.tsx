@@ -19,6 +19,7 @@ import {
   DialogFooter,
   DialogDescription,
 } from "@/components/ui/dialog";
+import DOMPurify from "dompurify";
 import { EditorDescricao } from "../../_components/EditorDescricao";
 import {
   criarTutorial,
@@ -116,6 +117,7 @@ const Tutoriais = () => {
         setPaginaAtual(1);
         return true;
       }
+      alert("Erro ao criar tutorial: " + (result.error || "Erro desconhecido"));
       return false;
     } catch (error) {
       console.error("Erro ao criar tutorial:", error);
@@ -138,6 +140,8 @@ const Tutoriais = () => {
         setModalEditar(false);
         setTutorialSelecionado(null);
         await carregarTutoriais();
+      } else {
+        alert("Erro ao editar tutorial: " + (result.error || "Erro desconhecido"));
       }
     } catch (error) {
       console.error("Erro ao editar tutorial:", error);
@@ -148,12 +152,6 @@ const Tutoriais = () => {
     const confirma = confirm(`Deseja realmente excluir o tutorial "${tutorial.titulo}"?`);
     if (!confirma) return;
 
-    const senha = prompt("Digite a senha de admin para confirmar a exclusão:");
-    if (senha !== "admin123") {
-      alert("Senha incorreta! Exclusão cancelada.");
-      return;
-    }
-
     try {
       const result = await deletarTutorial(tutorial.id);
       if (result.success) {
@@ -161,9 +159,12 @@ const Tutoriais = () => {
         if (tutoriaisPaginados.length === 1 && paginaAtual > 1) {
           setPaginaAtual(paginaAtual - 1);
         }
+      } else {
+        alert("Erro ao excluir tutorial: " + (result.error || "Erro desconhecido"));
       }
     } catch (error) {
       console.error("Erro ao excluir tutorial:", error);
+      alert("Erro inesperado ao excluir tutorial.");
     }
   };
 
@@ -454,7 +455,7 @@ const Tutoriais = () => {
             {tutorialSelecionado && (
               <div
                 className="prose prose-lg max-w-none dark:prose-invert"
-                dangerouslySetInnerHTML={{ __html: tutorialSelecionado.descricao }}
+                dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(tutorialSelecionado.descricao ?? "") }}
               />
             )}
           </div>
