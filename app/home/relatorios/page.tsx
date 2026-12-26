@@ -46,34 +46,52 @@ export default async function RelatoriosPage() {
   let totalAcertosQuiz = 0;
 
   if (quizIds.length > 0) {
-    // Total de respostas dos quizzes do usuário
-    const { count: respostasCount, error: respostasError } = await supabase
-      .from("Resposta")
-      .select("*", { count: "exact", head: true })
+    // Participantes vinculados aos quizzes do usuário
+    const { data: participantesDoUsuario, error: participantesError } = await supabase
+      .from("Participante")
+      .select("id")
+      .in("quiz_id", quizIds);
 
-    if (respostasError) {
-      console.error("Erro ao contar respostas:", respostasError.message);
-    } else {
-      totalRespostasQuiz = respostasCount ?? 0;
+    if (participantesError) {
+      console.error("Erro ao buscar participantes do usuário:", participantesError.message);
     }
 
-    // Total de respostas corretas dos quizzes
-    const { count: acertosCount, error: acertosError } = await supabase
-      .from("Resposta")
-      .select("*", { count: "exact", head: true })
-      .eq("correta", true);
+    const participanteIds = (participantesDoUsuario ?? []).map((p) => p.id);
 
-    if (acertosError) {
-      console.error("Erro ao contar acertos:", acertosError.message);
-    } else {
-      totalAcertosQuiz = acertosCount ?? 0;
+    if (participanteIds.length > 0) {
+      // Total de respostas dos quizzes do usuário
+      const { count: respostasCount, error: respostasError } = await supabase
+        .from("Resposta")
+        .select("*", { count: "exact", head: true })
+        .in("participante_id", participanteIds);
+
+      if (respostasError) {
+        console.error("Erro ao contar respostas:", respostasError.message);
+      } else {
+        totalRespostasQuiz = respostasCount ?? 0;
+      }
+
+      // Total de respostas corretas dos quizzes do usuário
+      const { count: acertosCount, error: acertosError } = await supabase
+        .from("Resposta")
+        .select("*", { count: "exact", head: true })
+        .in("participante_id", participanteIds)
+        .eq("correta", true);
+
+      if (acertosError) {
+        console.error("Erro ao contar acertos:", acertosError.message);
+      } else {
+        totalAcertosQuiz = acertosCount ?? 0;
+      }
     }
   }
 
   // Eventos para agrupamento por prioridade
   const { data: eventos, error: eventosErro } = await supabase
     .from("Evento")
-    .select("prioridade");
+    .select("prioridade")
+    .eq("usuarioId", userId)
+    .is("deletedAt", null);
 
   if (eventosErro) {
     console.error("Erro ao buscar eventos:", eventosErro.message);

@@ -15,6 +15,49 @@ export async function GET(req: Request) {
   }
 
   try {
+    // Verificar se o quiz pertence ao usuário autenticado
+    const { data: quiz, error: quizError } = await supabase
+      .from("Quiz")
+      .select("id")
+      .eq("id", quizId)
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (quizError) {
+      console.error("Erro ao verificar quiz:", quizError);
+      throw quizError;
+    }
+
+    if (!quiz) {
+      return NextResponse.json(
+        { error: "Quiz não encontrado ou sem permissão." },
+        { status: 404 }
+      );
+    }
+
+    // Se informada uma sessão, garantir que ela pertence ao quiz/usuário
+    if (sessionId) {
+      const { data: sessaoValida, error: sessaoValidaError } = await supabase
+        .from("QuizSession")
+        .select("id")
+        .eq("id", sessionId)
+        .eq("quiz_id", quizId)
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+      if (sessaoValidaError) {
+        console.error("Erro ao verificar sessão:", sessaoValidaError);
+        throw sessaoValidaError;
+      }
+
+      if (!sessaoValida) {
+        return NextResponse.json(
+          { error: "Sessão não encontrada ou sem permissão." },
+          { status: 404 }
+        );
+      }
+    }
+
     // 1️⃣ Buscar o resumo geral do quiz (usando a view)
     const { data: resumo, error: resumoError } = await supabase
       .from("dashboard_resumo")
@@ -214,6 +257,7 @@ export async function GET(req: Request) {
         .from("QuizSession")
         .select("id, nome_sessao, created_at")
         .eq("id", sessionId)
+        .eq("quiz_id", quizId)
         .single();
       
       if (sessao) {

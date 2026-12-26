@@ -14,6 +14,23 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: "ID do quiz não fornecido" }, { status: 400 });
     }
 
+    // Verificar se o quiz pertence ao usuário autenticado
+    const { data: quiz, error: quizError } = await supabase
+      .from("Quiz")
+      .select("id")
+      .eq("id", quizId)
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (quizError) {
+      console.error("Erro ao verificar quiz:", quizError);
+      return NextResponse.json({ error: quizError.message }, { status: 500 });
+    }
+
+    if (!quiz) {
+      return NextResponse.json({ error: "Quiz não encontrado ou sem permissão." }, { status: 404 });
+    }
+
     // Buscar sessões do quiz
     const { data: sessoes, error } = await supabase
       .from("QuizSession")

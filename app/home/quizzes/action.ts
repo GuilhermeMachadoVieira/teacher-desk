@@ -35,39 +35,19 @@ export async function saveQuiz(title: string, questions: Question[], disciplinaI
     throw new Error("Usuário não autenticado");
   }
 
-  // Criar o quiz com o user_id
-  const { data: quiz, error: quizError } = await supabase
-    .from("Quiz")
-    .insert({ 
-      titulo: title, 
-      disciplina_id: disciplinaId,
-      user_id: user.id // Adicionar o ID do usuário
-    })
-    .select()
-    .single();
-  
-  if (quizError || !quiz) throw quizError;
+  // Salva quiz, perguntas e opções de forma atômica via RPC
+  const { error: saveError } = await supabase.rpc("td_salvar_quiz", {
+    p_titulo: title.trim(),
+    p_disciplina: disciplinaId || null,
+    p_perguntas: questions,
+  });
 
-  // Criar as perguntas e opções
-  for (const question of questions) {
-    const { data: questionData, error: questionError } = await supabase
-      .from("Pergunta")
-      .insert({ texto: question.text, quiz_id: quiz.id })
-      .select()
-      .single();
-    
-    if (questionError || !questionData) throw questionError;
-    
-    const optionsInsert = question.options.map((opt, idx) => ({
-      texto: opt,
-      correta: idx === question.correctAnswer,
-      pergunta_id: questionData.id,
-    }));
-    
-    const { error: optionError } = await supabase.from("OpcaoPergunta").insert(optionsInsert);
-    if (optionError) throw optionError;
+  if (saveError) {
+    console.error("Erro ao salvar quiz:", saveError);
+    throw new Error(saveError.message || "Erro ao salvar quiz");
   }
 
+  revalidatePath("/home/quizzes");
   return { success: true };
 }
 
@@ -166,60 +146,20 @@ export async function atualizarQuiz(quizId: string, title: string, questions: Qu
       throw new Error("Usuário não autenticado");
     }
 
-    // Atualizar o quiz verificando se pertence ao usuário
-    const { error: quizError } = await supabase
-      .from("Quiz")
-      .update({ titulo: title, disciplina_id: disciplinaId })
-      .eq("id", quizId)
-      .eq("user_id", user.id); // Verificar se é do usuário
+    // Atualiza quiz, perguntas e opções de forma atômica via RPC
+    const { error: updateError } = await supabase.rpc("td_atualizar_quiz", {
+      p_quiz: quizId,
+      p_titulo: title.trim(),
+      p_disciplina: disciplinaId || null,
+      p_perguntas: questions,
+    });
 
-    if (quizError) {
-      throw new Error("Erro ao atualizar quiz ou você não tem permissão para editá-lo");
+    if (updateError) {
+      console.error("Erro ao atualizar quiz:", updateError);
+      throw new Error(updateError.message || "Erro ao atualizar quiz");
     }
 
-    // Remover perguntas e opções antigas
-    const { data: perguntasAntigas } = await supabase
-      .from("Pergunta")
-      .select("id")
-      .eq("quiz_id", quizId);
-
-    if (perguntasAntigas && perguntasAntigas.length > 0) {
-      const perguntaIds = perguntasAntigas.map(p => p.id);
-
-      await supabase
-        .from("OpcaoPergunta")
-        .delete()
-        .in("pergunta_id", perguntaIds);
-
-      await supabase
-        .from("Pergunta")
-        .delete()
-        .eq("quiz_id", quizId);
-    }
-
-    // Criar novas perguntas e opções
-    for (const question of questions) {
-      const { data: questionData, error: questionError } = await supabase
-        .from("Pergunta")
-        .insert({ texto: question.text, quiz_id: quizId })
-        .select()
-        .single();
-
-      if (questionError || !questionData) throw questionError;
-
-      const optionsInsert = question.options.map((opt, idx) => ({
-        texto: opt,
-        correta: idx === question.correctAnswer,
-        pergunta_id: questionData.id,
-      }));
-
-      const { error: optionError } = await supabase
-        .from("OpcaoPergunta")
-        .insert(optionsInsert);
-
-      if (optionError) throw optionError;
-    }
-
+    revalidatePath("/home/quizzes");
     return { success: true };
   } catch (error) {
     console.error("Erro ao atualizar quiz:", error);
@@ -266,7 +206,7 @@ export async function criarSessaoQuiz(quizId: string, nomeSessao: string) {
       throw new Error("Erro ao criar sessão de quiz");
     }
 
-    revalidatePath(`/admin/quizzes/${quizId}`);
+    revalidatePath("/home/quizzes");
     return sessao;
   } catch (error) {
     console.error("Erro ao criar sessão de quiz:", error);
@@ -407,7 +347,7 @@ export async function excluirSessaoQuiz(sessaoId: string) {
       throw new Error("Erro ao excluir sessão de quiz");
     }
 
-    revalidatePath(`/admin/quizzes/${sessao.quiz_id}`);
+    revalidatePath("/home/quizzes");
     return { success: true };
   } catch (error) {
     console.error("Erro ao excluir sessão de quiz:", error);
@@ -419,6 +359,22 @@ export async function excluirSessaoQuiz(sessaoId: string) {
 export async function obterResultadosQuiz(quizId: string, sessionId?: string) {
   try {
     const supabase = await createClient();
+
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    if (authError || !user) {
+      throw new Error("Usuário não autenticado");
+    }
+
+    const { data: quiz, error: quizError } = await supabase
+      .from("Quiz")
+      .select("id")
+      .eq("id", quizId)
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (quizError || !quiz) {
+      throw new Error("Quiz não encontrado ou você não tem permissão para acessá-lo");
+    }
 
     // Consulta base para obter participantes
     let participantesQuery = supabase
@@ -546,6 +502,7 @@ export async function obterResultadosQuiz(quizId: string, sessionId?: string) {
         .from("QuizSession")
         .select("id, nome_sessao, created_at")
         .eq("id", sessionId)
+        .eq("quiz_id", quizId)
         .single();
 
       if (!sessaoError && sessao) {
@@ -577,6 +534,32 @@ export async function obterResultadosQuiz(quizId: string, sessionId?: string) {
 export async function atualizarScoreParticipante(participanteId: string, score: number) {
   try {
     const supabase = await createClient();
+
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    if (authError || !user) {
+      throw new Error("Usuário não autenticado");
+    }
+
+    const { data: participante, error: participanteError } = await supabase
+      .from("Participante")
+      .select("id, quiz_id")
+      .eq("id", participanteId)
+      .maybeSingle();
+
+    if (participanteError || !participante) {
+      throw new Error("Participante não encontrado");
+    }
+
+    const { data: quiz, error: quizError } = await supabase
+      .from("Quiz")
+      .select("id")
+      .eq("id", participante.quiz_id)
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (quizError || !quiz) {
+      throw new Error("Participante não pertence a um quiz do usuário");
+    }
 
     const { error } = await supabase
       .from("Participante")

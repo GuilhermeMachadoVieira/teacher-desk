@@ -23,7 +23,8 @@ import {
   FaUpload,
   FaFileAlt,
 } from "react-icons/fa";
-import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
+import { createClient } from "@/lib/utils/supabase/client";
+import { deletarModelo } from "./actions";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Label } from "@/components/ui/label";
 
@@ -62,7 +63,7 @@ const getFileExtension = (filename: string): string => {
 };
 
 export default function Modelos() {
-  const supabase = createClientComponentClient();
+  const [supabase] = useState(() => createClient());
   const [modelos, setModelos] = useState<Modelo[]>([]);
   const [open, setOpen] = useState(false);
   const [nome, setNome] = useState("");
@@ -199,24 +200,20 @@ export default function Modelos() {
   };
 
   // Função para excluir um modelo (exclusão lógica)
-  const handleDelete = async (id: string, arquivoPath: string) => {
+  const handleDelete = async (id: string) => {
     if (!confirm("Tem certeza que deseja excluir este modelo?")) {
       return;
     }
 
     try {
-      const { error } = await supabase
-        .from("Modelo")
-        .update({ deletedAt: new Date().toISOString() })
-        .eq("id", id);
-
-      if (error) {
-        console.error("Erro ao excluir modelo:", error);
-        alert("Erro ao excluir modelo.");
+      const result = await deletarModelo(id);
+      if (result.error) {
+        console.error("Erro ao excluir modelo:", result.error);
+        alert("Erro ao excluir modelo: " + result.error);
         return;
       }
 
-      fetchModelos();
+      await fetchModelos();
 
       if (modelosPaginados.length === 1 && paginaAtual > 1) {
         setPaginaAtual(paginaAtual - 1);
@@ -406,7 +403,7 @@ export default function Modelos() {
                                 size="icon"
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  handleDelete(modelo.id, modelo.arquivoPath);
+                                  handleDelete(modelo.id);
                                 }}
                               >
                                 <FaTrash className="text-red-500 hover:text-red-700" />

@@ -106,17 +106,6 @@ const ModalAddEvento: React.FC<ModalAddEventoProps> = ({
       return;
     }
 
-    const dataSelecionada = new Date(data);
-    const hoje = new Date();
-
-    dataSelecionada.setHours(0, 0, 0, 0);
-    hoje.setHours(0, 0, 0, 0);
-
-    if (dataSelecionada < hoje) {
-      alert("Não é possível selecionar uma data anterior à data atual.");
-      return;
-    }
-
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) {
       alert("Usuário não autenticado.");
