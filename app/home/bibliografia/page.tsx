@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   Dialog,
   DialogContent,
@@ -66,62 +66,77 @@ const Bibliografia: React.FC = () => {
   const [busca, setBusca] = useState("");
   const [filtroDisciplina, setFiltroDisciplina] = useState("all");
   const [itemParaExcluir, setItemParaExcluir] = useState<BibliografiaItem | null>(null);
-  const [carregando, setCarregando] = useState(false);
+  const [carregando, setCarregando] = useState(true);
+  const [erroCarregamento, setErroCarregamento] = useState<string | null>(null);
+  const requisicaoRef = useRef(0);
+  const carregamentoIniciadoRef = useRef(false);
 
   const itensPorPagina = 12;
 
   useEffect(() => {
+    if (carregamentoIniciadoRef.current) return;
+    carregamentoIniciadoRef.current = true;
     carregarDados();
   }, []);
 
   async function carregarDados() {
     setCarregando(true);
+    setErroCarregamento(null);
     try {
       // Carregar disciplinas
       const disciplinasData = await listarDisciplinas();
       setDisciplinas(disciplinasData || []);
 
       // Carregar bibliografias
-      await carregarBibliografia();
+      await carregarBibliografia("all");
     } catch (error) {
       console.error("Erro ao carregar dados:", error);
+      setErroCarregamento("Não foi possível carregar as bibliografias. Tente novamente.");
     } finally {
       setCarregando(false);
     }
   }
 
-  async function carregarBibliografia() {
-    try {
-      const filtro = filtroDisciplina === "all" ? "" : filtroDisciplina;
-      const { data, error } = await listarBibliografias(filtro);
-      if (error) {
+  async function carregarBibliografia(filtroSelecionado: string = filtroDisciplina) {
+    const filtro = filtroSelecionado === "all" ? "" : filtroSelecionado;
+    const requisicaoAtual = ++requisicaoRef.current;
+
+    for (let tentativa = 0; tentativa < 2; tentativa++) {
+      try {
+        const { data, error } = await listarBibliografias(filtro);
+
+        if (requisicaoAtual !== requisicaoRef.current) return;
+
+        if (!error) {
+          setBibliografia(
+            (data ?? []).map((item: any) => ({
+              id: item.id,
+              titulo: item.titulo,
+              link: item.link,
+              disciplina_id: item.disciplina_id,
+              user_id: item.user_id ?? "",
+              nome_professor: item.nome_professor,
+              created_at: item.created_at,
+            }))
+          );
+          setErroCarregamento(null);
+          return;
+        }
+
         console.error("Erro ao listar bibliografias:", error);
-        alert("Erro ao carregar bibliografias: " + error);
-      } else {
-        setBibliografia(
-          (data ?? []).map((item: any) => ({
-            id: item.id,
-            titulo: item.titulo,
-            link: item.link,
-            disciplina_id: item.disciplina_id,
-            user_id: item.user_id ?? "",
-            nome_professor: item.nome_professor,
-            created_at: item.created_at,
-          }))
-        );
+      } catch (error) {
+        console.error("Erro ao carregar bibliografia:", error);
       }
-    } catch (error) {
-      console.error("Erro ao carregar bibliografia:", error);
-      alert("Erro ao carregar bibliografias");
+
+      if (tentativa === 0) {
+        await new Promise((resolve) => setTimeout(resolve, 300));
+      }
+    }
+
+    if (requisicaoAtual === requisicaoRef.current) {
+      setErroCarregamento("Não foi possível carregar as bibliografias. Tente novamente.");
     }
   }
-
-  // Recarregar quando filtro de disciplina mudar
-  useEffect(() => {
-    if (disciplinas.length > 0) {
-      carregarBibliografia();
-    }
-  }, [filtroDisciplina]);
 
   const handleSalvar = async () => {
     if (!titulo.trim() || !link.trim() || !disciplinaSelecionada || !nome_professor.trim()) {
@@ -296,7 +311,14 @@ const Bibliografia: React.FC = () => {
             </div>
 
             {/* Filtro por Disciplina */}
-            <Select value={filtroDisciplina} onValueChange={setFiltroDisciplina}>
+            <Select
+              value={filtroDisciplina}
+              onValueChange={(valor) => {
+                setFiltroDisciplina(valor);
+                setPaginaAtual(1);
+                carregarBibliografia(valor);
+              }}
+            >
               <SelectTrigger className="w-full">
                 <SelectValue placeholder="Filtrar por disciplina" />
               </SelectTrigger>
@@ -365,7 +387,20 @@ const Bibliografia: React.FC = () => {
             </div>
           ))}
 
-          {livrosVisiveis.length === 0 && (
+          {erroCarregamento && (
+            <div className="col-span-full flex flex-col items-center gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-center dark:border-red-800 dark:bg-red-900/20">
+              <p className="text-red-700 dark:text-red-300">{erroCarregamento}</p>
+              <Button
+                variant="outline"
+                onClick={() => carregarBibliografia()}
+                disabled={carregando}
+              >
+                {carregando ? "Carregando..." : "Tentar novamente"}
+              </Button>
+            </div>
+          )}
+
+          {!erroCarregamento && livrosVisiveis.length === 0 && (
             <p className="text-center text-gray-500 dark:text-gray-400 col-span-full">
               Nenhum livro encontrado.
             </p>

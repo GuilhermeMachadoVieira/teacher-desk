@@ -711,7 +711,7 @@ export async function listarTodasBibliografias(filtroDisciplinaId?: string) {
 
   if (error) {
     console.error("Erro ao buscar bibliografias:", error.message);
-    return [];
+    throw new Error("Erro ao carregar bibliografias públicas");
   }
 
   return data;

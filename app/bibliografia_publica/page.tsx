@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
@@ -55,15 +55,20 @@ const BibliografiaPublica: React.FC = () => {
 
   const [professores, setProfessores] = useState<string[]>([]);
   const [disciplinasPorProfessor, setDisciplinasPorProfessor] = useState<DisciplinaPorProfessor[]>([]);
+  const [erroCarregamento, setErroCarregamento] = useState<string | null>(null);
+  const carregamentoIniciadoRef = useRef(false);
 
   const itensPorPagina = 16;
 
   useEffect(() => {
+    if (carregamentoIniciadoRef.current) return;
+    carregamentoIniciadoRef.current = true;
     carregarDados();
   }, []);
 
   async function carregarDados() {
     setCarregando(true);
+    setErroCarregamento(null);
     try {
       await carregarBibliografiaPublica();
     } catch (error) {
@@ -74,52 +79,61 @@ const BibliografiaPublica: React.FC = () => {
   }
 
   async function carregarBibliografiaPublica() {
-    try {
-      const data = await listarTodasBibliografias();
+    for (let tentativa = 0; tentativa < 2; tentativa++) {
+      try {
+        const data = await listarTodasBibliografias();
 
-      const bibliografiasFormatadas: BibliografiaPublicaItem[] = (data ?? []).map((item: any) => ({
-        id: item.id,
-        titulo: item.titulo,
-        link: item.link,
-        disciplina_id: item.disciplina_id,
-        disciplina_nome:
-          item.Disciplina && item.Disciplina.nome
-            ? item.Disciplina.nome
-            : "Não informada",
-        nome_professor: item.nome_professor || "Anônimo",
-        created_at: item.created_at,
-      }));
+        const bibliografiasFormatadas: BibliografiaPublicaItem[] = (data ?? []).map((item: any) => ({
+          id: item.id,
+          titulo: item.titulo,
+          link: item.link,
+          disciplina_id: item.disciplina_id,
+          disciplina_nome:
+            item.Disciplina && item.Disciplina.nome
+              ? item.Disciplina.nome
+              : "Não informada",
+          nome_professor: item.nome_professor || "Anônimo",
+          created_at: item.created_at,
+        }));
 
-      setBibliografia(bibliografiasFormatadas);
-      setDisciplinas(Array.from(new Map<string, DisciplinaPublica>(
-        bibliografiasFormatadas.map((b: BibliografiaPublicaItem) => [b.disciplina_id, {id: b.disciplina_id, nome: b.disciplina_nome}])
-      ).values()));
+        setBibliografia(bibliografiasFormatadas);
+        setDisciplinas(Array.from(new Map<string, DisciplinaPublica>(
+          bibliografiasFormatadas.map((b: BibliografiaPublicaItem) => [b.disciplina_id, {id: b.disciplina_id, nome: b.disciplina_nome}])
+        ).values()));
 
-      const nomesUnicos = Array.from(
-        new Set(bibliografiasFormatadas.map((b) => b.nome_professor))
-      ).sort();
+        const nomesUnicos = Array.from(
+          new Set(bibliografiasFormatadas.map((b) => b.nome_professor))
+        ).sort();
 
-      setProfessores(nomesUnicos);
+        setProfessores(nomesUnicos);
 
-      const disciplinasUnicas = bibliografiasFormatadas.reduce((acc: DisciplinaPorProfessor[], item) => {
-        const chaveUnica = `${item.disciplina_id}-${item.nome_professor}`;
-        
-        if (!acc.find(d => `${d.id}-${d.professor}` === chaveUnica)) {
-          acc.push({
-            id: item.disciplina_id,
-            nome: item.disciplina_nome,
-            professor: item.nome_professor
-          });
+        const disciplinasUnicas = bibliografiasFormatadas.reduce((acc: DisciplinaPorProfessor[], item) => {
+          const chaveUnica = `${item.disciplina_id}-${item.nome_professor}`;
+
+          if (!acc.find(d => `${d.id}-${d.professor}` === chaveUnica)) {
+            acc.push({
+              id: item.disciplina_id,
+              nome: item.disciplina_nome,
+              professor: item.nome_professor
+            });
+          }
+
+          return acc;
+        }, []);
+
+        setDisciplinasPorProfessor(disciplinasUnicas);
+        setErroCarregamento(null);
+        return;
+      } catch (error) {
+        console.error("Erro ao carregar bibliografia pública:", error);
+
+        if (tentativa === 0) {
+          await new Promise((resolve) => setTimeout(resolve, 300));
         }
-        
-        return acc;
-      }, []);
-
-      setDisciplinasPorProfessor(disciplinasUnicas);
-    } catch (error) {
-      console.error("Erro ao carregar bibliografia pública:", error);
-      alert("Erro ao carregar bibliografias");
+      }
     }
+
+    setErroCarregamento("Não foi possível carregar as bibliografias. Tente novamente.");
   }
 
   const disciplinasDisponiveis = filtroProfessor
@@ -314,7 +328,23 @@ const BibliografiaPublica: React.FC = () => {
 
         {/* Grid de Bibliografias */}
         <div className="p-8">
-          {livrosVisiveis.length === 0 ? (
+          {erroCarregamento ? (
+            <div className="text-center py-12">
+              <div className="bg-red-100 dark:bg-red-900/30 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                <FaBook className="text-red-500 text-2xl" />
+              </div>
+              <h3 className="text-xl font-semibold text-red-700 dark:text-red-300 mb-2">
+                {erroCarregamento}
+              </h3>
+              <Button
+                variant="outline"
+                onClick={carregarDados}
+                className="h-11 px-6 mt-2"
+              >
+                Tentar novamente
+              </Button>
+            </div>
+          ) : livrosVisiveis.length === 0 ? (
             <div className="text-center py-12">
               <div className="bg-gray-100 dark:bg-gray-700 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
                 <FaBook className="text-gray-400 text-2xl" />
