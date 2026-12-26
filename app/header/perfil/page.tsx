@@ -115,7 +115,7 @@ export default function MeuPerfil() {
                   <div className="flex flex-col items-center space-y-4">
                     <div className="relative">
                       <img
-                        src={avatarSelecionado ? `/assets/Avatar/${avatarSelecionado}.png` : "/assets/Avatar/default.png"}
+                        src={`/assets/Avatar/${avatarSelecionado}.png`}
                         alt="Avatar"
                         className="w-32 h-32 rounded-full object-cover border-4 border-white dark:border-gray-600 shadow-lg"
                       />

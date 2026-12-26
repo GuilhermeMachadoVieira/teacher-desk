@@ -27,7 +27,7 @@ export default async function Home() {
     console.error("Erro ao buscar avatar:", avatarError.message);
   }
 
-  const avatarSelecionado = avatarData?.avatar ?? "default";
+  const avatarSelecionado = avatarData?.avatar ?? "masc1";
 
   const currentDate = new Date().toLocaleDateString("pt-BR", {
     day: "numeric",

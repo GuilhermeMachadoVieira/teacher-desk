@@ -13,6 +13,14 @@ import { useRouter } from 'next/navigation';
 export default function Signup({ searchParams }: { searchParams: Message }) {
   const router = useRouter();
 
+  const BOLHAS = [
+    { bottom: 12, left: 8, size: 32, duracao: 12 },
+    { bottom: 38, left: 24, size: 44, duracao: 14 },
+    { bottom: 64, left: 52, size: 28, duracao: 11 },
+    { bottom: 22, left: 78, size: 48, duracao: 15 },
+    { bottom: 72, left: 90, size: 36, duracao: 13 },
+  ];
+
   const handleBackToHome = () => {
     router.push('/');
   };
@@ -72,16 +80,16 @@ export default function Signup({ searchParams }: { searchParams: Message }) {
         }} />
         
         {/* Bolhas decorativas */}
-        {[...Array(5)].map((_, i) => (
+        {BOLHAS.map((bolha, i) => (
           <div key={i} style={{
             position: 'absolute',
-            bottom: `${Math.random() * 80}%`,
-            left: `${Math.random() * 100}%`,
-            width: `${20 + Math.random() * 40}px`,
-            height: `${20 + Math.random() * 40}px`,
+            bottom: `${bolha.bottom}%`,
+            left: `${bolha.left}%`,
+            width: `${bolha.size}px`,
+            height: `${bolha.size}px`,
             backgroundColor: 'rgba(255, 255, 255, 0.2)',
             borderRadius: '50%',
-            animation: `float ${10 + Math.random() * 5}s ease-in-out infinite`,
+            animation: `float ${bolha.duracao}s ease-in-out infinite`,
             zIndex: 0
           }} />
         ))}

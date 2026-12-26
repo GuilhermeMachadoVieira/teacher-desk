@@ -64,7 +64,7 @@ const Header: React.FC<HeaderProps> = ({
       <div className="hidden sm:block absolute inset-0 z-0 pointer-events-none">
         {(desktopImageLeft || title !== "Bibliografia") && (
           <img
-            src={desktopImageLeft || "/assets/avatar/fem1.png"}
+            src={desktopImageLeft || "/assets/Avatar/fem1.png"}
             alt="Imagem à esquerda"
             className={`absolute ${showOnlyLeftImage ? "right-10" : "left-1/2 -translate-x-1/2"} bottom-0 max-h-[140px] object-contain opacity-100`}
           />
