@@ -5,4 +5,6 @@ export function middleware(request: NextRequest) {
   return updateSession(request);
 }
 
-export const config = { matcher: ["/home/:path*", "/header/:path*", "/protected/:path*"] };
+export const config = {
+  matcher: ["/home/:path*", "/header/:path*", "/protected/:path*", "/sign-in", "/sign-up"],
+};

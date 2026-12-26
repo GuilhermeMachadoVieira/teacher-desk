@@ -49,13 +49,13 @@ export default function VotarPage() {
       if (result.success) {
         setPergunta(result.pergunta);
         setOpcoes(result.opcoes);
-        
-        // Verificar se já votou (usando localStorage para controle local)
-        const jaVotouKey = `votou_enquete_${id}`;
-        const jaVotouLocal = localStorage.getItem(jaVotouKey);
-        if (jaVotouLocal) {
+
+        // O controle de voto é feito no servidor via cookie httpOnly
+        if (result.jaVotou) {
           setJaVotou(true);
-          setOpcaoSelecionada(jaVotouLocal);
+          setOpcaoSelecionada(result.opcaoVotada ?? null);
+        } else {
+          setJaVotou(false);
         }
       }
     } catch (error) {
@@ -79,12 +79,8 @@ export default function VotarPage() {
       }
 
       if (result.success) {
-        // Marcar como votado no localStorage
-        const jaVotouKey = `votou_enquete_${enqueteId}`;
-        localStorage.setItem(jaVotouKey, opcaoSelecionada);
-        
         setJaVotou(true);
-        
+        setOpcaoSelecionada(opcaoSelecionada);
         // Recarregar dados para mostrar resultados atualizados
         await carregarEnquete(enqueteId);
       }

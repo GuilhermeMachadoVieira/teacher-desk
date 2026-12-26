@@ -162,7 +162,7 @@ export default function EnquetePage() {
       if (result.success && result.enqueteId) {
         setEnqueteId(result.enqueteId);
         setPerguntaAtual(pergunta);
-        const url = `${window.location.origin}/home/votar?id=${encodeURIComponent(result.enqueteId)}`;
+        const url = `${window.location.origin}/votar?id=${encodeURIComponent(result.enqueteId)}`;
         setUrlVotacao(url);
         setEnqueteAtiva(true);
         

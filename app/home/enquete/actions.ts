@@ -1,6 +1,34 @@
 "use server";
 
+import { randomUUID } from "crypto";
+import { cookies } from "next/headers";
 import { createClient } from "@/lib/utils/supabase/server";
+
+const VOTER_COOKIE = "td_voter_id";
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// Obtém o identificador do votante a partir de um cookie httpOnly.
+// Quando `criarSeAusente` é true, gera e grava um novo identificador.
+const obterVoterId = async (criarSeAusente = false): Promise<string | null> => {
+  const cookieStore = await cookies();
+  const existente = cookieStore.get(VOTER_COOKIE)?.value;
+
+  if (existente && UUID_REGEX.test(existente)) {
+    return existente;
+  }
+
+  if (!criarSeAusente) return null;
+
+  const novoId = randomUUID();
+  cookieStore.set(VOTER_COOKIE, novoId, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    maxAge: 60 * 60 * 24 * 365,
+    path: "/",
+  });
+  return novoId;
+};
 
 
 export const criarEnquete = async (formData: FormData) => {
@@ -68,19 +96,34 @@ export const criarEnquete = async (formData: FormData) => {
   return { success: true, enqueteId: enqueteData.id };
 };
 
-// Buscar enquete por ID (corrigido para retornar pergunta)
+// Buscar enquete por ID (retorna pergunta, opções e se este votante já votou)
 export const buscarEnquete = async (id: string) => {
   const supabase = await createClient();
+  const voterId = await obterVoterId(false);
 
-  const { data, error } = await supabase.rpc("td_enquete", { p_id: id });
+  const { data, error } = await supabase.rpc("td_enquete", { p_id: id, p_voter: voterId });
   if (error || !data) return { error: error?.message ?? "Enquete não encontrada ou inativa" };
-  return { success: true, pergunta: data.pergunta, opcoes: data.opcoes };
+  return {
+    success: true as const,
+    pergunta: data.pergunta,
+    opcoes: data.opcoes,
+    jaVotou: Boolean(data.ja_votou),
+    opcaoVotada: (data.opcao_votada as string | null) ?? null,
+  };
 };
 
 export const registrarVoto = async (enqueteId: string, opcaoId: string) => {
-  const { error } = await (await createClient()).rpc("td_votar", { p_id: enqueteId, p_opcao: opcaoId });
+  const supabase = await createClient();
+  const voterId = await obterVoterId(true);
+  if (!voterId) return { error: "Não foi possível identificar o votante" };
+
+  const { error } = await supabase.rpc("td_votar", {
+    p_id: enqueteId,
+    p_opcao: opcaoId,
+    p_voter: voterId,
+  });
   if (error) return { error: error.message };
-  return { success: true };
+  return { success: true as const };
 };
 
 export const buscarResultados = async (enqueteId: string) => {
